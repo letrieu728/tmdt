@@ -1,0 +1,103 @@
+{
+ "source": "Overture Maps Places release 2026-12-16.0",
+ "retrieved": "2026-12-24",
+ "method": "STAC intersecting parquet parts 14+15 via DuckDB httpfs HTTPS (overturemaps CLI S3/pyarrow blocked by proxy SSL); bbox Hanoi; confidence>=0.80; basic_category and name present; operating_status null/open; point-in-city-boundary; internal dedupe normalized name+0.001deg grid; OSM match normalized name within 75m flagged not removed",
+ "bbox": [
+  105.2889,
+  20.5645,
+  106.0201,
+  21.3855
+ ],
+ "bbox_all_places": 405648,
+ "bbox_conf80_named_categorized": 65164,
+ "in_boundary": 55983,
+ "after_internal_dedupe": 55767,
+ "osm_match_name_75m": 1953,
+ "sample_cap": 6000,
+ "sample_count": 6000,
+ "sample_osm_match": 394,
+ "categories_filtered": 211,
+ "wards_covered_filtered": 126,
+ "top_categories": [
+  [
+   "restaurant",
+   6702
+  ],
+  [
+   "personal_or_beauty_service",
+   4304
+  ],
+  [
+   "coffee_shop",
+   3444
+  ],
+  [
+   "fashion_and_apparel_store",
+   2280
+  ],
+  [
+   "electronics_store",
+   1750
+  ],
+  [
+   "cafe",
+   1732
+  ],
+  [
+   "hotel",
+   1575
+  ],
+  [
+   "hardware_home_and_garden_store",
+   1501
+  ],
+  [
+   "shopping",
+   1328
+  ],
+  [
+   "professional_service",
+   1282
+  ],
+  [
+   "real_estate_service",
+   1248
+  ],
+  [
+   "wellness_service",
+   1220
+  ],
+  [
+   "elementary_school",
+   1193
+  ],
+  [
+   "casual_eatery",
+   1154
+  ],
+  [
+   "preschool",
+   958
+  ],
+  [
+   "specialty_school",
+   906
+  ],
+  [
+   "convenience_store",
+   859
+  ],
+  [
+   "auto_dealer",
+   799
+  ],
+  [
+   "food_and_beverage_store",
+   792
+  ],
+  [
+   "historic_site",
+   763
+  ]
+ ]
+}

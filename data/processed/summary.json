@@ -1,0 +1,47 @@
+{
+  "source": "Geofabrik Vietnam OSM PBF",
+  "download_date": "2026-12-24",
+  "pbf_bytes": 336083632,
+  "pbf_md5": "1f2a1f28e6f1d1213ae9ed0c5fe5f6d1",
+  "boundary_wards": 126,
+  "roads": {
+    "ngo": {
+      "segments": 184125,
+      "km": 4494.954
+    },
+    "duong_pho": {
+      "segments": 910889,
+      "km": 26284.648
+    },
+    "truc_chinh": {
+      "segments": 65512,
+      "km": 3020.147
+    }
+  },
+  "total_road_km": 33799.75,
+  "poi_clean": 21411,
+  "poi_groups": {
+    "Ăn uống": 3497,
+    "Giao thông": 4672,
+    "Lưu trú": 827,
+    "Mua sắm": 4292,
+    "Giáo dục": 2440,
+    "Di tích/văn hóa": 1242,
+    "Tài chính": 1141,
+    "Hành chính": 718,
+    "Dịch vụ": 903,
+    "Y tế": 544,
+    "Giải trí": 1135
+  },
+  "companies": 1858,
+  "business_locations": 7956,
+  "validation": {
+    "outside_hanoi": 942150,
+    "duplicate": 10
+  },
+  "targets": {
+    "road_km": 33791.5,
+    "poi": 17165,
+    "companies": 1998
+  }
+}
