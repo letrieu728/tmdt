@@ -6539,5 +6539,139 @@ if(indEl)indEl.addEventListener("change",function(){
 });
 })();
 </script>
+
+<!-- ===== Phân cụm địa bàn, tra cứu tên cũ-mới, catchment, chất lượng POI ===== -->
+<style>
+.geo-hero{background:linear-gradient(120deg,#083f34,#0b7a65 55%,#9a4a0d)!important;color:#fff!important;border-radius:22px;padding:26px;margin-bottom:16px}
+.geo-hero h2{color:#fff!important;margin:0 0 8px}.geo-hero p{color:#fff!important;opacity:1;max-width:900px}
+.geo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.geo-card{background:#fffdf7;color:#12291f;border:1px solid #e5d9bd;border-radius:18px;padding:18px}
+.geo-card h3{color:#083f34;margin-top:0}.geo-card p,.geo-card li{color:#24483c}
+.geo-big{font-size:1.9rem;font-weight:800;color:#083f34}
+.geo-table{width:100%;border-collapse:collapse;background:#fffdf7;color:#12291f}
+.geo-table th{background:#083f34;color:#fff;text-align:left;padding:10px}
+.geo-table td{padding:9px 10px;border-bottom:1px solid #eadfc8;color:#12291f}
+.geo-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+.geo-tile{border:0;border-radius:12px;padding:9px 7px;cursor:pointer;text-align:left;color:#fff;font-weight:700;font-size:.8rem;line-height:1.25}
+.geo-tile small{display:block;font-weight:600;color:#fff;opacity:1}
+.geo-c0{background:#083f34}.geo-c1{background:#0b7a65}.geo-c2{background:#b85c14}.geo-c3{background:#5b6b62}
+.geo-seg{display:flex;gap:8px;flex-wrap:wrap}.geo-seg button{background:#fffdf7;color:#083f34;border:2px solid #0b7a65;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer}
+.geo-seg button[aria-pressed="true"]{background:#083f34;color:#fff}
+.geo-input{width:100%;padding:12px;border:2px solid #0b7a65;border-radius:12px;background:#fff;color:#12291f;font-size:1rem}
+.geo-result{background:#eaf6f1;color:#083f34;border-radius:14px;padding:14px;margin-top:12px;font-weight:600}
+@media(max-width:640px){.geo-hero{padding:18px}.geo-tiles{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}}
+</style>
+<script>
+(function(){
+"use strict";
+var POI={"Cổ Đô": [64, 2, 1, 537.8], "An Khánh": [102, 3, 14, 390.9], "Bình Minh": [69, 2, 12, 285.9], "Đại Thanh": [73, 10, 8, 214.7], "Thuận An": [95, 6, 2, 343.6], "Vĩnh Thanh": [66, 4, 12, 254.9], "Mỹ Đức": [51, 6, 5, 262.6], "Xuân Đỉnh": [133, 9, 45, 172.7], "Hòa Lạc": [109, 26, 13, 441.4], "Thanh Xuân": [431, 28, 261, 118.0], "Vĩnh Hưng": [86, 9, 25, 117.4], "Vĩnh Tuy": [276, 19, 180, 97.4], "Sơn Đồng": [113, 5, 18, 337.6], "Thanh Trì": [116, 13, 19, 155.9], "Phú Nghĩa": [61, 3, 3, 305.1], "Hoài Đức": [111, 15, 22, 276.9], "Hồng Sơn": [77, 1, 5, 322.2], "Hòa Phú": [67, 1, 9, 243.2], "Hưng Đạo": [33, 0, 1, 203.0], "Kiến Hưng": [96, 3, 18, 138.8], "Việt Hưng": [263, 29, 95, 356.7], "Hà Đông": [425, 40, 131, 277.7], "Trần Phú": [84, 2, 9, 289.4], "Phúc Lợi": [196, 35, 42, 302.7], "Bồ Đề": [393, 31, 153, 307.9], "Long Biên": [312, 17, 171, 379.7], "Gia Lâm": [579, 49, 60, 613.6], "Bát Tràng": [104, 3, 13, 276.5], "Phù Đổng": [194, 14, 17, 454.1], "Đông Anh": [280, 21, 51, 635.5], "Thư Lâm": [112, 10, 9, 496.0], "Thiên Lộc": [92, 8, 7, 309.6], "Phúc Thịnh": [132, 10, 8, 491.3], "Phú Lương": [40, 5, 9, 138.3], "Hoàn Kiếm": [1827, 81, 1149, 73.4], "Ba Đình": [592, 87, 289, 145.0], "Cửa Nam": [512, 98, 263, 71.7], "Hai Bà Trưng": [920, 86, 641, 120.6], "Văn Miếu - Quốc Tử Giám": [303, 20, 153, 69.5], "Kim Liên": [418, 38, 242, 97.5], "Bạch Mai": [312, 43, 131, 120.9], "Ô Chợ Dừa": [239, 34, 99, 70.8], "Đống Đa": [335, 31, 170, 89.5], "Láng": [231, 22, 98, 73.0], "Giảng Võ": [376, 39, 145, 107.5], "Ngọc Hà": [245, 31, 92, 106.6], "Tây Hồ": [642, 34, 385, 186.4], "Hồng Hà": [201, 11, 78, 214.0], "Tương Mai": [230, 25, 76, 192.9], "Phương Liệt": [188, 24, 73, 122.3], "Hoàng Mai": [236, 30, 56, 279.7], "Định Công": [220, 11, 47, 196.6], "Khương Đình": [172, 14, 88, 103.1], "Yên Hòa": [428, 45, 221, 178.6], "Cầu Giấy": [458, 110, 219, 179.5], "Nghĩa Đô": [640, 109, 338, 184.8], "Phú Thượng": [82, 2, 16, 132.7], "Mê Linh": [66, 2, 4, 301.1], "Quang Minh": [61, 17, 10, 363.6], "Yên Lãng": [32, 0, 2, 323.5], "Tiến Thắng": [39, 0, 0, 297.6], "Nội Bài": [225, 11, 96, 523.0], "Sóc Sơn": [167, 13, 22, 674.2], "Đa Phúc": [61, 0, 1, 394.1], "Trung Giã": [75, 3, 1, 671.5], "Kim Anh": [62, 2, 10, 503.3], "Từ Liêm": [387, 48, 146, 340.2], "Đại Mỗ": [138, 17, 48, 151.8], "Thanh Liệt": [123, 14, 25, 140.0], "Hoàng Liệt": [124, 8, 45, 92.6], "Yên Sở": [76, 14, 17, 112.6], "Lĩnh Nam": [47, 6, 6, 121.4], "Phú Diễn": [153, 9, 53, 155.9], "Đông Ngạc": [652, 43, 446, 172.5], "Thượng Cát": [49, 6, 5, 131.3], "Tây Tựu": [93, 14, 34, 117.6], "Xuân Phương": [139, 4, 29, 208.6], "Tây Mỗ": [279, 10, 136, 154.1], "Dương Nội": [110, 4, 30, 187.3], "Yên Nghĩa": [62, 1, 12, 191.0], "Phúc Lộc": [68, 0, 2, 311.4], "Sơn Tây": [148, 12, 19, 236.8], "Ba Vì": [49, 0, 1, 292.0], "Phú Cát": [54, 4, 1, 431.4], "Dân Hòa": [48, 0, 1, 299.0], "Thường Tín": [106, 8, 30, 307.3], "Thượng Phúc": [54, 6, 1, 247.7], "Chương Dương": [28, 0, 3, 252.8], "Phượng Dực": [49, 1, 1, 339.3], "Phú Xuyên": [112, 8, 10, 483.4], "Đại Xuyên": [65, 1, 1, 409.2], "Chuyên Mỹ": [27, 0, 1, 232.9], "Ứng Hòa": [46, 1, 1, 389.4], "Hòa Xá": [54, 0, 3, 273.1], "Quốc Oai": [82, 5, 7, 294.9], "Ô Diên": [76, 2, 4, 312.4], "Ngọc Hồi": [67, 8, 5, 147.6], "Nam Phù": [62, 0, 6, 145.5], "Hồng Vân": [44, 5, 4, 265.5], "Đan Phượng": [70, 7, 8, 209.3], "Dương Hòa": [48, 3, 8, 231.9], "Chương Mỹ": [169, 9, 21, 352.3], "Xuân Mai": [128, 8, 23, 398.1], "Hương Sơn": [48, 1, 2, 263.1], "Yên Xuân": [36, 1, 0, 338.5], "Minh Châu": [7, 0, 0, 41.1], "Kiều Phú": [49, 4, 0, 324.9], "Hạ Bằng": [52, 2, 9, 278.8], "Thạch Thất": [45, 8, 3, 212.5], "Tây Phương": [58, 4, 7, 237.2], "Đoài Phương": [45, 0, 1, 419.1], "Yên Bài": [48, 1, 1, 354.9], "Tùng Thiện": [77, 4, 3, 313.6], "Phúc Thọ": [44, 4, 4, 317.9], "Hát Môn": [46, 1, 5, 328.8], "Liên Minh": [46, 0, 3, 215.4], "Suối Hai": [55, 0, 4, 297.6], "Bất Bạt": [77, 1, 1, 468.4], "Quảng Oai": [103, 9, 2, 417.4], "Vật Lại": [116, 9, 37, 512.4], "Vân Đình": [38, 2, 4, 264.1], "Phúc Sơn": [80, 1, 5, 335.5], "Ứng Thiên": [70, 0, 3, 242.5], "Thanh Oai": [57, 5, 4, 257.1], "Quảng Bị": [63, 1, 1, 308.4], "Tam Hưng": [35, 2, 1, 193.0]}, OLD={"Hàng Bạc": "Hoàn Kiếm", "Hàng Bồ": "Hoàn Kiếm", "Hàng Buồm": "Hoàn Kiếm", "Hàng Đào": "Hoàn Kiếm", "Hàng Gai": "Hoàn Kiếm", "Hàng Mã": "Hoàn Kiếm", "Lý Thái Tổ": "Hoàn Kiếm", "Đồng Xuân": "Hoàn Kiếm", "Tràng Tiền": "Hoàn Kiếm", "Hàng Bông": "Hoàn Kiếm", "Hàng Trống": "Hoàn Kiếm", "Cửa Đông": "Hoàn Kiếm", "Trần Hưng Đạo": "Cửa Nam", "Hàng Bài": "Cửa Nam", "Phan Chu Trinh": "Cửa Nam", "Quán Thánh": "Ba Đình", "Trúc Bạch": "Ba Đình", "Điện Biên": "Ba Đình", "Đội Cấn": "Ba Đình", "Kim Mã": "Ba Đình", "Thụy Khuê": "Ba Đình", "Ngọc Hà (cũ)": "Ngọc Hà", "Giảng Võ (cũ)": "Giảng Võ", "Láng Thượng": "Láng", "Láng Hạ": "Láng", "Ô Chợ Dừa (cũ)": "Ô Chợ Dừa", "Văn Miếu": "Văn Miếu - Quốc Tử Giám", "Quốc Tử Giám": "Văn Miếu - Quốc Tử Giám", "Bách Khoa": "Bạch Mai", "Quỳnh Mai": "Bạch Mai", "Minh Khai (Hai Bà Trưng)": "Bạch Mai", "Đồng Tâm": "Bạch Mai", "Lê Đại Hành": "Bạch Mai", "Phương Mai": "Bạch Mai", "Trương Định": "Bạch Mai", "Quận Hoàn Kiếm": "Hoàn Kiếm / Cửa Nam", "Quận Ba Đình": "Ba Đình / Ngọc Hà / Giảng Võ", "Quận Đống Đa": "Đống Đa / Láng / Ô Chợ Dừa / Kim Liên / Văn Miếu - Quốc Tử Giám", "Quận Hai Bà Trưng": "Hai Bà Trưng / Bạch Mai / Vĩnh Tuy", "Quận Cầu Giấy": "Cầu Giấy / Nghĩa Đô / Yên Hòa", "Quận Thanh Xuân": "Thanh Xuân / Khương Đình / Phương Liệt", "Quận Hoàng Mai": "Hoàng Mai / Định Công / Hoàng Liệt / Tương Mai / Yên Sở / Vĩnh Hưng / Lĩnh Nam", "Quận Long Biên": "Long Biên / Bồ Đề / Phúc Lợi / Việt Hưng", "Quận Hà Đông": "Hà Đông / Dương Nội / Kiến Hưng / Phú Lương / Yên Nghĩa", "Quận Tây Hồ": "Tây Hồ / Phú Thượng", "Quận Bắc Từ Liêm": "Đông Ngạc / Phú Diễn / Tây Tựu / Thượng Cát / Xuân Đỉnh", "Quận Nam Từ Liêm": "Từ Liêm / Xuân Phương / Tây Mỗ / Đại Mỗ", "Huyện Đông Anh": "Đông Anh / Thư Lâm / Phúc Thịnh / Thiên Lộc / Vĩnh Thanh", "Huyện Gia Lâm": "Gia Lâm / Thuận An / Bát Tràng / Phù Đổng", "Huyện Thanh Trì": "Thanh Trì / Đại Thanh / Nam Phù / Ngọc Hồi", "Huyện Hoài Đức": "Hoài Đức / Dương Hòa / Sơn Đồng / An Khánh", "Huyện Đan Phượng": "Đan Phượng / Ô Diên / Liên Minh", "Huyện Quốc Oai": "Quốc Oai / Hưng Đạo / Kiều Phú / Phú Cát", "Huyện Thạch Thất": "Thạch Thất / Hạ Bằng / Tây Phương / Hòa Lạc", "Huyện Chương Mỹ": "Chương Mỹ / Phú Nghĩa / Xuân Mai / Trần Phú / Hòa Phú / Quảng Bị", "Huyện Thanh Oai": "Thanh Oai / Bình Minh / Tam Hưng / Dân Hòa", "Huyện Thường Tín": "Thường Tín / Thượng Phúc / Chương Dương / Hồng Vân", "Huyện Phú Xuyên": "Phú Xuyên / Phượng Dực / Chuyên Mỹ / Đại Xuyên", "Huyện Ứng Hòa": "Ứng Hòa / Vân Đình / Ứng Thiên / Hòa Xá", "Huyện Mỹ Đức": "Mỹ Đức / Hồng Sơn / Phúc Sơn / Hương Sơn", "Huyện Ba Vì": "Ba Vì / Quảng Oai / Vật Lại / Cổ Đô / Bất Bạt / Suối Hai / Yên Bài / Minh Châu", "Huyện Phúc Thọ": "Phúc Thọ / Phúc Lộc / Hát Môn", "Huyện Sóc Sơn": "Sóc Sơn / Đa Phúc / Nội Bài / Trung Giã / Kim Anh", "Huyện Mê Linh": "Mê Linh / Quang Minh / Tiến Thắng / Yên Lãng", "Thị xã Sơn Tây": "Sơn Tây / Đoài Phương / Tùng Thiện", "Trâu Quỳ": "Gia Lâm", "Văn Điển": "Thanh Trì", "Đông Anh (thị trấn)": "Thư Lâm / Đông Anh / Phúc Thịnh", "Xuân Mai (thị trấn)": "Xuân Mai", "Phùng": "Đan Phượng", "Trạm Trôi": "Hoài Đức", "Kim Bài": "Thanh Oai", "Vân Đình (thị trấn)": "Vân Đình", "Đại Nghĩa": "Mỹ Đức", "Tây Đằng": "Minh Châu / Quảng Oai", "Phúc Thọ (thị trấn)": "Phúc Thọ", "Liên Quan": "Thạch Thất", "Quốc Oai (thị trấn)": "Tây Phương / Quốc Oai", "Thường Tín (thị trấn)": "Thường Tín", "Phú Minh": "Phú Xuyên", "Yên Viên": "Phù Đổng"};
+var tabs=document.querySelector(".tabs");
+if(tabs&&!tabs.querySelector('[data-tab="geo"]')){
+ var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");
+ b.dataset.tab="geo";b.setAttribute("aria-selected","false");b.textContent="Phân cụm & Tra cứu";
+ b.addEventListener("click",function(){showTab("geo")});
+ var anchor=tabs.querySelector('[data-tab="business"]');
+ if(anchor&&anchor.nextSibling)tabs.insertBefore(b,anchor.nextSibling);else tabs.appendChild(b);
+}
+function fmt(n){return Math.round(n).toLocaleString("vi-VN")}
+function cluster(w){
+ var p=POI[w.ten]||[0,0,0,0], poi10k=p[0]/w.dan_so_2025*10000;
+ if(w.mat_do>=20000)return[0,"Lõi đô thị mật độ cao",poi10k];
+ if(w.mat_do>=8000)return[1,"Đô thị thương mại - dân cư",poi10k];
+ if(w.mat_do>=2500)return[2,"Dân cư đang đô thị hóa",poi10k];
+ return[3,"Ngoại vi diện tích lớn",poi10k];
+}
+var counts=[0,0,0,0],rows=[];
+WARDS126.forEach(function(w){var c=cluster(w);counts[c[0]]++;rows.push({w:w,c:c,p:POI[w.ten]||[0,0,0,0]})});
+var sec=document.createElement("section");
+sec.className="tabpanel";sec.id="tab-geo";sec.hidden=true;
+var tiles=rows.slice().sort(function(a,b){return b.w.mat_do-a.w.mat_do}).map(function(r){
+ return '<button type="button" class="geo-tile geo-c'+r.c[0]+'" data-geo-ward="'+r.w.ten+'">'+r.w.ten+'<small>'+fmt(r.w.mat_do)+' dân/km² - '+fmt(r.p[0])+' POI</small></button>'}).join("");
+var oldOpts=Object.keys(OLD).sort().map(function(k){return '<option value="'+k+'">'}).join("");
+var wardOpts=rows.map(function(r){return '<option value="'+r.w.ten+'">'+r.w.loai+' '+r.w.ten+'</option>'}).join("");
+sec.innerHTML=
+'<div class="geo-hero"><h2>Phân cụm địa bàn, tra cứu tên cũ - tên mới và vùng phục vụ</h2>'
++'<p>Phân cụm 126 xã/phường theo mật độ dân số và POI ghi nhận. Tra cứu tên quận/huyện/phường/xã cũ sau sáp nhập. Vùng phục vụ 500 m - 1 km - 3 km quanh địa bàn chọn. Bản đồ nền vẫn là WeMap tại mục Bản đồ WeMap.</p></div>'
+
++'<div class="card"><h2>Trạng thái và nguồn dữ liệu hành chính</h2><div style="overflow-x:auto"><table class="geo-table"><tr><th>Lớp dữ liệu</th><th>Nguồn</th><th>Cập nhật</th><th>Trạng thái</th></tr>'
++'<tr><td>126 xã/phường, dân số, diện tích</td><td>Nghị quyết 1656/NQ-UBTVQH15, sắp xếp 2025</td><td>2025</td><td>Đủ 126/126, tổng 8.807.523 dân</td></tr>'
++'<tr><td>Ranh giới xã/phường</td><td>OpenStreetMap qua Geofabrik, đối chiếu iHanoi</td><td>Pipeline 24/12/2026</td><td>126/126 hình học cộng đồng, chưa phải bản đồ địa chính chính thức</td></tr>'
++'<tr><td>POI, công ty, đường/ngõ</td><td>Geofabrik/OpenStreetMap</td><td>Pipeline 24/12/2026</td><td>21.411 POI, 1.858 công ty/tổ chức, 33.799,8 km đường/ngõ</td></tr>'
++'<tr><td>Trụ sở UBND</td><td>Thông báo 729/TB-UBND, khớp tọa độ OSM</td><td>24/12/2026</td><td>Địa chỉ 126/126, tọa độ 74/126</td></tr>'
++'<tr><td>Bản đồ nền, tìm kiếm, định tuyến</td><td>WeMap SDK</td><td>Theo phiên bản SDK</td><td>Bắt buộc dùng WeMap, không nền dự phòng</td></tr></table></div></div>'
+
++'<div class="card"><h2>Tra cứu tên cũ - tên mới sau sáp nhập</h2>'
++'<p class="note">Nhập tên quận/huyện cũ, phường/xã cũ hoặc thị trấn cũ. Kết quả là gợi ý tra cứu theo sắp xếp 2025, đối chiếu Nghị quyết 1656 khi cần văn bản chính thức.</p>'
++'<input class="geo-input" id="geoOld" list="geoOldList" placeholder="Ví dụ: Hàng Bạc, Quận Cầu Giấy, Trâu Quỳ" aria-label="Tra cứu tên cũ">'
++'<datalist id="geoOldList">'+oldOpts+'</datalist><div class="geo-result" id="geoOldOut">Nhập tên cũ để xem đơn vị mới tương ứng.</div></div>'
+
++'<div class="card"><h2>Phân cụm địa bàn - 4 cụm</h2>'
++'<p class="note">Quy tắc minh bạch: mật độ từ 20.000 dân/km² là lõi đô thị; 8.000-20.000 là đô thị thương mại - dân cư; 2.500-8.000 là dân cư đang đô thị hóa; dưới 2.500 là ngoại vi diện tích lớn. POI/10.000 dân và điểm kinh doanh/10.000 dân là proxy hoạt động kinh tế ghi nhận trong OSM, không phải thu nhập thật.</p>'
++'<div class="geo-grid">'
++'<div class="geo-card"><h3>Lõi đô thị mật độ cao</h3><div class="geo-big">'+counts[0]+' đơn vị</div><p>Cầu đi bộ, giao hàng nhanh, mặt bằng nhỏ, cạnh tranh cao.</p></div>'
++'<div class="geo-card"><h3>Đô thị thương mại - dân cư</h3><div class="geo-big">'+counts[1]+' đơn vị</div><p>Cân bằng dân cư và thương mại, phù hợp cửa hàng tiện lợi, F&amp;B, dịch vụ.</p></div>'
++'<div class="geo-card"><h3>Dân cư đang đô thị hóa</h3><div class="geo-big">'+counts[2]+' đơn vị</div><p>Nhu cầu tăng theo khu dân cư mới, kiểm tra POI thiếu ghi nhận trước khi kết luận khoảng trống.</p></div>'
++'<div class="geo-card"><h3>Ngoại vi diện tích lớn</h3><div class="geo-big">'+counts[3]+' đơn vị</div><p>Logistics, kho, sản xuất, nông nghiệp đô thị; bán kính phục vụ dài hơn.</p></div></div>'
++'<h3>Lưới ô địa bàn theo cụm - bấm để tính vùng phục vụ</h3><div class="geo-tiles">'+tiles+'</div></div>'
+
++'<div class="card"><h2>Vùng phục vụ catchment và thời gian di chuyển</h2>'
++'<p class="note">Ước lượng dân số trong bán kính theo mật độ trung bình của xã/phường, trần bằng dân số toàn đơn vị. Đây là ước lượng hình học, không phải đếm người thật và không thay định tuyến WeMap.</p>'
++'<label class="f" for="geoWard">Địa bàn</label><select id="geoWard" class="geo-input">'+wardOpts+'</select>'
++'<div class="geo-seg" style="margin:12px 0"><button type="button" data-geo-r="0.5" aria-pressed="false">500 m</button><button type="button" data-geo-r="1" aria-pressed="true">1 km</button><button type="button" data-geo-r="3" aria-pressed="false">3 km</button></div>'
++'<div class="geo-result" id="geoCatch"></div>'
++'<div class="btnrow"><button type="button" class="btn" id="geoToMap">Mở Bản đồ WeMap</button></div></div>'
+
++'<div class="card"><h2>Chất lượng dữ liệu POI</h2><div class="geo-grid">'
++'<div class="geo-card"><h3>Danh mục</h3><div class="geo-big">11 nhóm</div><p>21.411 POI có tên: giao thông 4.672, mua sắm 4.292, ăn uống 3.497, giáo dục 2.440, di tích/văn hóa 1.242, tài chính 1.141, giải trí 1.135, dịch vụ 903, lưu trú 827, hành chính 718, y tế 544.</p></div>'
++'<div class="geo-card"><h3>Địa chỉ</h3><div class="geo-big">7.590 / 21.411</div><p>35,4% POI có trường địa chỉ trong bản trích OSM. Thiếu địa chỉ không đồng nghĩa không tồn tại.</p></div>'
++'<div class="geo-card"><h3>Thương hiệu</h3><div class="geo-big">Chưa tách</div><p>Bản trích hiện tại chưa có trường thương hiệu chuẩn hóa. Không suy diễn thương hiệu từ tên khi chưa đối chiếu.</p></div>'
++'<div class="geo-card"><h3>Trạng thái hoạt động</h3><div class="geo-big">Chưa xác minh</div><p>OSM không bảo đảm điểm còn mở. Cần dấu vết nền tảng hoặc kiểm chứng từ xa theo ngày trước khi dùng làm đối thủ thật.</p></div>'
++'<div class="geo-card"><h3>Ngày xác minh</h3><div class="geo-big">24/12/2026</div><p>Ngày chạy pipeline trích xuất, không phải ngày từng POI được xác minh tại chỗ.</p></div>'
++'<div class="geo-card"><h3>Độ phủ</h3><div class="geo-big">Tương đối</div><p>OSM thiên về trung tâm và đường chính, thiếu ngõ nhỏ và ngoại vi. Dùng để so mật độ tương đối, không dùng làm tổng cơ sở thật.</p></div>'
++'</div></div>';
+var foot=document.querySelector("footer.site-footer");
+if(foot&&foot.parentNode)foot.parentNode.insertBefore(sec,foot);else document.body.appendChild(sec);
+var radius=1;
+function norm(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").trim()}
+document.getElementById("geoOld").addEventListener("input",function(){
+ var q=this.value.trim(),out=document.getElementById("geoOldOut");
+ if(!q){out.textContent="Nhập tên cũ để xem đơn vị mới tương ứng.";return}
+ if(OLD[q]){out.textContent=q+" → "+OLD[q];return}
+ var nq=norm(q),hits=Object.keys(OLD).filter(function(k){return norm(k).indexOf(nq)>=0}).slice(0,8);
+ var whits=WARDS126.filter(function(w){return norm(w.ten).indexOf(nq)>=0}).slice(0,8);
+ var parts=hits.map(function(k){return k+" → "+OLD[k]});
+ if(whits.length)parts.push("Tên mới khớp: "+whits.map(function(w){return w.loai+" "+w.ten}).join(", "));
+ out.textContent=parts.length?parts.join(" | "):"Chưa có trong bảng tra cứu rút gọn. Đối chiếu Nghị quyết 1656 hoặc bản đồ số iHanoi.";
+});
+function catchment(){
+ var name=document.getElementById("geoWard").value;
+ var w=WARDS126.filter(function(x){return x.ten===name})[0];if(!w)return;
+ var p=POI[name]||[0,0,0,0],area=Math.PI*radius*radius;
+ var pop=Math.min(w.dan_so_2025,w.mat_do*area);
+ var poiEst=Math.min(p[0],Math.round(p[0]*Math.min(1,area/w.dien_tich_km2)));
+ var walk=Math.round(radius/5*60),bike=Math.round(radius/25*60),car=Math.round(radius/30*60);
+ document.getElementById("geoCatch").innerHTML=
+  "<strong>"+w.loai+" "+w.ten+"</strong> - bán kính "+String(radius).replace(".",",")+" km: dân số ước lượng "+fmt(pop)
+  +" người, POI ước lượng theo diện tích "+fmt(poiEst)+" điểm. Thời gian thẳng ước lượng: đi bộ "+walk+" phút, xe máy "+bike+" phút, ô tô "+car+" phút. "
+  +"Cụm: "+cluster(w)[1]+". POI toàn đơn vị "+fmt(p[0])+", công ty/tổ chức "+fmt(p[1])+", điểm kinh doanh "+fmt(p[2])+".";
+}
+document.getElementById("geoWard").value="Hoàn Kiếm";
+document.getElementById("geoWard").addEventListener("change",catchment);
+sec.querySelectorAll("[data-geo-r]").forEach(function(btn){btn.addEventListener("click",function(){
+ radius=parseFloat(btn.dataset.geoR);
+ sec.querySelectorAll("[data-geo-r]").forEach(function(x){x.setAttribute("aria-pressed",x===btn?"true":"false")});
+ catchment();
+})});
+sec.querySelectorAll("[data-geo-ward]").forEach(function(tile){tile.addEventListener("click",function(){
+ document.getElementById("geoWard").value=tile.dataset.geoWard;catchment();
+ document.getElementById("geoCatch").scrollIntoView({behavior:"smooth",block:"center"});
+})});
+document.getElementById("geoToMap").addEventListener("click",function(){showTab("map")});
+catchment();
+var q=new URLSearchParams(location.search).get("tab");
+if(q&&document.getElementById("tab-"+q))showTab(q);
+})();
+</script>
+
 </body>
 </html>

@@ -199,3 +199,11 @@ Từ 25/12/2026 giao diện dùng ảnh thật thay tranh vẽ: nền hero Tổn
 ## Ghi chú kiểm tra tương phản (24/12/2026)
 
 Toàn bộ 14 tab được quét tự động bằng Chromium headless ở 1440×900 và 390×844, chế độ sáng và tối: tính màu chữ/nền hiệu dụng của mọi phần tử có chữ (gồm bảng, thẻ, nút, ô nhập, placeholder, trạng thái disabled, badge, chú giải, popup bản đồ, modal, toast, footer) và đối chiếu WCAG (≥4,5 cho chữ thường, ≥3 cho chữ lớn). Sau khi sửa, số phần tử không đạt bằng 0 ở cả bốn cấu hình quét; giao diện giữ bảng màu sáng tương phản cao bất kể chế độ màu của hệ điều hành.
+## Phân cụm địa bàn, tra cứu tên cũ - tên mới, catchment, chất lượng POI
+
+- Trạng thái và nguồn dữ liệu hành chính: Nghị quyết 1656/NQ-UBTVQH15, ranh giới OSM/Geofabrik đối chiếu iHanoi, pipeline 24/12/2026, trụ sở UBND địa chỉ 126/126 và tọa độ 74/126.
+- Tra cứu tên quận/huyện/phường/xã/thị trấn cũ sang đơn vị mới sau sáp nhập 2025, ghi rõ là gợi ý tra cứu và đối chiếu văn bản chính thức khi cần.
+- Phân cụm 126 xã/phường thành 4 cụm theo mật độ dân số, kèm POI ghi nhận; POI và điểm kinh doanh trên 10.000 dân là proxy hoạt động kinh tế, không phải thu nhập thật.
+- Vùng phục vụ catchment 500 m - 1 km - 3 km: dân số và POI ước lượng hình học theo mật độ trung bình, thời gian di chuyển thẳng ước lượng, không thay định tuyến WeMap.
+- Chất lượng POI: 11 nhóm danh mục, địa chỉ 7.590/21.411, thương hiệu chưa tách, trạng thái hoạt động chưa xác minh, ngày pipeline không phải ngày xác minh từng điểm.
+- Bản đồ nền, tìm kiếm và định tuyến vẫn bắt buộc dùng WeMap SDK, không nền dự phòng.
