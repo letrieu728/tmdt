@@ -144,3 +144,10 @@ create policy app_settings_insert on public.app_settings
 drop policy if exists app_settings_update on public.app_settings;
 create policy app_settings_update on public.app_settings
   for update to anon, authenticated using (true) with check (true);
+
+-- Data API grants (RLS policy o tren van la lop kiem soat dong)
+grant select, insert, update, delete on public.shortlist_items to anon, authenticated;
+grant select, insert, update on public.user_sources to anon, authenticated;
+grant select, insert on public.activity_log to anon, authenticated;
+grant select, insert on public.imported_datasets to anon, authenticated;
+grant select, insert, update on public.app_settings to anon, authenticated;

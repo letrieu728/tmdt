@@ -1287,7 +1287,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
 
   <div class="card" id="dbCard">
     <h2 id="dbTitle">Cơ sở dữ liệu cục bộ (IndexedDB)</h2>
-    <p class="note" id="dbNote">Dữ liệu lưu trong IndexedDB của trình duyệt này theo bảng: areas, survey_responses, competitors, fieldwork_stops, decisions, sources, shortlist, settings, ecommerce_competitors, near_expiry_inventory. Đây là lớp cục bộ dự phòng; dữ liệu dùng chung nằm ở thẻ Supabase ngay dưới khi đã cấu hình Project URL + anon key. Token WeMap không lưu vào cơ sở dữ liệu xuất ra.</p>
+    <p class="note" id="dbNote">Dữ liệu lưu trong IndexedDB của trình duyệt này theo bảng: areas, survey_responses, competitors, fieldwork_stops, decisions, sources, shortlist, settings, ecommerce_competitors, near_expiry_inventory. Đây là lớp cục bộ dự phòng; dữ liệu dùng chung nằm trên Supabase với cấu hình mặc định đã cắm sẵn ở thẻ ngay dưới. Token WeMap không lưu vào cơ sở dữ liệu xuất ra.</p>
     <div id="loginLogBox"><h3>Nhật ký đăng nhập (Admin)</h3><div id="loginLogList"><p class="note">Chưa có nhật ký đăng nhập trong trình duyệt này.</p></div></div><div id="dbCounts"><p class="note">Đang đọc cơ sở dữ liệu…</p></div>
     <div class="btnrow">
       <button type="button" class="btn secondary" id="dbSync">Đồng bộ vào IndexedDB</button>
@@ -1303,7 +1303,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
 
   <div class="card" id="supabaseCard">
     <h2>Cơ sở dữ liệu dùng chung (Supabase)</h2>
-    <p class="note" id="supabaseStatus" role="status" aria-live="polite">Đang dùng dữ liệu cục bộ (IndexedDB/localStorage). Chưa cấu hình Supabase.</p>
+    <p class="note" id="supabaseStatus" role="status" aria-live="polite">Đang kết nối database máy chủ Supabase. Nếu mất mạng, web tự dùng dữ liệu cục bộ (IndexedDB/localStorage).</p>
     <p class="note">Khi đã cấu hình, danh sách rút gọn kèm ghi chú, nguồn dữ liệu người dùng thêm, nhật ký thao tác và trạng thái ngành/địa bàn được lưu trên Supabase Postgres để nhiều máy cùng thấy. Mất mạng hoặc chưa cấu hình thì web tự dùng dữ liệu cục bộ như trước. Chỉ dán <strong>Project URL</strong> và <strong>anon key</strong>; tuyệt đối không dán service_role key. Đăng nhập trong web vẫn là demo phía client, chưa phải Supabase Auth, nên không lưu dữ liệu nhạy cảm vào database dùng chung này.</p>
     <div class="grid grid2">
       <div><label class="f" for="supabaseUrl">Supabase Project URL</label><input id="supabaseUrl" type="url" autocomplete="off" placeholder="https://xxxx.supabase.co"></div>
@@ -1314,7 +1314,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
       <button type="button" class="btn secondary" id="supabaseSyncNow">Đồng bộ ngay</button>
       <button type="button" class="btn secondary" id="supabaseClear">Bỏ cấu hình Supabase</button>
     </div>
-    <p class="note">Chưa có project: tạo project miễn phí tại supabase.com, mở SQL Editor, dán toàn bộ file <code>supabase/schema.sql</code> trong repo rồi Run, sau đó lấy Project URL + anon key ở Project Settings &gt; API và dán vào hai ô trên.</p>
+    <p class="note">Project Supabase của nhóm đã được tạo, schema 5 bảng đã chạy và cấu hình mặc định đã cắm sẵn: mở web là dùng database máy chủ. Hai ô trên chỉ dùng khi muốn đổi sang project khác; bấm Bỏ cấu hình Supabase để quay về dữ liệu cục bộ trên trình duyệt này.</p>
   </div>
 
   <div class="card" id="reportCard">
@@ -5531,7 +5531,7 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{
    Config: window.HMR_SUPABASE_CONFIG {url, anonKey} in code (empty by
    default) or saved by the user in this browser. Only the anon key is
    used; never put a service_role key in client code. */
-window.HMR_SUPABASE_CONFIG = window.HMR_SUPABASE_CONFIG || {url:"", anonKey:""};
+window.HMR_SUPABASE_CONFIG = window.HMR_SUPABASE_CONFIG || {url:"https://xzcvlgdkxlzkzjftgsec.supabase.co", anonKey:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh6Y3ZsZ2RreGx6a3pqZnRnc2VjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTgxNzc3MTMsImV4cCI6MjExMzc1MzcxM30.UglxNw8YcOs-tWhGhg3MCSpXVbazMcLeMpeSIZeEUKc"};
 (function(){
 "use strict";
 var CFG_KEY="hmr-supabase-config-v1";
@@ -5539,7 +5539,8 @@ function el(id){return document.getElementById(id);}
 function cfg(){
   var c={url:(window.HMR_SUPABASE_CONFIG.url||"").trim(),anonKey:(window.HMR_SUPABASE_CONFIG.anonKey||"").trim()};
   try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"null");
-    if(saved&&saved.url&&saved.anonKey){c.url=String(saved.url).trim();c.anonKey=String(saved.anonKey).trim();}}catch(e){}
+    if(saved&&saved.disabled){c.url="";c.anonKey="";}
+    else if(saved&&saved.url&&saved.anonKey){c.url=String(saved.url).trim();c.anonKey=String(saved.anonKey).trim();}}catch(e){}
   c.url=c.url.replace(/\/+$/,"");
   return c;
 }
@@ -5726,7 +5727,8 @@ function bind(){
   });
   if(el("supabaseSyncNow"))el("supabaseSyncNow").addEventListener("click",function(){syncNow(true);});
   if(el("supabaseClear"))el("supabaseClear").addEventListener("click",function(){
-    try{localStorage.removeItem(CFG_KEY);}catch(e){}
+    try{localStorage.setItem(CFG_KEY,JSON.stringify({disabled:true}));}catch(e){}
+    if(el("supabaseUrl"))el("supabaseUrl").value="";
     online=false;knownIds=null;refreshStatus();
   });
   refreshStatus();

@@ -58,7 +58,7 @@ Kết quả đầu ra là **danh sách rút gọn có điều kiện kèm lý do
 - Backtest proxy nội bộ và phân tích độ nhạy/đảo hạng khi đổi trọng số, scatter matrix 2×2 cầu-cung POI.
 - Hòa vốn và kịch bản kinh tế, nhật ký quyết định, KPI dự báo/thực tế, tải biên bản quyết định dạng Markdown; so sánh mặt bằng A/B/C và phiếu thực địa ở các tab liên quan.
 
-Ngoài ra: đăng nhập demo cục bộ theo vai trò (Admin/Analyst/Viewer) chỉ trong trình duyệt, cơ sở dữ liệu dùng chung Supabase Postgres (khi đã cấu hình) với IndexedDB/localStorage làm lớp dự phòng, giao diện 5 ngôn ngữ (VI/EN/ZH/KO/JA), xuất/nhập CSV/JSON dự án, báo cáo in/PDF. Đăng nhập chưa phải xác thực máy chủ.
+Ngoài ra: đăng nhập demo cục bộ theo vai trò (Admin/Analyst/Viewer) chỉ trong trình duyệt, cơ sở dữ liệu dùng chung Supabase Postgres (project đã tạo, cấu hình mặc định đã cắm sẵn) với IndexedDB/localStorage làm lớp dự phòng, giao diện 5 ngôn ngữ (VI/EN/ZH/KO/JA), xuất/nhập CSV/JSON dự án, báo cáo in/PDF. Đăng nhập chưa phải xác thực máy chủ.
 
 ## Dữ liệu: 6 nhóm lớp chính và lớp bổ sung
 
@@ -118,18 +118,13 @@ hanoi-market-research-plus/
         └── rent-snapshot-2026-12-24.csv    # Snapshot giá thuê 24/12/2026
 ```
 
-Ứng dụng là static site một file HTML chính, không cần build step. Dữ liệu dùng chung lưu trên Supabase Postgres qua REST API khi đã cấu hình; chưa cấu hình hoặc mất mạng thì tự dùng IndexedDB/localStorage trong trình duyệt. Xuất JSON ở tab Dữ liệu & Giới hạn vẫn dùng để sao lưu hoặc chuyển thiết bị.
+Ứng dụng là static site một file HTML chính, không cần build step. Dữ liệu dùng chung lưu trên Supabase Postgres qua REST API với cấu hình mặc định đã cắm sẵn trong `index.html` (Project URL + anon key công khai); bỏ cấu hình hoặc mất mạng thì tự dùng IndexedDB/localStorage trong trình duyệt. Xuất JSON ở tab Dữ liệu & Giới hạn vẫn dùng để sao lưu hoặc chuyển thiết bị.
 
 ## Cơ sở dữ liệu dùng chung (Supabase)
 
 Bảng trên Supabase: `shortlist_items` (danh sách rút gọn + ghi chú theo địa bàn), `user_sources` (nguồn dữ liệu người dùng thêm), `activity_log` (nhật ký thao tác, chỉ ghi thêm), `imported_datasets` (dữ liệu import, payload giới hạn 512 KB), `app_settings` (ngành/địa bàn đang chọn). Mọi bảng bật Row Level Security; policy cho phép đọc/ghi các bảng cộng tác này bằng anon key, xóa chỉ từng dòng shortlist, không xóa toàn bộ bảng qua API. Giới hạn độ dài/kích thước nằm trong `supabase/schema.sql`.
 
-Thiết lập một lần:
-
-1. Tạo project tại supabase.com (gói miễn phí đủ cho nhu cầu nhóm).
-2. Mở SQL Editor, dán toàn bộ `supabase/schema.sql`, bấm Run.
-3. Lấy Project URL và anon key ở Project Settings > API.
-4. Mở web, tab Dữ liệu & Giới hạn, thẻ "Cơ sở dữ liệu dùng chung (Supabase)", dán URL + anon key, bấm "Lưu cấu hình & đồng bộ". Trạng thái hiện rõ đang dùng database máy chủ hay dữ liệu cục bộ.
+Trạng thái hiện tại: project Supabase đã được tạo ngày 25/12/2026, `supabase/schema.sql` đã chạy thành công với 5 bảng `shortlist_items`, `user_sources`, `activity_log`, `imported_datasets`, `app_settings`, và Project URL + anon key công khai đã cắm làm cấu hình mặc định trong `index.html`. Mở web là dùng database máy chủ Supabase; trạng thái ở tab Dữ liệu & Giới hạn hiện rõ đang dùng database máy chủ hay dữ liệu cục bộ. Muốn đổi project khác thì dán URL + anon key mới vào thẻ Supabase rồi bấm "Lưu cấu hình & đồng bộ"; bấm "Bỏ cấu hình Supabase" để quay về dữ liệu cục bộ trên trình duyệt đó. Tạo lại từ đầu: tạo project tại supabase.com, chạy `supabase/schema.sql` trong SQL Editor, lấy Project URL + anon key ở Project Settings > API.
 
 Giới hạn bảo mật, đọc kỹ: chỉ dùng anon key ở client, tuyệt đối không đưa service_role key vào web hay GitHub. Đăng nhập Admin/Analyst/Viewer trong web vẫn là demo phía client, chưa phải Supabase Auth, nên ai có anon key và biết URL đều đọc/ghi được các bảng cộng tác trên theo policy hiện tại. Không lưu dữ liệu nhạy cảm vào các bảng này. Khi cần riêng tư thật, bật Supabase Auth và đổi policy sang theo `auth.uid()`/thành viên workspace trước khi đưa dữ liệu riêng lên.
 
@@ -156,7 +151,7 @@ Deploy: đóng gói toàn bộ thư mục (index.html, README.md, data/) thành 
 - **Xác minh từ xa không phải thực địa:** dấu vết báo chí/nền tảng chỉ để lập danh sách kiểm tra; chưa đếm người, chưa phỏng vấn, chưa thu rating/menu theo quán có ngày dấu vết.
 - **Hình học ranh giới đang vẽ là OSM/Geofabrik,** chưa phải file GIS chính thức mở; căn cứ pháp lý là Nghị quyết 1656/NQ-UBTVQH15 và bản đồ số 126 xã/phường trên iHanoi. Khi ký thuê hoặc làm pháp lý phải đối chiếu hồ sơ địa giới chính thức.
 - **Chưa có dữ liệu sơ cấp:** khảo sát thật, đếm lưu lượng thực địa, giá chốt và doanh số thật đều đang trống; mô hình độ tin cậy trong web phản ánh trần này thay vì thổi phồng điểm.
-- **Đăng nhập vẫn là demo phía client:** database dùng chung Supabase đã có cho shortlist/ghi chú/nguồn/nhật ký/trạng thái, nhưng chưa có tài khoản máy chủ; policy anon đọc/ghi được nên không lưu dữ liệu nhạy cảm. Chưa cấu hình Supabase thì dữ liệu nhập tay chỉ ở trình duyệt và mất nếu xóa dữ liệu trình duyệt mà chưa xuất JSON.
+- **Đăng nhập vẫn là demo phía client:** database dùng chung Supabase đã có cho shortlist/ghi chú/nguồn/nhật ký/trạng thái, nhưng chưa có tài khoản máy chủ; policy anon đọc/ghi được nên không lưu dữ liệu nhạy cảm. Bỏ cấu hình Supabase hoặc mất mạng thì dữ liệu nhập tay tạm ở trình duyệt và mất nếu xóa dữ liệu trình duyệt mà chưa xuất JSON.
 - Số liệu phụ trợ toàn quốc (TMĐT, giao đồ ăn, chuỗi bán lẻ) được ghi rõ phạm vi Việt Nam, không tách thành số Hà Nội khi nguồn không tách.
 
 ## Điểm mạnh
