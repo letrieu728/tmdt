@@ -1,4 +1,4 @@
-# Market Research Hà Nội — Nghiên cứu thị trường & chọn địa điểm kinh doanh
+# Market Research Hà Nội - Nghiên cứu thị trường & chọn địa điểm kinh doanh
 
 Web nghiên cứu thị trường cho **Hà Nội** (không phải toàn quốc), phục vụ môn Thương mại điện tử và bài toán chọn địa điểm mở điểm kinh doanh: quán cà phê, siêu thị mini, nhà hàng, nhà thuốc, thời trang, điện tử, dịch vụ, giáo dục, văn phòng, logistics/vận tải và thực phẩm cận hạn. Ứng dụng chạy hoàn toàn ở phía trình duyệt (static site), dùng **WeMap** làm nền bản đồ, tìm kiếm địa điểm và định tuyến, kết hợp dữ liệu mở đã xử lý sẵn cho **126 xã/phường** sau sắp xếp hành chính 2025.
 
@@ -96,6 +96,7 @@ Dân số/diện tích 126 đơn vị theo hồ sơ sắp xếp hành chính 202
 ```text
 hanoi-market-research-plus/
 ├── index.html                  # Toàn bộ ứng dụng: giao diện, CSS, logic, dữ liệu nhúng
+├── assets/                     # 8 ảnh thật Hà Nội (hero, panel, banner tab) - xem mục Ảnh thật
 ├── README.md                   # Tài liệu này
 ├── supabase/
 │   └── schema.sql              # Schema + RLS policy dán vào Supabase SQL Editor
@@ -179,6 +180,21 @@ Deploy: đóng gói toàn bộ thư mục (index.html, README.md, data/) thành 
 4. Tách `index.html` thành module (giao diện, bản đồ, chấm điểm, dữ liệu) kèm kiểm thử tự động cho tính toán và tương phản.
 5. Supabase Auth + policy theo thành viên workspace để phân quyền thật trên database dùng chung hiện có; sao lưu định kỳ và nhật ký thay đổi chi tiết hơn.
 6. Thu thập dấu vết nền tảng hợp lệ theo điều khoản (ngày dấu vết, số đánh giá, menu/giá) và ảnh đường phố có ngày chụp cho từng mặt bằng ứng viên.
+
+## Ảnh thật Hà Nội (assets/)
+
+Từ 25/12/2026 giao diện dùng ảnh thật thay tranh vẽ: nền hero Tổng quan là Hồ Hoàn Kiếm, panel hồ sơ địa bàn là phố cổ, và banner đầu các tab Khách hàng (cà phê vỉa hè), Đối thủ (cửa hàng tiện lợi WinMart+), Bằng chứng (chợ Đồng Xuân), Quyết định (cầu Long Biên), Thương mại điện tử (giao hàng xe máy), Dữ liệu thứ cấp (Văn Miếu). Ảnh tải về `assets/` cạnh `index.html` (chỉ nén/cắt khung hiển thị, không sửa nội dung), chữ trên ảnh có lớp phủ tương phản và caption đậm. Đây là ảnh minh họa địa danh/khu vực, không phải ảnh của từng mặt bằng hay địa bàn đang chọn. Khi đóng gói deploy phải kèm thư mục `assets/` cùng `index.html`; thiếu ảnh thì trang tự ẩn khung ảnh, các module còn lại vẫn chạy. Credit đầy đủ cũng nằm trong footer web (mục "Nguồn ảnh thật Hà Nội").
+
+| Ảnh | File | Credit | Trang nguồn (page_url) | File ảnh gốc (media_url) |
+|---|---|---|---|---|
+| Hồ Hoàn Kiếm (nền hero Tổng quan) | `assets/ho-hoan-kiem.jpg` | Bem photography, CC BY 2.0, Wikimedia Commons | https://mapcarta.com/27412884 | https://upload.wikimedia.org/wikipedia/commons/thumb/3/3a/Ho_Hoan_Kiem_%2813574475044%29.jpg/960px-Ho_Hoan_Kiem_%2813574475044%29.jpg.webp |
+| Phố cổ Hà Nội (panel hồ sơ địa bàn) | `assets/pho-co-ha-noi.jpg` | Wikimedia Commons | https://www.yovotrip.com/destinations/hanoi | https://upload.wikimedia.org/wikipedia/commons/thumb/c/c6/Old_Quarter%2C_Hanoi_%285678877743%29.jpg/960px-Old_Quarter%2C_Hanoi_%285678877743%29.jpg |
+| Chợ Đồng Xuân (tab Bằng chứng) | `assets/cho-dong-xuan.jpg` | Wikimedia Commons | https://es.wikipedia.org/wiki/Han%C3%B3i | https://upload.wikimedia.org/wikipedia/commons/thumb/4/4f/Hanoi_cho_dong_xuan.jpg/960px-Hanoi_cho_dong_xuan.jpg |
+| Cầu Long Biên (tab Quyết định) | `assets/cau-long-bien.jpg` | Wikimedia Commons (Panoramio) | https://en.wikipedia.org/wiki/Long_Bien_Bridge | https://upload.wikimedia.org/wikipedia/commons/thumb/9/92/Long_Bi%C3%AAn_Bridge_-_panoramio.jpg/960px-Long_Bi%C3%AAn_Bridge_-_panoramio.jpg |
+| Văn Miếu (tab Dữ liệu thứ cấp) | `assets/van-mieu.jpg` | Lascar, Wikimedia Commons | https://revoucher.vn/bao-tang-my-thuat-viet-nam | https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Lascar_Entrance_to_The_Temple_of_Literature_%28Van_Mieu%29_%284550989230%29.jpg/1280px-Lascar_Entrance_to_The_Temple_of_Literature_%28Van_Mieu%29_%284550989230%29.jpg |
+| Phố cà phê Hà Nội (tab Khách hàng) | `assets/pho-ca-phe-ha-noi.jpg` | Local Vietnam | https://localvietnam.com/hanoi/instagram-spots-cafes-hanoi/ | https://localvietnam.com/wp-content/uploads/2024/07/hanoi-street-coffee-1-1024x685.jpg |
+| Cửa hàng tiện lợi WinMart+ (tab Đối thủ) | `assets/cua-hang-tien-loi-winmart.jpg` | Bnews (TTXVN) | https://bnews.vn/doanh-nghiep-tieu-dung-ban-le-viet-lien-tuc-but-pha/269712.html | https://image.bnews.vn/MediaUpload/Org/2022/11/24/wcm-da-chuyen-doi-60-cua-hang-winmart-thanh-cua-hang-win-20221124093806.jpg |
+| Giao hàng Hà Nội (tab Thương mại điện tử) | `assets/giao-hang-ha-noi.jpg` | Người Đưa Tin | https://www.nguoiduatin.vn/ha-noi-shipper-tat-bat-sau-khi-quan-an-chi-duoc-ban-mang-ve-204515614.htm | https://nguoiduatin.mediacdn.vn/media/pham-trong-tung/2021/05/26/shipper-loc.jpg |
 
 ## Ghi chú kiểm tra tương phản (24/12/2026)
 
