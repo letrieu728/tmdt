@@ -6256,5 +6256,288 @@ body dialog *,body .modal *,body .toast *,body .mapboxgl-popup-content *{color:#
 <style id="contrast-dark-note3">@media (prefers-color-scheme:dark){html body .card .note strong,html body .card .note b,html body .tabpanel .note strong,html body .tabpanel .note b,html body .card .note a,html body .tabpanel .note a{color:#0b3d2e!important;-webkit-text-fill-color:#0b3d2e}html body .journey .note strong,html body .cine-panel .note strong{color:#fdf3df!important;-webkit-text-fill-color:#fdf3df}}</style>
 <style id="contrast-dark-mid">@media (prefers-color-scheme:dark){html body .tabpanel span.mid,html body .card span.mid,html body .check span.mid{color:#e6f2e9!important;-webkit-text-fill-color:#e6f2e9;background:#123a2c!important}}</style>
 <style id="contrast-chip-legend">.cine .chip,.cine button:disabled,.cine select:disabled{background:#fffdf7!important;color:#12291f!important;-webkit-text-fill-color:#12291f;opacity:1!important;font-weight:700}.cine-legend *,.legend *{color:#24382f!important;opacity:1!important;font-weight:600}</style>
+<!-- ===== Mô hình hoạt động doanh nghiệp (25/12/2026) ===== -->
+<style id="business-model-css">
+#tab-business .bm-hero{background:#fffdf7;color:#12291f;border:1px solid #cfe0d5;border-left:6px solid #0b5a43;border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(11,61,46,.10)}
+#tab-business .card{background:#fffdf7!important;color:#12291f!important}
+#tab-business h2,#tab-business h3,#tab-business p,#tab-business li,#tab-business label,#tab-business td,#tab-business th{color:#12291f}
+#tab-business .note{color:#33473d!important;background:transparent!important}
+#tab-business .bm-concl{font-size:1.05rem;font-weight:700;color:#0b3d2e;background:#e7f4ec;border:1px solid #9fd3ba;border-radius:12px;padding:12px 14px}
+#tab-business .bm-ctx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin:14px 0}
+#tab-business .bm-ctx .stat{background:#f2f8f4!important;border:1px solid #b9d6c5}
+#tab-business .bm-ctx .num{color:#0b3d2e!important;font-size:1.25rem;word-break:break-word}
+#tab-business .bm-ctx .lbl{color:#33473d!important;font-weight:700}
+#tab-business .bm-canvas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:14px}
+#tab-business .bm-block{background:#ffffff;border:1px solid #b9d6c5;border-top:5px solid #116149;border-radius:14px;padding:14px}
+#tab-business .bm-block.warn-b{border-top-color:#b45309}
+#tab-business .bm-block h3{margin:0 0 6px;font-size:1.02rem;color:#0b3d2e}
+#tab-business .bm-block .q{font-weight:700;color:#12291f;margin:0 0 6px}
+#tab-business .bm-block textarea{min-height:74px;background:#fffdf7!important;color:#12291f!important;border:1px solid #8fb8a2}
+#tab-business .bm-block textarea::placeholder{color:#4f4636!important;opacity:1}
+#tab-business .bm-ev{font-size:.88rem;color:#33473d;margin:8px 0}
+#tab-business .bm-link{background:#0b3d2e!important;color:#ffffff!important;border:1px solid #0b3d2e;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;min-height:40px}
+#tab-business .bm-link:hover{background:#116149!important}
+#tab-business input,#tab-business select{background:#ffffff!important;color:#12291f!important;border:1px solid #8fb8a2}
+#tab-business input::placeholder{color:#4f4636!important;opacity:1}
+#tab-business .bm-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:12px;margin-top:14px}
+#tab-business .bm-out .stat{background:#f2f8f4!important;border:1px solid #b9d6c5}
+#tab-business .bm-out .num{color:#0b3d2e!important;font-size:1.3rem;word-break:break-word}
+#tab-business .bm-out .num.neg{color:#b3261e!important}
+#tab-business .bm-out .lbl{color:#33473d!important;font-weight:700}
+#tab-business .bm-bar-row{display:grid;grid-template-columns:minmax(130px,1fr) 2fr minmax(110px,auto);gap:10px;align-items:center;margin:8px 0;color:#12291f;font-weight:600}
+#tab-business .bm-bar{height:16px;background:#e3ede6;border:1px solid #b9d6c5;border-radius:99px;overflow:hidden}
+#tab-business .bm-bar i{display:block;height:100%;background:#116149}
+#tab-business .bm-bar.cost i{background:#b45309}
+#tab-business .bm-scroll{overflow-x:auto}
+#tab-business table{width:100%;border-collapse:collapse;min-width:640px;background:#ffffff}
+#tab-business th{background:#0b3d2e!important;color:#ffffff!important;text-align:left;padding:10px}
+#tab-business td{border-bottom:1px solid #cfe0d5;padding:10px;vertical-align:top;background:#ffffff!important}
+#tab-business .bm-badge{display:inline-block;background:#fdf0d5;color:#7a3c00;border:1px solid #b45309;border-radius:999px;padding:2px 10px;font-weight:700;font-size:.82rem;margin:2px 4px 2px 0}
+#tab-business .bm-badge.ok{background:#e7f4ec;color:#0b3d2e;border-color:#116149}
+#tab-business .bm-verdict{border-radius:12px;padding:12px 14px;font-weight:700;margin-top:12px;background:#fdf0d5;color:#5c2e00;border:1px solid #b45309}
+#tab-business .bm-verdict.good{background:#e7f4ec;color:#0b3d2e;border-color:#116149}
+#tab-business .bm-verdict.bad{background:#fdecea;color:#7a1710;border-color:#b3261e}
+@media(max-width:640px){#tab-business .bm-bar-row{grid-template-columns:1fr;gap:4px}#tab-business table{min-width:560px}}
+@media (prefers-color-scheme:dark){
+#tab-business .bm-hero,#tab-business .card{background:#fffdf7!important;color:#12291f!important}
+#tab-business h2,#tab-business h3,#tab-business p,#tab-business li,#tab-business label{color:#12291f!important;-webkit-text-fill-color:#12291f}
+#tab-business .note{color:#33473d!important;-webkit-text-fill-color:#33473d;background:transparent!important}
+#tab-business .bm-block h3{color:#0b3d2e!important;-webkit-text-fill-color:#0b3d2e}
+#tab-business .bm-ctx .num,#tab-business .bm-out .num{color:#0b3d2e!important;-webkit-text-fill-color:#0b3d2e}
+#tab-business .bm-out .num.neg{color:#b3261e!important;-webkit-text-fill-color:#b3261e}
+#tab-business a{color:#0b5a43!important;-webkit-text-fill-color:#0b5a43}
+}
+</style>
+<script id="business-model-js">
+(function(){
+function $(id){return document.getElementById(id)}
+if($("tab-business"))return;
+var tabs=document.querySelector(".tabs");
+if(tabs&&!tabs.querySelector('[data-tab="business"]')){
+ var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");
+ b.dataset.tab="business";b.setAttribute("aria-selected","false");b.textContent="Mô hình hoạt động";
+ b.addEventListener("click",function(){window.showTab("business")});
+ var ec=tabs.querySelector('[data-tab="ecommerce"]');
+ if(ec&&ec.nextSibling)tabs.insertBefore(b,ec.nextSibling);else tabs.appendChild(b);
+}
+var blocks=[
+ ["Khách hàng mục tiêu","Ai mua, ở đâu, trong bán kính nào, tần suất bao nhiêu?","Dân số/mật độ địa bàn đang chọn, phân khúc khảo sát, lưu lượng theo giờ. Chưa có khảo sát sơ cấp thì ghi rõ là giả định.","survey","Mở Khảo sát khách hàng","Ví dụ: hộ gia đình và nhân viên văn phòng trong 1 km, mua 2-3 lần/tuần..."],
+ ["Giá trị đề xuất","Khách trả tiền cho điều gì mà đối thủ quanh đây chưa làm tốt?","Giá và đánh giá đối thủ, khoảng trống cung - cầu, lý do chọn ghi từ khảo sát/phỏng vấn.","competitor","Mở Đối thủ","Ví dụ: nhanh trong 15 phút, giá rõ, chất lượng ổn định theo khung giờ..."],
+ ["Kênh bán và tiếp cận","Đơn đến từ cửa hàng, sàn, mạng xã hội hay O2O - tỷ trọng từng kênh?","Cơ cấu kênh và phí từng kênh ở mục Thương mại điện tử; kiểm tra biểu phí chính thức tại ngày quyết định.","ecommerce","Mở Thương mại điện tử","Ví dụ: tại chỗ 50%, sàn 30%, mạng xã hội 20%..."],
+ ["Quan hệ khách hàng","Giữ khách bằng gì: thành viên, combo, bảo hành, chăm sóc sau bán?","Tỷ lệ quay lại và tần suất mua giả định phải tách khỏi số đã đo; chưa đo thì ghi giả định.","survey","Mở Khảo sát khách hàng","Ví dụ: thẻ tích điểm, ưu đãi khung giờ thấp điểm..."],
+ ["Logistics và vận hành","Hàng đi từ đâu tới khách, bao lâu, qua ngõ/hẻm thế nào, hoàn hàng ra sao?","Đường/ngõ của địa bàn, bán kính giao, thời gian giao mục tiêu, điểm lấy hàng/đổi trả.","map","Mở Bản đồ WeMap","Ví dụ: kho tại cửa hàng, giao 3 km trong 45 phút, lấy tại quầy..."],
+ ["Đối tác và nguồn lực chính","Ai cấp hàng, mặt bằng, nhân sự, công nghệ - điều kiện và rủi ro phụ thuộc?","Hợp đồng/báo giá đối tác, giá thuê chào so với giá chốt cần hỏi thật tại điểm rút gọn.","compare","Mở So sánh A/B/C","Ví dụ: nhà cung cấp A/B, chủ mặt bằng, nền tảng giao hàng..."],
+ ["Doanh thu","Tiền đến từ đâu: bán lẻ, hoa hồng, phí giao, dịch vụ kèm theo?","AOV, số đơn/ngày, cơ cấu kênh. Doanh thu dự phóng là tính toán từ giả định, không phải doanh số đã bán.","market","Mở Quy mô và Xu hướng","Ví dụ: bán lẻ là chính, phí giao và combo là phụ..."],
+ ["Chi phí","Chi phí biến đổi theo đơn và chi phí cố định theo tháng gồm những gì?","Giá vốn/biên gộp, phí sàn, thanh toán, giao hàng, CAC, hoàn hàng, thuê, nhân sự.","decision","Mở Quyết định và Độ tin cậy","Ví dụ: thuê + nhân sự là cố định lớn nhất, CAC theo kênh..."],
+ ["Rủi ro và điều kiện bác bỏ","Điều gì xảy ra thì dừng hoặc đổi địa bàn/kênh thay vì cố ký thuê?","Ngưỡng hòa vốn, độ nhạy trọng số, độ phủ dữ liệu và bằng chứng công khai kèm giới hạn.","evidence","Mở Bằng chứng công khai","Ví dụ: hòa vốn cần trên X đơn/ngày ở kịch bản trung bình thì bác bỏ..."]
+];
+var sec=document.createElement("section");
+sec.className="tabpanel";sec.id="tab-business";sec.hidden=true;
+var canvasHtml=blocks.map(function(x,i){
+ return '<div class="bm-block'+(i===8?' warn-b':'')+'"><h3>'+(i+1)+'. '+x[0]+'</h3><p class="q">'+x[1]+'</p>'
+ +'<label class="f" for="bmCanvas'+i+'">Nội dung mô hình của bạn</label>'
+ +'<textarea id="bmCanvas'+i+'" data-bm-canvas="'+i+'" placeholder="'+x[5]+'"></textarea>'
+ +'<p class="bm-ev"><strong>Bằng chứng cần đối chiếu:</strong> '+x[2]+'</p>'
+ +'<button type="button" class="bm-link" data-bm-goto="'+x[3]+'">'+x[4]+' →</button></div>';
+}).join("");
+sec.innerHTML=
+'<figure class="real-banner"><img src="assets/pho-co-ha-noi.jpg" alt="Phố thương mại Hà Nội với nhà ống, xe máy và hàng quán hai bên đường" loading="lazy" decoding="async" style="object-position:center 45%"><figcaption>Phố thương mại Hà Nội - mô hình hoạt động gắn với địa bàn</figcaption><span class="real-credit">Ảnh: Wikimedia Commons</span></figure>'
++'<div class="bm-hero"><h2>Mô hình hoạt động doanh nghiệp</h2>'
++'<p class="bm-concl">Kết luận cần chốt: mô hình chỉ đứng vững khi khách hàng, kênh, logistics và kinh tế đơn hàng cùng đạt ở kịch bản trung bình - không chỉ ở kịch bản tốt.</p>'
++'<p class="note">Mục này nối các phần đã có trong hệ thống thành một mô hình duy nhất: khách hàng và giá trị (Khảo sát, Đối thủ), kênh và logistics (Thương mại điện tử, Bản đồ WeMap), doanh thu - chi phí - hòa vốn (Quy mô, Quyết định), rủi ro và bằng chứng (Bằng chứng công khai, Dữ liệu và Giới hạn). Số nhập tay và preset là <strong>giả định</strong>; dân số, POI, đường/ngõ là dữ liệu địa bàn đang chọn. Chưa có khảo sát sơ cấp, giá chốt thuê hay doanh số thật trong hệ thống - không trình bày dự phóng như kết quả đã đạt.</p>'
++'<span class="bm-badge ok">Địa bàn: dữ liệu 126 xã/phường</span><span class="bm-badge">Preset: giả định để sửa</span><span class="bm-badge">Chưa có: khảo sát sơ cấp, giá chốt, doanh số thật</span>'
++'<div class="bm-ctx">'
++'<div class="stat"><div class="lbl">Địa bàn đang chọn</div><div class="num" id="bmWard">-</div><p class="note" id="bmWardMeta">Chọn địa bàn ở Tổng quan để nối dữ liệu.</p></div>'
++'<div class="stat"><div class="lbl">Ngành đang chọn</div><div class="num" id="bmIndustry">-</div><p class="note">Đổi ngành ở đầu trang, preset bên dưới tự gợi ý lại khi bạn bấm áp dụng.</p></div>'
++'<div class="stat"><div class="lbl">Đối thủ quanh địa bàn</div><div class="num" id="bmBiz">-</div><p class="note">Địa điểm F&amp;B/bán lẻ ghi nhận trong OSM, không phải tổng cơ sở thật.</p></div>'
++'<div class="stat"><div class="lbl">Hòa vốn cần đạt</div><div class="num" id="bmBeHead">-</div><p class="note">Tính từ máy tính kinh tế đơn hàng bên dưới.</p></div>'
++'</div>'
++'<div class="btnrow"><button type="button" class="bm-link" data-bm-goto="overview">Đổi địa bàn ở Tổng quan →</button>'
++'<button type="button" class="bm-link" data-bm-goto="competitor">Xem đối thủ cùng ngành →</button>'
++'<button type="button" class="bm-link" data-bm-goto="evidence">Kiểm tra bằng chứng →</button></div></div>'
+
++'<div class="card"><h2>Bản đồ mô hình hoạt động - 9 khối</h2>'
++'<p class="note">Điền ngắn cho từng khối. Nội dung lưu trong trình duyệt này (localStorage), không gửi đi đâu. Mỗi khối ghi rõ bằng chứng cần đối chiếu và nút mở đúng mục dữ liệu tương ứng.</p>'
++'<div class="bm-canvas">'+canvasHtml+'</div></div>'
+
++'<div class="card"><h2>Kinh tế đơn hàng, doanh thu - chi phí và điểm hòa vốn</h2>'
++'<p class="note">Đóng góp mỗi đơn = AOV x biên gộp - phí kênh - phí thanh toán - giao hàng/bao bì - CAC - chi phí hoàn hàng kỳ vọng. Hòa vốn tháng = chi phí cố định tháng / đóng góp mỗi đơn. Mọi số là giả định nhập tay; preset theo ngành chỉ để bắt đầu, phải thay bằng báo giá, biểu phí và giá thuê thật trước khi quyết định.</p>'
++'<div class="grid grid3">'
++'<div><label class="f" for="bmPreset">Preset giả định theo ngành</label><select id="bmPreset">'
++'<option value="cafe">Quán cà phê</option><option value="grocery">Siêu thị mini/tiện lợi</option>'
++'<option value="restaurant">Nhà hàng/quán ăn</option><option value="pharmacy">Nhà thuốc</option>'
++'<option value="fashion">Thời trang</option><option value="electronics">Điện tử</option>'
++'<option value="service">Dịch vụ</option><option value="education">Giáo dục</option>'
++'<option value="near-expiry">Thực phẩm cận hạn - hoa hồng</option></select></div>'
++'<div><label class="f" for="bmAov">Giá trị đơn trung bình AOV (đồng)</label><input type="number" id="bmAov" min="0" step="1000" data-bm></div>'
++'<div><label class="f" for="bmOrders">Số đơn mỗi ngày - kịch bản trung bình</label><input type="number" id="bmOrders" min="0" step="1" data-bm></div>'
++'<div><label class="f" for="bmMargin">Biên gộp trước phí kênh (%)</label><input type="number" id="bmMargin" min="0" max="95" step="1" data-bm></div>'
++'<div><label class="f" for="bmFee">Phí sàn/hoa hồng kênh (% AOV)</label><input type="number" id="bmFee" min="0" max="60" step="0.5" data-bm></div>'
++'<div><label class="f" for="bmPay">Phí thanh toán (% AOV)</label><input type="number" id="bmPay" min="0" max="20" step="0.1" data-bm></div>'
++'<div><label class="f" for="bmShip">Giao hàng + bao bì mỗi đơn (đồng)</label><input type="number" id="bmShip" min="0" step="1000" data-bm></div>'
++'<div><label class="f" for="bmCac">CAC mỗi đơn (đồng)</label><input type="number" id="bmCac" min="0" step="1000" data-bm></div>'
++'<div><label class="f" for="bmReturn">Tỷ lệ hoàn/trả hàng (%)</label><input type="number" id="bmReturn" min="0" max="80" step="1" data-bm></div>'
++'<div><label class="f" for="bmRent">Thuê mặt bằng mỗi tháng (đồng)</label><input type="number" id="bmRent" min="0" step="1000000" data-bm></div>'
++'<div><label class="f" for="bmLabor">Nhân sự + vận hành cố định mỗi tháng (đồng)</label><input type="number" id="bmLabor" min="0" step="1000000" data-bm></div>'
++'<div><label class="f" for="bmInvest">Vốn đầu tư ban đầu (đồng)</label><input type="number" id="bmInvest" min="0" step="10000000" data-bm></div>'
++'</div>'
++'<div class="btnrow"><button type="button" class="btn" id="bmApplyPreset">Áp dụng preset ngành</button>'
++'<button type="button" class="btn secondary" id="bmExport">Tải tóm tắt mô hình (.md)</button></div>'
++'<p class="note" id="bmPresetNote"></p>'
++'<div class="bm-out" id="bmOut" aria-live="polite"></div>'
++'<div id="bmVerdict" aria-live="polite"></div>'
++'<h3>Cơ cấu doanh thu - chi phí mỗi tháng (kịch bản trung bình)</h3><div id="bmBars"></div>'
++'<h3>Kịch bản số đơn: thấp - trung bình - cao</h3><div class="bm-scroll"><table id="bmScen"><thead><tr><th>Kịch bản</th><th>Đơn/ngày</th><th>Doanh thu/tháng</th><th>Đóng góp/tháng</th><th>Lãi/lỗ sau cố định</th><th>So với hòa vốn</th></tr></thead><tbody></tbody></table></div>'
++'<p class="note">Kịch bản thấp = 80% và cao = 120% số đơn trung bình, giữ nguyên AOV và chi phí mỗi đơn. Đây là kiểm tra độ nhạy đơn giản, chưa tính mùa vụ, khuyến mãi hay thay đổi phí kênh.</p></div>'
+
++'<div class="card"><h2>Rủi ro vận hành và ngưỡng bác bỏ</h2>'
++'<div class="bm-scroll"><table><thead><tr><th>Rủi ro</th><th>Tín hiệu sớm</th><th>Ngưỡng bác bỏ/đổi hướng</th><th>Bằng chứng cần có</th></tr></thead><tbody>'
++'<tr><td>Cầu thật thấp hơn dân số địa bàn</td><td>Đơn/ngày thực tế dưới kịch bản thấp nhiều tuần liên tiếp</td><td>Hòa vốn chỉ đạt ở kịch bản cao</td><td>Khảo sát khách hàng, đếm lưu lượng theo giờ, bán thử</td></tr>'
++'<tr><td>Đối thủ dày, khác biệt yếu</td><td>Nhiều điểm cùng ngành trong 1 km, giá đối thủ thấp hơn rõ</td><td>Không nêu được lý do khách chọn mình ngoài giá</td><td>Mục Đối thủ, giá đối thủ nhập tay kèm ngày quan sát</td></tr>'
++'<tr><td>Giá thuê chốt cao hơn giá chào</td><td>Chủ mặt bằng không giảm, phí phụ phát sinh</td><td>Thuê làm hòa vốn vượt khả năng đơn/ngày</td><td>Hỏi giá thật tại điểm rút gọn, ghi điều kiện thuê</td></tr>'
++'<tr><td>Logistics ngõ/hẻm chậm, phí giao cao</td><td>Thời gian giao vượt mục tiêu, hoàn hàng tăng</td><td>Chi phí giao + hoàn ăn hết đóng góp mỗi đơn</td><td>Bản đồ WeMap, tuyến giao thử, biểu phí giao hàng</td></tr>'
++'<tr><td>Phí kênh và CAC tăng</td><td>Phí sàn/thanh toán đổi biểu, CAC leo thang</td><td>Đóng góp mỗi đơn bằng 0 hoặc âm</td><td>Biểu phí chính thức tại ngày quyết định, số kênh thật</td></tr>'
++'<tr><td>Dữ liệu địa bàn mỏng (OSM thưa)</td><td>POI/công ty ghi nhận rất ít so với quan sát</td><td>Xếp hạng đổi mạnh khi đổi trọng số</td><td>Độ phủ dữ liệu, độ nhạy ở mục Quyết định, kiểm chứng từ xa</td></tr>'
++'</tbody></table></div>'
++'<div class="btnrow"><button type="button" class="bm-link" data-bm-goto="decision">Kiểm tra độ nhạy và hòa vốn →</button>'
++'<button type="button" class="bm-link" data-bm-goto="data">Xem giới hạn dữ liệu →</button>'
++'<button type="button" class="bm-link" data-bm-goto="fieldwork">Lên điểm thực địa →</button></div></div>';
+var ev=$("tab-evidence");
+if(ev&&ev.parentNode)ev.parentNode.insertBefore(sec,ev);else document.body.appendChild(sec);
+var img=sec.querySelector(".real-banner img");
+if(img)img.onerror=function(){var f=sec.querySelector(".real-banner");if(f)f.remove()};
+sec.querySelectorAll("[data-bm-goto]").forEach(function(b){
+ b.addEventListener("click",function(){window.showTab(b.dataset.bmGoto)});
+});
+/* ----- presets: giả định khởi điểm, không phải số thị trường ----- */
+var PRESETS={
+ cafe:{label:"Quán cà phê",aov:45000,orders:180,margin:65,fee:5,pay:1,ship:3000,cac:5000,ret:1,rent:25000000,labor:45000000,invest:800000000},
+ grocery:{label:"Siêu thị mini/tiện lợi",aov:120000,orders:220,margin:22,fee:3,pay:1,ship:5000,cac:4000,ret:1,rent:30000000,labor:50000000,invest:1200000000},
+ restaurant:{label:"Nhà hàng/quán ăn",aov:180000,orders:90,margin:55,fee:12,pay:1,ship:12000,cac:15000,ret:2,rent:35000000,labor:70000000,invest:1500000000},
+ pharmacy:{label:"Nhà thuốc",aov:220000,orders:70,margin:28,fee:4,pay:1,ship:6000,cac:10000,ret:1,rent:20000000,labor:40000000,invest:900000000},
+ fashion:{label:"Thời trang",aov:350000,orders:35,margin:50,fee:12,pay:2,ship:25000,cac:60000,ret:12,rent:30000000,labor:35000000,invest:700000000},
+ electronics:{label:"Điện tử",aov:2500000,orders:8,margin:14,fee:6,pay:2,ship:60000,cac:150000,ret:4,rent:40000000,labor:50000000,invest:2000000000},
+ service:{label:"Dịch vụ",aov:300000,orders:25,margin:60,fee:5,pay:1,ship:0,cac:40000,ret:1,rent:18000000,labor:45000000,invest:600000000},
+ education:{label:"Giáo dục",aov:1500000,orders:6,margin:55,fee:5,pay:1,ship:0,cac:250000,ret:2,rent:35000000,labor:80000000,invest:1000000000},
+ "near-expiry":{label:"Thực phẩm cận hạn - hoa hồng",aov:150000,orders:120,margin:18,fee:0,pay:1,ship:8000,cac:6000,ret:3,rent:8000000,labor:25000000,invest:400000000}
+};
+var FIELDS={bmAov:"aov",bmOrders:"orders",bmMargin:"margin",bmFee:"fee",bmPay:"pay",bmShip:"ship",bmCac:"cac",bmReturn:"ret",bmRent:"rent",bmLabor:"labor",bmInvest:"invest"};
+function num(id){var v=parseFloat(($(id)||{}).value);return isFinite(v)?v:0}
+function fmt(n){return Math.round(n).toLocaleString("vi-VN")}
+function money(n){return fmt(n)+" đ"}
+function save(){
+ try{
+  var d={preset:$("bmPreset").value,vals:{},canvas:{}};
+  Object.keys(FIELDS).forEach(function(id){d.vals[id]=$(id).value});
+  sec.querySelectorAll("[data-bm-canvas]").forEach(function(t){d.canvas[t.dataset.bmCanvas]=t.value});
+  localStorage.setItem("hmr-business-model-v1",JSON.stringify(d));
+ }catch(e){}
+}
+function applyPreset(key){
+ var p=PRESETS[key]||PRESETS.cafe;
+ Object.keys(FIELDS).forEach(function(id){$(id).value=p[FIELDS[id]]});
+ $("bmPresetNote").textContent="Preset "+p.label+": số giả định để bắt đầu tính, không phải số thị trường Hà Nội. Thay bằng AOV, phí kênh, giá thuê và số đơn kỳ vọng của trường hợp của bạn.";
+ if(key==="near-expiry")$("bmPresetNote").textContent+=" Mô hình hoa hồng: biên gộp ở đây là hoa hồng nền tảng trên giỏ sau giảm; chi tiết tồn kho, sell-through và hàng không bán được ở mục Thương mại điện tử.";
+ calc();save();
+}
+function calc(){
+ var aov=num("bmAov"),orders=num("bmOrders"),margin=num("bmMargin")/100,fee=num("bmFee")/100,
+ pay=num("bmPay")/100,ship=num("bmShip"),cac=num("bmCac"),ret=num("bmReturn")/100,
+ fixed=num("bmRent")+num("bmLabor"),invest=num("bmInvest");
+ var gross=aov*margin;
+ var retCost=ret*(ship+aov*0.1);
+ var contrib=gross-aov*fee-aov*pay-ship-cac-retCost;
+ var revM=aov*orders*30,contribM=contrib*orders*30,profit=contribM-fixed;
+ var beM=contrib>0?fixed/contrib:null,beD=beM!=null?beM/30:null;
+ var safety=beD!=null&&orders>0?(orders-beD)/orders*100:null;
+ var payback=profit>0&&invest>0?invest/profit:null;
+ function stat(lbl,val,neg,note){return '<div class="stat"><div class="lbl">'+lbl+'</div><div class="num'+(neg?" neg":"")+'">'+val+'</div>'+(note?'<p class="note">'+note+'</p>':"")+"</div>"}
+ $("bmOut").innerHTML=
+  stat("Đóng góp mỗi đơn",money(contrib),contrib<=0,"Sau phí kênh, thanh toán, giao hàng, CAC, hoàn hàng kỳ vọng")
+ +stat("Doanh thu mỗi tháng",money(revM),false,fmt(orders)+" đơn/ngày x 30 ngày - dự phóng từ giả định")
+ +stat("Đóng góp mỗi tháng",money(contribM),contribM<0,"Trước chi phí cố định")
+ +stat("Chi phí cố định mỗi tháng",money(fixed),false,"Thuê + nhân sự/vận hành")
+ +stat("Lãi/lỗ mỗi tháng",money(profit),profit<0,"Kịch bản trung bình")
+ +stat("Hòa vốn",beD!=null?fmt(Math.ceil(beD))+" đơn/ngày":"Không đạt",beD==null,beM!=null?fmt(Math.ceil(beM))+" đơn/tháng":"Đóng góp mỗi đơn không dương")
+ +stat("Biên an toàn số đơn",safety!=null?safety.toFixed(1).replace(".",",")+"%":"-",safety!=null&&safety<0,"So số đơn trung bình với hòa vốn")
+ +stat("Thời gian hoàn vốn",payback!=null?payback.toFixed(1).replace(".",",")+" tháng":"Chưa hoàn vốn",payback==null,"Vốn đầu tư ban đầu / lãi tháng kịch bản trung bình, chưa tính khấu hao và lãi vay");
+ $("bmBeHead").textContent=beD!=null?fmt(Math.ceil(beD))+" đơn/ngày":"Không đạt";
+ var v=$("bmVerdict");
+ if(contrib<=0){v.innerHTML='<div class="bm-verdict bad">Bác bỏ ở cấu trúc hiện tại: đóng góp mỗi đơn không dương, bán càng nhiều càng lỗ. Đổi giá, biên gộp, kênh hoặc chi phí giao/CAC trước khi xét mặt bằng.</div>'}
+ else if(profit<0){v.innerHTML='<div class="bm-verdict">Chưa đạt ở kịch bản trung bình: cần '+fmt(Math.ceil(beD))+' đơn/ngày để hòa vốn, cao hơn mức '+fmt(orders)+' đơn/ngày đang giả định. Kiểm tra lại cầu thật và giá thuê chốt, hoặc đổi địa bàn/kênh.</div>'}
+ else if(safety!=null&&safety<20){v.innerHTML='<div class="bm-verdict">Đạt hòa vốn nhưng biên an toàn mỏng ('+safety.toFixed(1).replace(".",",")+'%): một biến động nhỏ về số đơn, phí kênh hoặc giá thuê sẽ đẩy mô hình xuống dưới hòa vốn.</div>'}
+ else{v.innerHTML='<div class="bm-verdict good">Đạt ở kịch bản trung bình với biên an toàn '+(safety!=null?safety.toFixed(1).replace(".",",")+"%":"-")+'. Vẫn cần bằng chứng cầu thật, giá thuê chốt và biểu phí chính thức trước khi ký thuê.</div>'}
+ var rows=[["Doanh thu",revM,""],["Giá vốn (AOV x (1 - biên gộp))",aov*(1-margin)*orders*30,"cost"],
+  ["Phí kênh + thanh toán",aov*(fee+pay)*orders*30,"cost"],
+  ["Giao hàng/bao bì + CAC + hoàn hàng",(ship+cac+retCost)*orders*30,"cost"],
+  ["Chi phí cố định",fixed,"cost"],["Lãi/lỗ",Math.abs(profit),profit<0?"cost":""]];
+ var max=Math.max.apply(null,rows.map(function(r){return r[1]}).concat([1]));
+ $("bmBars").innerHTML=rows.map(function(r){
+  return '<div class="bm-bar-row"><span>'+r[0]+'</span><span class="bm-bar '+r[2]+'"><i style="width:'+Math.max(0,Math.min(100,r[1]/max*100))+'%"></i></span><span>'+money(r[0]==="Lãi/lỗ"?profit:r[1])+'</span></div>';
+ }).join("");
+ var scen=[["Thấp - 80%",0.8],["Trung bình - 100%",1],["Cao - 120%",1.2]];
+ document.querySelector("#bmScen tbody").innerHTML=scen.map(function(s){
+  var o=orders*s[1],p=contrib*o*30-fixed;
+  return "<tr><td><strong>"+s[0]+"</strong></td><td>"+fmt(o)+"</td><td>"+money(aov*o*30)+"</td><td>"+money(contrib*o*30)+"</td><td>"+money(p)+"</td><td>"+(beD!=null?(o>=beD?"Đạt":"Chưa đạt"):"Không đạt")+"</td></tr>";
+ }).join("");
+ return {aov:aov,orders:orders,contrib:contrib,revM:revM,profit:profit,beD:beD,fixed:fixed};
+}
+function syncContext(){
+ var w=$("ovWardName"),m=$("ovWardMeta"),biz=$("ovCardBizNum"),ind=$("demoIndustry");
+ if(w)$("bmWard").textContent=w.textContent.trim()||"-";
+ if(m)$("bmWardMeta").textContent=m.textContent.trim();
+ if(biz)$("bmBiz").textContent=biz.textContent.trim()+" điểm";
+ if(ind&&ind.selectedOptions&&ind.selectedOptions[0])$("bmIndustry").textContent=ind.selectedOptions[0].textContent.trim();
+}
+$("bmApplyPreset").addEventListener("click",function(){applyPreset($("bmPreset").value)});
+sec.querySelectorAll("[data-bm]").forEach(function(i){i.addEventListener("input",function(){calc();save()})});
+sec.querySelectorAll("[data-bm-canvas]").forEach(function(t){t.addEventListener("input",save)});
+$("bmExport").addEventListener("click",function(){
+ var r=calc(),lines=["# Mô hình hoạt động doanh nghiệp - Hà Nội","",
+ "Địa bàn đang chọn: "+$("bmWard").textContent+" ("+$("bmWardMeta").textContent+")",
+ "Ngành: "+$("bmIndustry").textContent,"","## 9 khối mô hình"];
+ blocks.forEach(function(x,i){
+  var t=sec.querySelector('[data-bm-canvas="'+i+'"]');
+  lines.push("### "+(i+1)+". "+x[0],(t&&t.value.trim())||"(chưa điền)","Bằng chứng cần đối chiếu: "+x[2],"");
+ });
+ lines.push("## Kinh tế đơn hàng (giả định nhập tay)",
+ "- AOV: "+money(r.aov)+"; số đơn/ngày trung bình: "+fmt(r.orders),
+ "- Đóng góp mỗi đơn: "+money(r.contrib),
+ "- Doanh thu/tháng dự phóng: "+money(r.revM),
+ "- Chi phí cố định/tháng: "+money(r.fixed),
+ "- Lãi/lỗ/tháng kịch bản trung bình: "+money(r.profit),
+ "- Hòa vốn: "+(r.beD!=null?fmt(Math.ceil(r.beD))+" đơn/ngày":"không đạt ở cấu trúc hiện tại"),
+ "","Giới hạn: preset và số nhập tay là giả định; chưa có khảo sát sơ cấp, giá thuê chốt hay doanh số thật trong hệ thống.");
+ var a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/markdown"}));
+ a.download="mo-hinh-hoat-dong-doanh-nghiep.md";a.click();
+ setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+});
+/* khôi phục hoặc preset mặc định theo ngành đang chọn */
+var restored=false;
+try{
+ var d=JSON.parse(localStorage.getItem("hmr-business-model-v1")||"null");
+ if(d&&d.vals){
+  if(d.preset&&PRESETS[d.preset])$("bmPreset").value=d.preset;
+  Object.keys(FIELDS).forEach(function(id){if(d.vals[id]!=null&&d.vals[id]!=="")$(id).value=d.vals[id]});
+  if(d.canvas)sec.querySelectorAll("[data-bm-canvas]").forEach(function(t){
+   if(d.canvas[t.dataset.bmCanvas])t.value=d.canvas[t.dataset.bmCanvas]});
+  restored=Object.keys(FIELDS).some(function(id){return $(id).value!==""});
+ }
+}catch(e){}
+if(restored){if(!$("bmInvest").value)$("bmInvest").value=(PRESETS[$("bmPreset").value]||PRESETS.cafe).invest;$("bmPresetNote").textContent="Đã khôi phục số bạn nhập lần trước trong trình duyệt này. Mọi số vẫn là giả định nhập tay, không phải số thị trường.";calc()}
+else{
+ var ind=$("demoIndustry"),key=ind&&PRESETS[ind.value]?ind.value:"cafe";
+ $("bmPreset").value=key;applyPreset(key);
+}
+syncContext();
+setInterval(syncContext,1500);
+var indEl=$("demoIndustry");
+if(indEl)indEl.addEventListener("change",function(){
+ syncContext();
+ if(PRESETS[indEl.value])$("bmPreset").value=indEl.value;
+});
+})();
+</script>
 </body>
 </html>
