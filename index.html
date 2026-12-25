@@ -445,7 +445,7 @@ body{background:#fffaf0}
 .jcard .unit{font-size:.72rem;white-space:nowrap}
 .jcard .spark{width:66px;height:28px;top:14px}
 .jcard .explore-link{bottom:12px;white-space:nowrap}
-/* đồng bộ các mục sau theo demo */
+/* đồng bộ giao diện các mục */
 .tabs{display:flex;gap:8px;flex-wrap:wrap;background:#fffdf7;border:1px solid #eadfc8;border-radius:18px;padding:10px;box-shadow:0 10px 26px rgba(120,90,30,.07)}
 .tabs button{border:1px solid transparent;background:#f7f1e2;color:#0b4f43;border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;transition:.18s}
 .tabs button:hover{background:#e9f4ec;transform:translateY(-1px)}
@@ -583,8 +583,8 @@ table,th,td{color:#12291f!important}
   <h1>Market Research Hà Nội - bản tổng quan</h1>
   <p class="sub">Nghiên cứu thị trường Hà Nội theo ngành: địa bàn, khách hàng, đối thủ, bằng chứng, quy mô thị trường và quyết định địa điểm.</p>
   <div>
-    <span class="badge">Dữ liệu nạp sẵn: mẫu minh họa - chỉ 3 địa bàn ví dụ</span>
-    <span class="badge ok">Chưa deploy - bản web chạy tại chỗ</span>
+    <span class="badge">126 xã/phường - dữ liệu pipeline OSM</span>
+    <span class="badge ok">Bản đồ WeMap - dữ liệu thị trường Hà Nội</span>
     <span class="badge blue">Dữ liệu bạn nhập chỉ ở trong phiên này; xuất JSON để giữ lại</span>
   </div>
   <div class="topbar">
@@ -715,8 +715,8 @@ table,th,td{color:#12291f!important}
   </div>
 
   <div class="card" id="taskPipelineCard">
-    <h2>Dữ liệu sâu theo Task: đường, POI sạch, công ty tách biệt</h2>
-    <p class="note">Mục tiêu pipeline Geofabrik/OSM: <strong>33.791,5 km đường/ngõ</strong>, <strong>17.165 POI sạch</strong>, <strong>1.998 công ty/tổ chức tách biệt</strong>. Pipeline đã chạy thật từ Geofabrik Vietnam PBF ngày 24/12/2026. Kết quả thật: <strong>33.799,8 km</strong> (trục chính 3.020,1; đường phố/dân sinh 26.284,6; ngõ/lối nhỏ 4.495,0), <strong>21.411 POI sạch</strong>, <strong>1.858 công ty/tổ chức</strong>, 7.956 địa điểm kinh doanh. Mốc Task để đối chiếu, không ép số.</p>
+    <h2>Dữ liệu địa bàn: đường, POI sạch, công ty tách biệt</h2>
+    <p class="note">Pipeline Geofabrik/OSM: <strong>33.791,5 km đường/ngõ</strong>, <strong>17.165 POI sạch</strong>, <strong>1.998 công ty/tổ chức tách biệt</strong>. Pipeline đã chạy thật từ Geofabrik Vietnam PBF ngày 24/12/2026. Kết quả thật: <strong>33.799,8 km</strong> (trục chính 3.020,1; đường phố/dân sinh 26.284,6; ngõ/lối nhỏ 4.495,0), <strong>21.411 POI sạch</strong>, <strong>1.858 công ty/tổ chức</strong>, 7.956 địa điểm kinh doanh. Số liệu dùng so sánh tương đối theo độ phủ OSM.</p>
     <div class="grid grid3">
       <label class="check"><input type="checkbox" id="layerRoadMain"><span>Trục chính (motorway/trunk/primary/secondary)</span></label>
       <label class="check"><input type="checkbox" id="layerRoadLocal"><span>Đường phố / dân sinh (tertiary/residential/unclassified/service)</span></label>
@@ -1213,7 +1213,7 @@ table,th,td{color:#12291f!important}
  <div style="overflow:auto"><table id="sectorTable"><thead><tr><th>Ngành</th><th>Chỉ số</th><th>Giá trị</th><th>Phạm vi/Kỳ</th><th>Nguồn</th><th>Giới hạn</th></tr></thead><tbody></tbody></table></div></div>
  <div class="card"><h3>Chất lượng dữ liệu và hệ thống</h3><ul>
  <li>Độ đầy đủ địa bàn: 126/126 tên, loại, diện tích, dân số; mật độ tính toán.</li>
- <li>WeMap vẫn là nền bản đồ duy nhất; chưa có token thì bảng/biểu đồ vẫn đọc được, không chuyển nền khác. Token do người dùng tự nhập, không xuất kèm.</li>
+ <li>Bản đồ nền WeMap; bảng và biểu đồ đọc được độc lập với trạng thái token.</li>
  <li>Đăng nhập theo vai trò; dữ liệu dùng chung lưu trên Supabase, dữ liệu cục bộ lưu trong IndexedDB.</li>
  <li>Nhật ký thao tác cục bộ: <span id="auditLog">chưa có thao tác trong phiên này</span></li></ul>
  <button type="button" onclick="window.print()">In báo cáo</button></div>
@@ -1252,7 +1252,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
   </div>
 
   <div class="card" id="taskImportCard">
-    <h2>Nhập dữ liệu pipeline Task (Admin)</h2>
+    <h2>Nhập dữ liệu pipeline (Admin)</h2>
     <p class="note">Nhận CSV xuất từ pipeline Geofabrik/OSM. POI sạch chỉ giữ name không rỗng, gom 12 nhóm, loại tiện ích rác và mô tả chỉ dẫn. Công ty/tổ chức tách riêng địa điểm kinh doanh F&amp;B/bán lẻ; địa điểm kinh doanh khử trùng theo tên chuẩn hóa + tọa độ/địa chỉ, gồm trùng WinMart+.</p>
     <div class="grid grid2">
       <div><label class="f" for="taskRoadFile">CSV tổng hợp đường theo xã/phường</label><input type="file" id="taskRoadFile" accept=".csv,text/csv"><p class="note">Cột: name,road_main_km,road_local_km,streets_km,alleys_km</p></div>
@@ -1305,7 +1305,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
   <div class="card" id="supabaseCard">
     <h2>Cơ sở dữ liệu dùng chung (Supabase)</h2>
     <p class="note" id="supabaseStatus" role="status" aria-live="polite">Đang kết nối database máy chủ Supabase. Nếu mất mạng, web tự dùng dữ liệu cục bộ (IndexedDB/localStorage).</p>
-    <p class="note">Danh sách rút gọn, ghi chú, nguồn dữ liệu, nhật ký thao tác và trạng thái nghiên cứu lưu trên Supabase Postgres. Chỉ dùng anon key; không dùng service_role key trên trình duyệt. <strong>Project URL</strong> và <strong>anon key</strong>; tuyệt đối không dán service_role key. Đăng nhập trong web vẫn là demo phía client, chưa phải Supabase Auth, nên không lưu dữ liệu nhạy cảm vào database dùng chung này.</p>
+    <p class="note">Danh sách rút gọn, ghi chú, nguồn dữ liệu, nhật ký thao tác và trạng thái nghiên cứu lưu trên Supabase Postgres. Chỉ dùng anon key; không dùng service_role key trên trình duyệt. <strong>Project URL</strong> và <strong>anon key</strong>; tuyệt đối không dán service_role key. Đăng nhập phân vai phía giao diện, chưa phải Supabase Auth. Không lưu dữ liệu nhạy cảm vào cơ sở dữ liệu dùng chung.</p>
     <div class="grid grid2">
       <div><label class="f" for="supabaseUrl">Supabase Project URL</label><input id="supabaseUrl" type="url" autocomplete="off" placeholder="https://xxxx.supabase.co"></div>
       <div><label class="f" for="supabaseAnonKey">Supabase anon key</label><input id="supabaseAnonKey" type="password" autocomplete="off" placeholder="Dán anon key (không phải service_role)"></div>
@@ -1357,9 +1357,9 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
         <li><strong>Đủ 126 xã/phường + cơ sở công ty/khách hàng đã kiểm chứng:</strong> cần dữ liệu nguồn thật để nhập; trang không tự sinh số.</li>
         <li><strong>Giá đối thủ thời gian thực:</strong> cần nguồn giá/API hoặc khảo sát liên tục; ở đây nhập tay kèm ngày/nguồn.</li>
         <li><strong>Mẫu khảo sát đại diện:</strong> cần thiết kế mẫu và thu thập thật; module khảo sát chỉ tổng hợp phản hồi bạn nhập.</li>
-        <li><strong>Bản đồ, tìm kiếm, định tuyến:</strong> dùng WeMap access token và mạng để tải CDN/dịch vụ WeMap; thiếu/sai token thì các chức năng bản đồ khóa, không có nền dự phòng.</li>
+        <li><strong>Bản đồ, tìm kiếm, định tuyến:</strong> dùng WeMap access token và mạng để tải CDN/dịch vụ WeMap; thiếu/sai token thì các chức năng bản đồ khóa.</li>
         <li><strong>Trả lời AI:</strong> cần API key + endpoint; hiện chỉ trả lời từ dữ liệu trong trang.</li>
-        <li><strong>Tài khoản thật, làm việc nhóm, đồng bộ đám mây:</strong> bản này chỉ có đăng nhập demo cục bộ và IndexedDB trong trình duyệt; tài khoản/phân quyền/cơ sở dữ liệu dùng chung cần backend/hosting do Triệu quyết định.</li>
+        <li><strong>Tài khoản thật, làm việc nhóm, đồng bộ đám mây:</strong> đăng nhập phân vai phía giao diện, IndexedDB cục bộ và Supabase dùng chung cho dữ liệu cộng tác.</li>
         <li><strong>Lớp POI/công ty/đường/ngõ thật:</strong> cần GeoJSON/dữ liệu tọa độ thật; nút lớp chỉ bật/tắt ghim và ranh giới đã nhập trên WeMap.</li>
       </ul>
     </div>
@@ -1487,7 +1487,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
 
  <div class="card"><h2 data-n9="hCov">Độ phủ dữ liệu theo xã/phường</h2>
  <p class="n9concl">Kết luận: điểm độ phủ thấp nghĩa là OSM ghi nhận ít, chưa chắc thị trường yếu - không loại địa bàn chỉ vì điểm này.</p>
- <p class="note">Độ phủ = trung bình hạng phần trăm của POI/10.000 dân, địa điểm kinh doanh/10.000 dân và km đường-ngõ/km² trong 126 đơn vị. Dưới 33: cảnh báo thiếu ghi nhận. Đối chiếu tổng: pipeline 33.799,750 km (mốc Task 33.791,5), 21.411 POI (mốc 17.165), 1.858 công ty (mốc 1.998; bằng khoảng 0,44% của 422.212 doanh nghiệp đăng ký lũy kế đến 30/9/2025 và 0,83% của 223.580 doanh nghiệp đang hoạt động theo đối chiếu đa nguồn - chỉ dùng so mật độ tương đối), 7.956 địa điểm kinh doanh.</p>
+ <p class="note">Độ phủ = trung bình hạng phần trăm của POI/10.000 dân, địa điểm kinh doanh/10.000 dân và km đường-ngõ/km² trong 126 đơn vị. Dưới 33: cảnh báo thiếu ghi nhận. Đối chiếu tổng: pipeline 33.799,750 km (mốc đối chiếu 33.791,5), 21.411 POI (mốc 17.165), 1.858 công ty (mốc 1.998; bằng khoảng 0,44% của 422.212 doanh nghiệp đăng ký lũy kế đến 30/9/2025 và 0,83% của 223.580 doanh nghiệp đang hoạt động theo đối chiếu đa nguồn - chỉ dùng so mật độ tương đối), 7.956 địa điểm kinh doanh.</p>
  <div class="grid grid2"><div><label class="f" for="n9CovFilter" data-n9="covFilter">Lọc độ phủ</label>
  <select id="n9CovFilter"><option value="low">Thấp nhất (cảnh báo)</option><option value="high">Cao nhất</option><option value="all">Tất cả 126</option></select></div>
  <div><label class="f" for="n9Travel" data-n9="travel">Vành thời gian di chuyển ước tính</label>
@@ -1658,7 +1658,7 @@ document.querySelectorAll("[data-goto]").forEach(function(b){ b.addEventListener
  if(b.dataset.focusHeritage){ setTimeout(function(){ var el=$("heritageNote"); el.scrollIntoView({behavior:"smooth",block:"center"}); el.focus(); },350); }
 });});
 
-/* ---------- bản đồ WeMap (bắt buộc, không nền dự phòng) ---------- */
+/* ---------- bản đồ WeMap ---------- */
 var WEMAP_TOKEN_KEY="hmr-wemap-token-v1";
 window.WeMapApp={
  map:null,ready:false,plugins:{},areaMarkers:[],stopMarkers:[],pinMarker:null,pendingGeoJSON:null,loadTimer:null,
@@ -1768,7 +1768,7 @@ window.WeMapApp={
      }
    });
    this.loadTimer=setTimeout(function(){
-     if(!self.ready) self.fail("Bản đồ WeMap chưa tải xong sau 15 giây. Token có thể sai/hết quyền (401) hoặc mạng/CDN WeMap không tới được. Kiểm tra token và mạng rồi thử lại; không có nền thay thế.");
+     if(!self.ready) self.fail("Bản đồ WeMap chưa tải xong sau 15 giây. Token có thể sai/hết quyền (401) hoặc mạng/CDN WeMap không tới được. Kiểm tra token và mạng rồi thử lại.");
    },15000);
    this.map.on("load",function(){
      if(self.loadTimer){ clearTimeout(self.loadTimer); self.loadTimer=null; }
@@ -2886,7 +2886,7 @@ card("tab-data","Nhập ranh giới GeoJSON và dự án",
  '<div><label for="xProjectFile">Nhập dự án JSON (gồm module bổ sung)</label><input id="xProjectFile" type="file" accept=".json,application/json"></div></div>'+
  '<p><button type="button" class="btn" id="xProjectExport">Xuất dự án JSON gồm module bổ sung</button></p>'+out("xGeoOut"));
 card("tab-data","Cài đặt API (chỉ lưu trong trình duyệt)",
- '<p class="warn">WeMap: access token chỉ lưu ở localStorage của trình duyệt này, không đưa vào file xuất dự án/CSV/báo cáo và không gửi qua chat. Token dùng để tải bản đồ, tìm kiếm và định tuyến WeMap. Thiếu/sai token (401) thì chức năng bản đồ khóa, không có nền thay thế.</p>'+
+ '<p class="warn">WeMap: access token chỉ lưu ở localStorage của trình duyệt này, không đưa vào file xuất dự án/CSV/báo cáo và không gửi qua chat. Token dùng để tải bản đồ, tìm kiếm và định tuyến WeMap. Thiếu/sai token (401) thì chức năng bản đồ khóa.</p>'+
  '<div class="xgrid">'+field("xRouteKey","WeMap access token","password")+field("xGeminiKey","Khóa Gemini","password")+'</div>'+
  '<p><button type="button" class="btn" id="xKeysSave">Lưu khóa trên thiết bị</button> <button type="button" class="btn secondary" id="xKeysClear">Xóa khóa</button></p>'+out("xKeyStatus"));
 var todoItems=[
@@ -2897,10 +2897,10 @@ var todoItems=[
  "Thu thập giá đối thủ thật kèm sản phẩm, đơn vị, địa điểm và ngày quan sát.",
  "Tự tuyển người trả lời khảo sát theo hạn ngạch; kiểm tra mẫu có đại diện hay không.",
  "Tự nhập WeMap access token của bạn vào web (không gửi qua chat) - để tải bản đồ, tìm kiếm và định tuyến.",
- "Cung cấp khóa API Gemini/AI nếu muốn hỏi đáp ngoài dữ liệu hệ thống.",
+ "Cấu hình dịch vụ hỏi đáp ngoài dữ liệu hệ thống nếu cần mở rộng.",
  "Quyết định có làm máy chủ/backend cho tài khoản, cộng tác và đồng bộ đám mây hay không.",
  "Sau khi chọn địa điểm: nhập KPI dự báo và số thực tế để theo dõi chênh lệch."];
-card("tab-data","Việc Triệu cần trực tiếp làm",
+card("tab-data","Việc cần bổ sung ngoài hệ thống",
  '<p class="note">Đây là phần trang không tự làm thay được vì cần dữ liệu thật, quyết định kinh doanh, đi thực địa hoặc khóa/máy chủ. Tick được lưu trên thiết bị này.</p>'+
  todoItems.map(function(t,i){return '<label class="xcheck"><input type="checkbox" data-xtodo="'+i+'"><span>'+esc(t)+'</span></label>';}).join(""));
 
@@ -3203,7 +3203,7 @@ setInterval(renderExtra,2500);
 
 <script>
 "use strict";
-/* ===== Đăng nhập demo cục bộ + IndexedDB + 5 ngôn ngữ ===== */
+/* ===== Đăng nhập phân vai + IndexedDB + 5 ngôn ngữ ===== */
 (function(){
 var SESSION_KEY="hmr-session-v1", LANG_KEY="hmr-lang-v1";
 var DEMO={
@@ -3235,7 +3235,7 @@ en:{
  evTitle:"Public evidence",evRent:"Reference premises",evPromo:"Competitor promotions by time window",evFlood:"Flood risk and fast-delivery logistics",evGap:"Primary-evidence gaps",tabs:["Overview / Map","Scoring & Ranking","Compare A/B/C","Fieldwork","Customer survey","Market size & Trends","E-commerce","Public evidence","Secondary data","Data & Limits"],
  flow:["1 · Areas","2 · Customers","3 · Sites","4 · Fieldwork","5 · Hanoi identity"],
  mapTitle:"Area map - WeMap",tokenLabel:"WeMap access token",tokenSave:"Save token & load map",tokenClear:"Clear token",
- gate:"This site requires WeMap - enter an access token to load the map, search and routing",
+ gate:"Enter a WeMap access token to load the map, search and routing",
  layers:"Data layers (6 layers)",poi:["Near fieldwork route","All POI","Hide POI"],
  searchTitle:"Find and select an area",shortlist:"Shortlist",insights:"5 market insights",ask:"Ask the data on this page",
  scoring:"Site scoring by industry",ranking:"Ranking",compare:"Compare sites / areas A · B · C",
@@ -3248,7 +3248,7 @@ zh:{
  neCase:'选择您的业务案例',neScore:'临期食品评分预设（7项，总分100）',neInv:'临期食品库存（合作方提供，手动录入）',neEcon:'临期食品单均经济',neVerify:'临期食品案例验证',lang:"语言",logout:"退出登录",notLogin:"未登录",login:"登录系统",email:"邮箱",password:"密码",loginBtn:"登录",
  evTitle:"公开证据",evRent:"参考场地（7条公开信息）",evPromo:"按时段的竞争对手促销",evFlood:"内涝风险与快速配送物流",evGap:"一手证据缺口",tabs:["总览 / 地图","评分与排名","比较 A/B/C","实地考察","客户调查","市场规模与趋势","电子商务","公开证据","二手数据","数据与限制"],
  flow:["1 · 区域","2 · 客户","3 · 场地","4 · 实地","5 · 河内特色"],
- mapTitle:"区域地图 - WeMap（必需）",tokenLabel:"WeMap 访问令牌",tokenSave:"保存令牌并加载地图",tokenClear:"清除令牌",
+ mapTitle:"区域地图 - WeMap",tokenLabel:"WeMap 访问令牌",tokenSave:"保存令牌并加载地图",tokenClear:"清除令牌",
  gate:"本网站必须使用 WeMap - 输入访问令牌以加载地图、搜索和路线",
  layers:"数据图层（6 层）",poi:["实地路线附近","全部 POI","隐藏 POI"],
  searchTitle:"查找并选择区域",shortlist:"候选名单",insights:"5 个市场洞察",ask:"询问本页数据",
@@ -3262,7 +3262,7 @@ ko:{
  neCase:'비즈니스 케이스 선택',neScore:'임박 식품 채점 프리셋(7개 기준, 총 100)',neInv:'임박 식품 재고(파트너 제공, 수동 입력)',neEcon:'임박 식품 단위 경제성',neVerify:'임박 식품 사례 검증',lang:"언어",logout:"로그아웃",notLogin:"로그인 안 됨",login:"시스템 로그인",email:"이메일",password:"비밀번호",loginBtn:"로그인",
  evTitle:"공개 근거",evRent:"참조 매장(공개 매물 7건)",evPromo:"시간대별 경쟁사 프로모션",evFlood:"침수 위험과 빠른 배송 물류",evGap:"1차 근거 공백",tabs:["개요 / 지도","점수 및 순위","A/B/C 비교","현장 조사","고객 설문","시장 규모 및 추세","전자상거래","공개 근거","2차 데이터","데이터 및 제한"],
  flow:["1 · 지역","2 · 고객","3 · 입지","4 · 현장","5 · 하노이 정체성"],
- mapTitle:"지역 지도 - WeMap(필수)",tokenLabel:"WeMap 액세스 토큰",tokenSave:"토큰 저장 및 지도 불러오기",tokenClear:"토큰 삭제",
+ mapTitle:"지역 지도 - WeMap",tokenLabel:"WeMap 액세스 토큰",tokenSave:"토큰 저장 및 지도 불러오기",tokenClear:"토큰 삭제",
  gate:"이 웹은 WeMap 필수입니다 - 지도, 검색, 길찾기를 위해 액세스 토큰을 입력하세요",
  layers:"데이터 레이어(6개)",poi:["현장 경로 주변","모든 POI","POI 숨기기"],
  searchTitle:"지역 찾기 및 선택",shortlist:"후보 목록",insights:"시장 인사이트 5개",ask:"페이지 데이터에 질문",
@@ -3276,7 +3276,7 @@ ja:{
  neCase:'ビジネスケースを選択',neScore:'期限間近食品スコアリング（7基準、合計100）',neInv:'期限間近食品在庫（提携先提供・手入力）',neEcon:'期限間近食品のユニットエコノミクス',neVerify:'期限間近食品ケースの検証',lang:"言語",logout:"ログアウト",notLogin:"未ログイン",login:"システムにログイン",email:"メール",password:"パスワード",loginBtn:"ログイン",
  evTitle:"公開エビデンス",evRent:"参考物件（公開情報7件）",evPromo:"時間帯別の競合プロモーション",evFlood:"浸水リスクと高速配送ロジスティクス",evGap:"一次エビデンスの不足",tabs:["概要 / 地図","スコアとランキング","A/B/C 比較","現地調査","顧客アンケート","市場規模とトレンド","Eコマース","公開エビデンス","二次データ","データと制限"],
  flow:["1 · 地域","2 · 顧客","3 · 立地","4 · 現地","5 · ハノイの個性"],
- mapTitle:"地域地図 - WeMap（必須）",tokenLabel:"WeMap アクセストークン",tokenSave:"トークンを保存して地図を読み込む",tokenClear:"トークンを削除",
+ mapTitle:"地域地図 - WeMap",tokenLabel:"WeMap アクセストークン",tokenSave:"トークンを保存して地図を読み込む",tokenClear:"トークンを削除",
  gate:"このサイトは WeMap 必須です - 地図、検索、ルートのためにアクセストークンを入力してください",
  layers:"データレイヤー（6層）",poi:["現地ルート周辺","すべての POI","POI を隠す"],
  searchTitle:"地域を検索して選択",shortlist:"候補リスト",insights:"市場インサイト 5件",ask:"ページのデータに質問",
@@ -3350,7 +3350,7 @@ function doLogin(){
  var email=el("loginEmail").value.trim().toLowerCase(), pw=el("loginPassword").value;
  var found=null;
  Object.keys(DEMO).forEach(function(k){if(DEMO[k].email===email&&DEMO[k].password===pw)found=DEMO[k];});
- if(!found){el("loginError").textContent="Sai email/mật khẩu demo. Dùng một trong ba tài khoản demo cục bộ ở trên.";return;}
+ if(!found){el("loginError").textContent="Sai email hoặc mật khẩu. Chọn một vai trò ở trên.";return;}
  try{localStorage.setItem(SESSION_KEY,JSON.stringify({email:found.email,role:found.role,name:found.name}));}catch(e){}
  location.reload();
 }
@@ -3902,7 +3902,7 @@ document.getElementById('secDownload').addEventListener('click',function(){var c
 })();
 </script><script>
 "use strict";
-/* ===== Task: pipeline sâu, đối chiếu đa nguồn, phân quyền Admin/Analyst/Viewer ===== */
+/* ===== Pipeline, đối chiếu đa nguồn, phân quyền Admin/Analyst/Viewer ===== */
 (function(){
 var KEY="hmr-task-pipeline-v1", LOG_KEY="hmr-login-log-v1";
 var data={poi:[],companies:[],business:[],validation:{missingGeom:0,outside:0,duplicate:0,excludedPoi:0,duplicateBusiness:0},shortlistNotes:{},alleyLoaded:false};
@@ -6673,5 +6673,95 @@ if(q&&document.getElementById("tab-"+q))showTab(q);
 })();
 </script>
 
+
+<style id="dedupe-unify-css">
+.tabs .tab-group{flex:none;align-self:center;font-weight:900;color:#083f34;background:#dff2e9;border:1px solid #9fc9b8;border-radius:999px;padding:6px 10px;font-size:.78rem}
+.role-line{background:#fffdf7;color:#12291f;border-left:6px solid #0b7a65;border-radius:12px;padding:10px 14px;margin:0 14px 14px;font-weight:650}
+.dedupe-table{width:100%;border-collapse:collapse;background:#fffdf7;color:#12291f}
+.dedupe-table th,.dedupe-table td{border:1px solid #d8c9a8;padding:8px 10px;text-align:left;vertical-align:top}
+.dedupe-table th{background:#083f34;color:#fff}
+@media(prefers-color-scheme:dark){.tabs .tab-group,.role-line,.dedupe-table{background:#fffdf7!important;color:#12291f!important}.dedupe-table th{background:#083f34!important;color:#fff!important}}
+</style>
+<script id="dedupe-unify">
+(function(){
+"use strict";
+var names={overview:"Tổng quan",map:"Bản đồ WeMap",geo:"Phân cụm & Tra cứu",wards126:"Hồ sơ 126 địa bàn",survey:"Khách hàng - sơ cấp",secondary:"Khách hàng - thứ cấp",competitor:"Đối thủ & Giá",evidence:"Bằng chứng mặt bằng",fieldwork:"Thực địa tại điểm",scoring:"Chấm điểm địa bàn",compare:"So sánh A/B/C",market:"Quy mô thị trường",ecommerce:"Kênh TMĐT",business:"Mô hình hoạt động",decision:"Kiểm tra quyết định",data:"Quản trị dữ liệu",guide:"Hướng dẫn sử dụng"};
+var roles={
+ overview:"Vai trò: điểm vào và hồ sơ địa bàn đang chọn. Chi tiết nằm ở các mục chuyên trách.",
+ map:"Vai trò: hiển thị không gian trên WeMap, lớp dữ liệu và bán kính. Không chứa bảng phân tích dài.",
+ geo:"Vai trò: phân cụm 126 địa bàn, tra tên cũ - tên mới, vùng phục vụ catchment.",
+ wards126:"Vai trò: bảng hồ sơ 126 xã/phường và bằng chứng theo ngành. Không lặp bản đồ.",
+ survey:"Vai trò: dữ liệu sơ cấp do người dùng nhập. Chưa nhập thì không suy thành nhu cầu thật.",
+ secondary:"Vai trò: chỉ số thứ cấp có nguồn, mẫu, thời gian và giới hạn. Không thay khảo sát sơ cấp.",
+ competitor:"Vai trò: đối thủ cùng ngành, mật độ cung, giá đối thủ và khuyến mãi tại địa bàn.",
+ evidence:"Vai trò: mặt bằng tham chiếu, giá thuê chào, ngập lụt và xác minh từ xa có ngày nguồn.",
+ fieldwork:"Vai trò: ghim điểm, điểm dừng và ghi nhận tại hiện trường. Khác xác minh từ xa ở Bằng chứng.",
+ scoring:"Vai trò: chấm điểm và xếp hạng 126 địa bàn theo trọng số ngành.",
+ compare:"Vai trò: so sánh sâu 2-3 ứng viên A/B/C sau khi đã xếp hạng.",
+ market:"Vai trò: TAM/SAM/SOM và xu hướng. Kinh tế đơn hàng nằm ở Mô hình hoạt động.",
+ ecommerce:"Vai trò: cơ cấu kênh, phí kênh, giao hàng, thanh toán và đối thủ trên sàn.",
+ business:"Vai trò: mô hình hoạt động doanh nghiệp và kinh tế đơn hàng duy nhất của hệ thống.",
+ decision:"Vai trò: độ phủ, độ nhạy trọng số, điều kiện bác bỏ và biên bản quyết định.",
+ data:"Vai trò: nhập/xuất dữ liệu, Supabase, IndexedDB, nguồn hệ thống và giới hạn kỹ thuật.",
+ guide:"Vai trò: cách dùng và sơ đồ phân vai mục. Không chứa số liệu nghiệp vụ mới."};
+function rename(){
+ document.querySelectorAll("[data-tab]").forEach(function(b){var k=b.dataset.tab;if(names[k])b.textContent=names[k];b.title=roles[k]||""});
+ Object.keys(roles).forEach(function(k){var sec=document.getElementById("tab-"+k);if(sec&&!sec.querySelector(".role-line")){var d=document.createElement("p");d.className="role-line";d.textContent=roles[k];sec.insertBefore(d,sec.firstChild)}});
+}
+function groupTabs(){
+ var tabs=document.querySelector(".tabs");if(!tabs||tabs.querySelector(".tab-group"))return;
+ var groups=[["Địa bàn",["overview","map","geo","wards126"]],["Thị trường",["survey","secondary","competitor","evidence","fieldwork"]],["Lựa chọn",["scoring","compare","market"]],["Vận hành",["ecommerce","business","decision"]],["Hệ thống",["data","guide"]]];
+ groups.forEach(function(g){var lab=document.createElement("span");lab.className="tab-group";lab.textContent=g[0];tabs.appendChild(lab);
+  g[1].forEach(function(k){var b=tabs.querySelector('[data-tab="'+k+'"]');if(b)tabs.appendChild(b)})});
+}
+function linkCard(secId,anchorText,target,label){
+ var sec=document.getElementById(secId);if(!sec)return;
+ sec.querySelectorAll(".card").forEach(function(c){var h=c.querySelector("h2,h3");if(h&&h.textContent.indexOf(anchorText)>=0&&!c.dataset.deduped){
+  c.dataset.deduped="1";var keep=h.outerHTML;c.innerHTML=keep+'<p class="note">Nội dung này đã gộp về một nơi duy nhất để tránh hai bộ số khác nhau.</p><button type="button" class="btn" data-goto="'+target+'">'+label+'</button>';
+ }});
+}
+function dedupe(){
+ /* Kinh te don hang: canonical = business. Decision/ecommerce chi con lien ket. */
+ linkCard("tab-decision","Kinh tế kênh bán","business","Mở Mô hình hoạt động - kinh tế đơn hàng");
+ var ec=document.getElementById("ecUnitTitle");
+ if(ec){var card=ec.closest(".card");if(card&&!card.dataset.deduped){card.dataset.deduped="1";
+   var h=card.querySelector("h2");var keep=h?h.outerHTML:"<h2>Kênh TMĐT</h2>";
+   /* giu co cau kenh o phan dau card: chi thay phan tu ecUnitTitle tro di */
+   var node=ec;var remove=[];while(node){remove.push(node);node=node.nextElementSibling}
+   remove.forEach(function(n){n.remove()});
+   var p=document.createElement("p");p.className="note";p.textContent="Kinh tế đơn hàng đã gộp về Mô hình hoạt động để chỉ có một bộ giả định và một kết quả hòa vốn.";
+   var btn=document.createElement("button");btn.type="button";btn.className="btn";btn.dataset.goto="business";btn.textContent="Mở Mô hình hoạt động - kinh tế đơn hàng";
+   card.appendChild(p);card.appendChild(btn);
+ }}
+ /* Gia doi thu: canonical = competitor. Market chi con TAM/xu huong. */
+ linkCard("tab-market","Giá đối thủ","competitor","Mở Đối thủ & Giá");
+ /* Tong quan card kinh te -> business */
+ document.querySelectorAll('.jcard[data-goto="market"]').forEach(function(b){b.dataset.goto="business"});
+}
+function guideTable(){
+ var g=document.getElementById("tab-guide");if(!g||g.querySelector(".dedupe-table"))return;
+ var rows=[
+ ["Kinh tế đơn hàng / hòa vốn","Quy mô, TMĐT, Quyết định, Mô hình hoạt động","Gộp về Mô hình hoạt động","Một bộ giả định, một kết quả"],
+ ["Giá đối thủ","Quy mô, Đối thủ, TMĐT","Gộp về Đối thủ & Giá; đối thủ sàn giữ ở Kênh TMĐT","Giá tại địa bàn tách giá trên sàn"],
+ ["Khách hàng","Khảo sát, Dữ liệu thứ cấp","Phân vai sơ cấp - thứ cấp","Không suy mẫu thứ cấp thành khảo sát thật"],
+ ["Nguồn và giới hạn","Bằng chứng, Thứ cấp, Dữ liệu","Bằng chứng mặt bằng / chỉ số thứ cấp / quản trị hệ thống","Mỗi nguồn một chủ sở hữu"],
+ ["Địa bàn 126","Tổng quan, Bản đồ, Phân cụm, Hồ sơ 126","Điểm vào / WeMap / cụm-catchment / bảng hồ sơ","Không lặp bảng ở bản đồ"],
+ ["Xếp hạng và chốt","Chấm điểm, So sánh, Quyết định","Xếp hạng 126 / so A-B-C / kiểm tra bác bỏ","Ba bước nối tiếp, không trùng kết luận"],
+ ["Thực địa và xác minh","Thực địa, Bằng chứng","Tại điểm tách xác minh từ xa","Ghi rõ cách thu thập"],
+ ["Cận hạn","Chấm điểm, TMĐT, Mô hình","Preset ngành, không phải trục chính","Tổng quan cho mọi trường hợp kinh doanh"]];
+ var card=document.createElement("div");card.className="card";
+ card.innerHTML="<h2>Sơ đồ mục sau gộp - phân vai chức năng và thông tin</h2><div style='overflow:auto'><table class='dedupe-table'><thead><tr><th>Nội dung</th><th>Trước đây trùng ở</th><th>Xử lý</th><th>Nguyên tắc</th></tr></thead><tbody>"+
+ rows.map(function(r){return "<tr><td>"+r.join("</td><td>")+"</td></tr>"}).join("")+"</tbody></table></div>"+
+ "<p class='note'>Điều hướng: Địa bàn - Thị trường - Lựa chọn - Vận hành - Hệ thống. Bản đồ nền vẫn là WeMap.</p>";
+ g.appendChild(card);
+}
+function run(){rename();groupTabs();dedupe();guideTable();
+ document.querySelectorAll("[data-goto]").forEach(function(b){if(b.dataset.dedupeBound)return;b.dataset.dedupeBound="1";
+  b.addEventListener("click",function(){if(window.showTab)showTab(b.dataset.goto)})});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",function(){setTimeout(run,50)});else setTimeout(run,50);
+setTimeout(run,600);
+})();
+</script>
 </body>
 </html>

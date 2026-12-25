@@ -207,3 +207,8 @@ Toàn bộ 14 tab được quét tự động bằng Chromium headless ở 1440�
 - Vùng phục vụ catchment 500 m - 1 km - 3 km: dân số và POI ước lượng hình học theo mật độ trung bình, thời gian di chuyển thẳng ước lượng, không thay định tuyến WeMap.
 - Chất lượng POI: 11 nhóm danh mục, địa chỉ 7.590/21.411, thương hiệu chưa tách, trạng thái hoạt động chưa xác minh, ngày pipeline không phải ngày xác minh từng điểm.
 - Bản đồ nền, tìm kiếm và định tuyến vẫn bắt buộc dùng WeMap SDK, không nền dự phòng.
+
+
+## Sơ đồ mục sau gộp
+
+Điều hướng: Địa bàn - Thị trường - Lựa chọn - Vận hành - Hệ thống. Kinh tế đơn hàng gộp về Mô hình hoạt động. Giá đối thủ gộp về Đối thủ & Giá. Khách hàng phân vai sơ cấp - thứ cấp. Bằng chứng mặt bằng tách chỉ số thứ cấp và quản trị dữ liệu. Bản đồ nền WeMap.
