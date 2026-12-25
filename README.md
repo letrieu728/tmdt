@@ -58,7 +58,7 @@ Kết quả đầu ra là **danh sách rút gọn có điều kiện kèm lý do
 - Backtest proxy nội bộ và phân tích độ nhạy/đảo hạng khi đổi trọng số, scatter matrix 2×2 cầu-cung POI.
 - Hòa vốn và kịch bản kinh tế, nhật ký quyết định, KPI dự báo/thực tế, tải biên bản quyết định dạng Markdown; so sánh mặt bằng A/B/C và phiếu thực địa ở các tab liên quan.
 
-Ngoài ra: đăng nhập demo cục bộ theo vai trò (Admin/Editor/Viewer) chỉ trong trình duyệt, lưu trữ IndexedDB/localStorage, giao diện 5 ngôn ngữ (VI/EN/ZH/KO/JA), xuất/nhập CSV/JSON dự án, báo cáo in/PDF. Đây không phải xác thực máy chủ hay cơ sở dữ liệu dùng chung.
+Ngoài ra: đăng nhập demo cục bộ theo vai trò (Admin/Analyst/Viewer) chỉ trong trình duyệt, cơ sở dữ liệu dùng chung Supabase Postgres (khi đã cấu hình) với IndexedDB/localStorage làm lớp dự phòng, giao diện 5 ngôn ngữ (VI/EN/ZH/KO/JA), xuất/nhập CSV/JSON dự án, báo cáo in/PDF. Đăng nhập chưa phải xác thực máy chủ.
 
 ## Dữ liệu: 6 nhóm lớp chính và lớp bổ sung
 
@@ -97,6 +97,8 @@ Dân số/diện tích 126 đơn vị theo hồ sơ sắp xếp hành chính 202
 hanoi-market-research-plus/
 ├── index.html                  # Toàn bộ ứng dụng: giao diện, CSS, logic, dữ liệu nhúng
 ├── README.md                   # Tài liệu này
+├── supabase/
+│   └── schema.sql              # Schema + RLS policy dán vào Supabase SQL Editor
 └── data/
     └── processed/
         ├── summary.json                    # Thống kê pipeline Geofabrik/OSM
@@ -116,7 +118,20 @@ hanoi-market-research-plus/
         └── rent-snapshot-2026-12-24.csv    # Snapshot giá thuê 24/12/2026
 ```
 
-Ứng dụng là static site một file HTML chính, không cần build step và không có backend. Dữ liệu người dùng nhập lưu trong trình duyệt (IndexedDB/localStorage); xuất JSON ở tab Dữ liệu & Giới hạn để sao lưu hoặc chuyển thiết bị.
+Ứng dụng là static site một file HTML chính, không cần build step. Dữ liệu dùng chung lưu trên Supabase Postgres qua REST API khi đã cấu hình; chưa cấu hình hoặc mất mạng thì tự dùng IndexedDB/localStorage trong trình duyệt. Xuất JSON ở tab Dữ liệu & Giới hạn vẫn dùng để sao lưu hoặc chuyển thiết bị.
+
+## Cơ sở dữ liệu dùng chung (Supabase)
+
+Bảng trên Supabase: `shortlist_items` (danh sách rút gọn + ghi chú theo địa bàn), `user_sources` (nguồn dữ liệu người dùng thêm), `activity_log` (nhật ký thao tác, chỉ ghi thêm), `imported_datasets` (dữ liệu import, payload giới hạn 512 KB), `app_settings` (ngành/địa bàn đang chọn). Mọi bảng bật Row Level Security; policy cho phép đọc/ghi các bảng cộng tác này bằng anon key, xóa chỉ từng dòng shortlist, không xóa toàn bộ bảng qua API. Giới hạn độ dài/kích thước nằm trong `supabase/schema.sql`.
+
+Thiết lập một lần:
+
+1. Tạo project tại supabase.com (gói miễn phí đủ cho nhu cầu nhóm).
+2. Mở SQL Editor, dán toàn bộ `supabase/schema.sql`, bấm Run.
+3. Lấy Project URL và anon key ở Project Settings > API.
+4. Mở web, tab Dữ liệu & Giới hạn, thẻ "Cơ sở dữ liệu dùng chung (Supabase)", dán URL + anon key, bấm "Lưu cấu hình & đồng bộ". Trạng thái hiện rõ đang dùng database máy chủ hay dữ liệu cục bộ.
+
+Giới hạn bảo mật, đọc kỹ: chỉ dùng anon key ở client, tuyệt đối không đưa service_role key vào web hay GitHub. Đăng nhập Admin/Analyst/Viewer trong web vẫn là demo phía client, chưa phải Supabase Auth, nên ai có anon key và biết URL đều đọc/ghi được các bảng cộng tác trên theo policy hiện tại. Không lưu dữ liệu nhạy cảm vào các bảng này. Khi cần riêng tư thật, bật Supabase Auth và đổi policy sang theo `auth.uid()`/thành viên workspace trước khi đưa dữ liệu riêng lên.
 
 ## Cách chạy và deploy
 
@@ -141,7 +156,7 @@ Deploy: đóng gói toàn bộ thư mục (index.html, README.md, data/) thành 
 - **Xác minh từ xa không phải thực địa:** dấu vết báo chí/nền tảng chỉ để lập danh sách kiểm tra; chưa đếm người, chưa phỏng vấn, chưa thu rating/menu theo quán có ngày dấu vết.
 - **Hình học ranh giới đang vẽ là OSM/Geofabrik,** chưa phải file GIS chính thức mở; căn cứ pháp lý là Nghị quyết 1656/NQ-UBTVQH15 và bản đồ số 126 xã/phường trên iHanoi. Khi ký thuê hoặc làm pháp lý phải đối chiếu hồ sơ địa giới chính thức.
 - **Chưa có dữ liệu sơ cấp:** khảo sát thật, đếm lưu lượng thực địa, giá chốt và doanh số thật đều đang trống; mô hình độ tin cậy trong web phản ánh trần này thay vì thổi phồng điểm.
-- **Đăng nhập và lưu trữ chỉ cục bộ:** không có tài khoản máy chủ, cộng tác nhóm hay đồng bộ đám mây; dữ liệu nhập tay mất nếu xóa dữ liệu trình duyệt mà chưa xuất JSON.
+- **Đăng nhập vẫn là demo phía client:** database dùng chung Supabase đã có cho shortlist/ghi chú/nguồn/nhật ký/trạng thái, nhưng chưa có tài khoản máy chủ; policy anon đọc/ghi được nên không lưu dữ liệu nhạy cảm. Chưa cấu hình Supabase thì dữ liệu nhập tay chỉ ở trình duyệt và mất nếu xóa dữ liệu trình duyệt mà chưa xuất JSON.
 - Số liệu phụ trợ toàn quốc (TMĐT, giao đồ ăn, chuỗi bán lẻ) được ghi rõ phạm vi Việt Nam, không tách thành số Hà Nội khi nguồn không tách.
 
 ## Điểm mạnh
@@ -150,7 +165,7 @@ Deploy: đóng gói toàn bộ thư mục (index.html, README.md, data/) thành 
 - Đếm thật theo bán kính trên từng điểm pipeline; chấm điểm minh bạch trọng số, có độ nhạy và đảo hạng.
 - Phân tầng bằng chứng và ghi nhãn mẫu/giả định/xác minh từ xa ngay tại chỗ, kèm nguồn và ngày kiểm chứng.
 - Bản đồ WeMap nhiều lớp bật/tắt được, popup rõ chữ, giao diện sáng tương phản cao ở cả chế độ sáng/tối của hệ điều hành, dùng được trên laptop và mobile.
-- Không cần backend: deploy static, chi phí vận hành thấp, xuất/nhập dữ liệu bằng CSV/JSON.
+- Deploy static trên Netlify, database dùng chung Supabase Postgres qua REST, không cần tự vận hành máy chủ; xuất/nhập dữ liệu bằng CSV/JSON.
 
 ## Điểm yếu
 
@@ -159,7 +174,7 @@ Deploy: đóng gói toàn bộ thư mục (index.html, README.md, data/) thành 
 - Giá thuê mẫu còn nhỏ và lẫn phân khúc; giá đối thủ, xu hướng và TAM/SAM/SOM phụ thuộc giả định nhập tay.
 - Một file HTML lớn, nhiều module chồng lớp theo đợt bổ sung: khó bảo trì, kiểm thử tự động còn hạn chế.
 - Phụ thuộc WeMap và token: mất quyền truy cập WeMap là mất bản đồ/tìm kiếm/định tuyến.
-- Đăng nhập demo và lưu trữ cục bộ không thay được hệ thống tài khoản, phân quyền và sao lưu tập trung.
+- Đăng nhập demo phía client chưa thay được Supabase Auth, phân quyền theo người dùng và sao lưu tập trung có kiểm soát.
 
 ## Hướng phát triển
 
@@ -167,7 +182,7 @@ Deploy: đóng gói toàn bộ thư mục (index.html, README.md, data/) thành 
 2. Bổ sung giá chốt/doanh số thật (ẩn danh) để hiệu chỉnh mô hình chấm điểm và hòa vốn.
 3. Thay hình học OSM bằng GIS ranh giới chính thức khi có file mở; cập nhật pipeline theo lịch và ghi phiên bản dữ liệu.
 4. Tách `index.html` thành module (giao diện, bản đồ, chấm điểm, dữ liệu) kèm kiểm thử tự động cho tính toán và tương phản.
-5. Backend thật cho tài khoản, phân quyền, cơ sở dữ liệu dùng chung, đồng bộ và nhật ký thay đổi khi nhóm cần cộng tác.
+5. Supabase Auth + policy theo thành viên workspace để phân quyền thật trên database dùng chung hiện có; sao lưu định kỳ và nhật ký thay đổi chi tiết hơn.
 6. Thu thập dấu vết nền tảng hợp lệ theo điều khoản (ngày dấu vết, số đánh giá, menu/giá) và ảnh đường phố có ngày chụp cho từng mặt bằng ứng viên.
 
 ## Ghi chú kiểm tra tương phản (24/12/2026)

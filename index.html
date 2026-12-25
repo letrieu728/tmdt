@@ -1287,7 +1287,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
 
   <div class="card" id="dbCard">
     <h2 id="dbTitle">Cơ sở dữ liệu cục bộ (IndexedDB)</h2>
-    <p class="note" id="dbNote">Dữ liệu lưu trong IndexedDB của trình duyệt này theo bảng: areas, survey_responses, competitors, fieldwork_stops, decisions, sources, shortlist, settings, ecommerce_competitors, near_expiry_inventory. Đây không phải cơ sở dữ liệu máy chủ dùng chung; muốn nhiều người cùng dùng, tài khoản thật và đồng bộ cần backend/hosting. Token WeMap không lưu vào cơ sở dữ liệu xuất ra.</p>
+    <p class="note" id="dbNote">Dữ liệu lưu trong IndexedDB của trình duyệt này theo bảng: areas, survey_responses, competitors, fieldwork_stops, decisions, sources, shortlist, settings, ecommerce_competitors, near_expiry_inventory. Đây là lớp cục bộ dự phòng; dữ liệu dùng chung nằm ở thẻ Supabase ngay dưới khi đã cấu hình Project URL + anon key. Token WeMap không lưu vào cơ sở dữ liệu xuất ra.</p>
     <div id="loginLogBox"><h3>Nhật ký đăng nhập (Admin)</h3><div id="loginLogList"><p class="note">Chưa có nhật ký đăng nhập trong trình duyệt này.</p></div></div><div id="dbCounts"><p class="note">Đang đọc cơ sở dữ liệu…</p></div>
     <div class="btnrow">
       <button type="button" class="btn secondary" id="dbSync">Đồng bộ vào IndexedDB</button>
@@ -1298,6 +1298,23 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
     <label class="f" for="dbRestore" id="dbRestoreLabel">Khôi phục từ file sao lưu JSON</label>
     <input type="file" id="dbRestore" accept=".json,application/json">
     <p class="note" id="dbStatus"></p>
+  </div>
+
+
+  <div class="card" id="supabaseCard">
+    <h2>Cơ sở dữ liệu dùng chung (Supabase)</h2>
+    <p class="note" id="supabaseStatus" role="status" aria-live="polite">Đang dùng dữ liệu cục bộ (IndexedDB/localStorage). Chưa cấu hình Supabase.</p>
+    <p class="note">Khi đã cấu hình, danh sách rút gọn kèm ghi chú, nguồn dữ liệu người dùng thêm, nhật ký thao tác và trạng thái ngành/địa bàn được lưu trên Supabase Postgres để nhiều máy cùng thấy. Mất mạng hoặc chưa cấu hình thì web tự dùng dữ liệu cục bộ như trước. Chỉ dán <strong>Project URL</strong> và <strong>anon key</strong>; tuyệt đối không dán service_role key. Đăng nhập trong web vẫn là demo phía client, chưa phải Supabase Auth, nên không lưu dữ liệu nhạy cảm vào database dùng chung này.</p>
+    <div class="grid grid2">
+      <div><label class="f" for="supabaseUrl">Supabase Project URL</label><input id="supabaseUrl" type="url" autocomplete="off" placeholder="https://xxxx.supabase.co"></div>
+      <div><label class="f" for="supabaseAnonKey">Supabase anon key</label><input id="supabaseAnonKey" type="password" autocomplete="off" placeholder="Dán anon key (không phải service_role)"></div>
+    </div>
+    <div class="btnrow">
+      <button type="button" class="btn" id="supabaseSave">Lưu cấu hình &amp; đồng bộ</button>
+      <button type="button" class="btn secondary" id="supabaseSyncNow">Đồng bộ ngay</button>
+      <button type="button" class="btn secondary" id="supabaseClear">Bỏ cấu hình Supabase</button>
+    </div>
+    <p class="note">Chưa có project: tạo project miễn phí tại supabase.com, mở SQL Editor, dán toàn bộ file <code>supabase/schema.sql</code> trong repo rồi Run, sau đó lấy Project URL + anon key ở Project Settings &gt; API và dán vào hai ô trên.</p>
   </div>
 
   <div class="card" id="reportCard">
@@ -1902,18 +1919,18 @@ function selectArea(id,fromList){
  state.selectedId=id;
  var a=areaById(id); if(!a) return;
  if(window.WeMapApp){ window.WeMapApp.syncAreas(); if(fromList) window.WeMapApp.flyToArea(a); }
- $("profileName").textContent=a.name;
- $("profileBadges").innerHTML=(a.sample?'<span class="badge">Dòng mẫu minh họa — không phải số liệu thật</span>':'<span class="badge ok">Dân số 2025 và pipeline OSM</span>')+
-   (isFull(a)?'<span class="badge blue">Đủ số liệu chính</span>':'<span class="badge">Thiếu: '+esc(missingFields(a).join(", "))+'</span>');
+ var _pn=$("profileName");if(_pn)_pn.textContent=a.name;else{var _pc=$("profileCard");if(_pc){var _h=_pc.querySelector("h2");if(_h)_h.innerHTML="Hồ sơ địa bàn: <span id=\"profileName\">"+esc(a.name)+"</span>";}}
+ (function(e,v){if(e)e.innerHTML=v;})($("profileBadges"),(a.sample?'<span class="badge">Dòng mẫu minh họa — không phải số liệu thật</span>':'<span class="badge ok">Dân số 2025 và pipeline OSM</span>')+
+   (isFull(a)?'<span class="badge blue">Đủ số liệu chính</span>':'<span class="badge">Thiếu: '+esc(missingFields(a).join(", "))+'</span>'));
  var rent=(a.rentMin!=null||a.rentMax!=null)?fmt(a.rentMin)+"–"+fmt(a.rentMax)+" đ/m²/tháng":null;
- $("profileKv").innerHTML=
+ (function(e,v){if(e)e.innerHTML=v;})($("profileKv"),
    kvItem("Dân số",a.pop,"người")+kvItem("Mật độ",a.density,"người/km²")+kvItem("Diện tích",a.area,"km²")+
    kvItem("POI",a.poi,"điểm")+kvItem("Công ty",a.companies,"")+
    kvItem("Trục chính",a.roadMainKm,"km")+kvItem("Đường phố / dân sinh",a.streets,"km")+kvItem("Ngõ / lối nhỏ",a.alleys,"km")+'<div><div class="k">Địa chỉ trụ sở UBND</div><div class="v">'+(a.ubndAddress?esc(a.ubndAddress):'<span class="missing">thiếu dữ liệu - nhập CSV UBND</span>')+'</div></div>'+
-   '<div><div class="k">Thuê tham khảo</div><div class="v">'+(rent?esc(rent):'<span class="missing">thiếu dữ liệu</span>')+'</div></div>';
- $("profileSource").textContent="Nguồn: "+(a.source||"chưa ghi")+(a.updated?" · Cập nhật: "+a.updated:" · Chưa ghi ngày cập nhật")+(a.note?" · "+a.note:"")+(a.rentNote?" · "+a.rentNote:"");
- $("shortlistBtn").textContent=state.shortlist[a.id]?"Bỏ khỏi danh sách rút gọn":"Thêm vào danh sách rút gọn";
- $("heritageNote").value=state.heritage[a.id]||"";
+   '<div><div class="k">Thuê tham khảo</div><div class="v">'+(rent?esc(rent):'<span class="missing">thiếu dữ liệu</span>')+'</div></div>');
+ (function(e,v){if(e)e.textContent=v;})($("profileSource"),"Nguồn: "+(a.source||"chưa ghi")+(a.updated?" · Cập nhật: "+a.updated:" · Chưa ghi ngày cập nhật")+(a.note?" · "+a.note:"")+(a.rentNote?" · "+a.rentNote:""));
+ (function(e,v){if(e)e.textContent=v;})($("shortlistBtn"),state.shortlist[a.id]?"Bỏ khỏi danh sách rút gọn":"Thêm vào danh sách rút gọn");
+ (function(e,v){if(e)e.value=v;})($("heritageNote"),state.heritage[a.id]||"");
  renderAreas(); renderRadius(); renderShortlist();
 }
 $("searchInput").addEventListener("input",renderAreas);
@@ -5508,5 +5525,185 @@ input:-webkit-autofill,textarea:-webkit-autofill,select:-webkit-autofill{
  -webkit-text-fill-color:#12291f!important;caret-color:#12291f;
  box-shadow:inset 0 0 0 1000px #ffffff!important}
 </style>
+
+<script>
+/* ===== Supabase shared database (REST) + IndexedDB/local fallback =====
+   Config: window.HMR_SUPABASE_CONFIG {url, anonKey} in code (empty by
+   default) or saved by the user in this browser. Only the anon key is
+   used; never put a service_role key in client code. */
+window.HMR_SUPABASE_CONFIG = window.HMR_SUPABASE_CONFIG || {url:"", anonKey:""};
+(function(){
+"use strict";
+var CFG_KEY="hmr-supabase-config-v1";
+function el(id){return document.getElementById(id);}
+function cfg(){
+  var c={url:(window.HMR_SUPABASE_CONFIG.url||"").trim(),anonKey:(window.HMR_SUPABASE_CONFIG.anonKey||"").trim()};
+  try{var saved=JSON.parse(localStorage.getItem(CFG_KEY)||"null");
+    if(saved&&saved.url&&saved.anonKey){c.url=String(saved.url).trim();c.anonKey=String(saved.anonKey).trim();}}catch(e){}
+  c.url=c.url.replace(/\/+$/,"");
+  return c;
+}
+function configured(){var c=cfg();return /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(c.url)&&c.anonKey.length>=20;}
+var online=false,lastError="",syncing=false,lastSnapshot="";
+function setStatus(msg){
+  var n=el("supabaseStatus");if(n)n.textContent=msg;
+}
+function statusText(){
+  if(!configured())return "Đang dùng dữ liệu cục bộ (IndexedDB/localStorage). Chưa cấu hình Supabase.";
+  if(online)return "Đang dùng database máy chủ Supabase. Thay đổi danh sách rút gọn, ghi chú, nguồn và trạng thái ngành/địa bàn sẽ đồng bộ lên máy chủ.";
+  return "Đã cấu hình Supabase nhưng chưa kết nối được"+(lastError?" ("+lastError+")":"")+". Đang dùng dữ liệu cục bộ (IndexedDB/localStorage), sẽ thử đồng bộ lại.";
+}
+function refreshStatus(){setStatus(statusText());}
+function actor(){
+  try{var s=JSON.parse(localStorage.getItem("hmr-session-v1")||"null");
+    if(s&&(s.email||s.name))return String(s.email||s.name).slice(0,120);}catch(e){}
+  return "web";
+}
+function api(path,opts){
+  var c=cfg();opts=opts||{};
+  var headers={"apikey":c.anonKey,"Authorization":"Bearer "+c.anonKey,"Content-Type":"application/json"};
+  if(opts.prefer)headers["Prefer"]=opts.prefer;
+  return fetch(c.url+"/rest/v1/"+path,{method:opts.method||"GET",headers:headers,
+    body:opts.body!=null?JSON.stringify(opts.body):undefined})
+   .then(function(r){
+     if(!r.ok)return r.text().then(function(t){throw new Error("HTTP "+r.status+" "+t.slice(0,160));});
+     return r.status===204?null:r.json().catch(function(){return null;});
+   });
+}
+function localNotes(){
+  try{var d=JSON.parse(localStorage.getItem("hmr-task-pipeline-v1")||"{}");
+    return d.shortlistNotes||{};}catch(e){return {};}
+}
+function saveLocalNotes(notes){
+  try{var d=JSON.parse(localStorage.getItem("hmr-task-pipeline-v1")||"{}");
+    d.shortlistNotes=notes;localStorage.setItem("hmr-task-pipeline-v1",JSON.stringify(d));}catch(e){}
+}
+function localSources(){
+  try{var ex=JSON.parse(localStorage.getItem("hmr-plus-extra-v1")||"{}");
+    return Array.isArray(ex.sources)?ex.sources:[];}catch(e){return [];}
+}
+function snapshot(){
+  var ids=(window.state&&state.shortlist)?Object.keys(state.shortlist).sort():[];
+  var notes=localNotes();var picked={};
+  ids.forEach(function(id){picked[id]=String(notes[id]||"").slice(0,4000);});
+  var ind=el("demoIndustry");
+  return {ids:ids,notes:picked,
+    industry:ind?ind.value:"",
+    selectedId:(window.state&&state.selectedId)||""};
+}
+function logActivity(action,detail){
+  if(!configured())return Promise.resolve();
+  return api("activity_log",{method:"POST",prefer:"return=minimal",
+    body:{action:action,detail:detail||{},actor:actor()}}).catch(function(){});
+}
+function pushAll(snap){
+  var rows=snap.ids.map(function(id){
+    return {area_id:id,note:snap.notes[id]||"",updated_by:actor()};});
+  var jobs=[];
+  if(rows.length)jobs.push(api("shortlist_items?on_conflict=area_id",
+    {method:"POST",prefer:"resolution=merge-duplicates,return=minimal",body:rows}));
+  jobs.push(api("app_settings?on_conflict=key",
+    {method:"POST",prefer:"resolution=merge-duplicates,return=minimal",
+     body:[{key:"workspace",value:{industry:snap.industry,selectedId:snap.selectedId},updated_by:actor()}]}));
+  var srcs=localSources().filter(function(x){return x&&x.name;}).slice(0,200).map(function(x){
+    return {name:String(x.name).slice(0,300),
+      source_date:/^\d{4}-\d{2}-\d{2}$/.test(x.date||"")?x.date:null,
+      coverage:String(x.coverage||"").slice(0,300),
+      note:String(x.note||"").slice(0,2000),created_by:actor()};});
+  if(srcs.length)jobs.push(api("user_sources?on_conflict=name,source_date,coverage",
+    {method:"POST",prefer:"resolution=ignore-duplicates,return=minimal",body:srcs}));
+  return Promise.all(jobs);
+}
+function pullAll(){
+  return Promise.all([
+    api("shortlist_items?select=area_id,note&order=created_at.asc"),
+    api("app_settings?key=eq.workspace&select=value")
+  ]).then(function(res){
+    var rows=res[0]||[],settings=(res[1]||[])[0];
+    if(rows.length&&window.state){
+      /* Union merge: server rows win on notes, local-only rows are kept
+         and pushed up, so first sync never silently drops a shortlist. */
+      var notes=localNotes();
+      rows.forEach(function(r){state.shortlist[r.area_id]=true;notes[r.area_id]=r.note||"";});
+      saveLocalNotes(notes);
+      if(window.TaskModule&&TaskModule.renderShortlistNotes)TaskModule.renderShortlistNotes();
+      if(typeof renderShortlist==="function")renderShortlist();
+      if(typeof renderAreas==="function")renderAreas();
+    }
+    if(settings&&settings.value){
+      var v=settings.value,ind=el("demoIndustry");
+      if(ind&&v.industry&&ind.value!==v.industry){ind.value=v.industry;
+        ind.dispatchEvent(new Event("change",{bubbles:true}));}
+      if(v.selectedId&&window.state&&typeof selectArea==="function"&&state.selectedId!==v.selectedId){
+        try{selectArea(v.selectedId,false);}catch(e){}}
+    }
+    return rows.length;
+  });
+}
+function syncNow(manual){
+  if(!configured()){online=false;refreshStatus();return Promise.resolve(false);}
+  if(syncing)return Promise.resolve(false);
+  syncing=true;
+  return pullAll().then(function(serverRows){
+    var snap=snapshot();
+    return pushAll(snap).then(function(){
+      online=true;lastError="";lastSnapshot=JSON.stringify(snap);
+      refreshStatus();
+      if(manual)logActivity("sync",{shortlist:snap.ids.length,serverRows:serverRows});
+      return true;
+    });
+  }).catch(function(e){
+    online=false;lastError=String(e&&e.message||e).slice(0,160);refreshStatus();
+    return false;
+  }).then(function(r){syncing=false;return r;});
+}
+/* Detect local changes (shortlist, notes, industry, selected area) and
+   push them; deletions of shortlist rows are sent as single-row deletes. */
+var knownIds=null;
+function watch(){
+  if(!configured()||syncing)return;
+  var snap=snapshot(),key=JSON.stringify(snap);
+  if(knownIds===null){knownIds=snap.ids.slice();lastSnapshot=key;return;}
+  if(key===lastSnapshot)return;
+  var removed=knownIds.filter(function(id){return snap.ids.indexOf(id)<0;});
+  lastSnapshot=key;knownIds=snap.ids.slice();
+  var jobs=removed.map(function(id){
+    return api("shortlist_items?area_id=eq."+encodeURIComponent(id),
+      {method:"DELETE",prefer:"return=minimal"});});
+  Promise.all(jobs).then(function(){return pushAll(snap);})
+   .then(function(){online=true;lastError="";refreshStatus();
+     logActivity("update",{shortlist:snap.ids,removed:removed,industry:snap.industry,selectedId:snap.selectedId});})
+   .catch(function(e){online=false;lastError=String(e&&e.message||e).slice(0,160);refreshStatus();});
+}
+function bind(){
+  var c=cfg();
+  if(el("supabaseUrl")&&c.url)el("supabaseUrl").value=c.url;
+  if(el("supabaseSave"))el("supabaseSave").addEventListener("click",function(){
+    var url=(el("supabaseUrl").value||"").trim().replace(/\/+$/,"");
+    var key=(el("supabaseAnonKey").value||"").trim();
+    if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(url)||key.length<20){
+      setStatus("Cấu hình chưa hợp lệ: cần Project URL dạng https://xxxx.supabase.co và anon key. Vẫn đang dùng dữ liệu cục bộ.");
+      return;
+    }
+    try{localStorage.setItem(CFG_KEY,JSON.stringify({url:url,anonKey:key}));}catch(e){}
+    el("supabaseAnonKey").value="";
+    knownIds=null;syncNow(true);
+  });
+  if(el("supabaseSyncNow"))el("supabaseSyncNow").addEventListener("click",function(){syncNow(true);});
+  if(el("supabaseClear"))el("supabaseClear").addEventListener("click",function(){
+    try{localStorage.removeItem(CFG_KEY);}catch(e){}
+    online=false;knownIds=null;refreshStatus();
+  });
+  refreshStatus();
+  if(configured())syncNow(false);
+  setInterval(watch,3000);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",bind);
+else bind();
+window.HmrSupabase={syncNow:syncNow,configured:configured,
+  isOnline:function(){return online;},logActivity:logActivity};
+})();
+</script>
+<style id="overflow-guard-20261225">html,body{overflow-x:clip}.journey-steps{max-width:100%}.journey-steps .route-line{max-width:100%}</style>
 </body>
 </html>
