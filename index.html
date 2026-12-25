@@ -5614,18 +5614,53 @@ function pushAll(snap){
     {method:"POST",prefer:"resolution=ignore-duplicates,return=minimal",body:srcs}));
   return Promise.all(jobs);
 }
+function knownServerIds(){
+  try{return JSON.parse(localStorage.getItem("hmr-supabase-known-v1")||"null");}catch(e){return null;}
+}
+function saveKnownServerIds(ids){
+  try{localStorage.setItem("hmr-supabase-known-v1",JSON.stringify(ids));}catch(e){}
+}
 function pullAll(){
   return Promise.all([
     api("shortlist_items?select=area_id,note&order=created_at.asc"),
-    api("app_settings?key=eq.workspace&select=value")
+    api("app_settings?key=eq.workspace&select=value"),
+    api("user_sources?select=name,source_date,coverage,note&order=created_at.asc")
   ]).then(function(res){
-    var rows=res[0]||[],settings=(res[1]||[])[0];
-    if(rows.length&&window.state){
-      /* Union merge: server rows win on notes, local-only rows are kept
-         and pushed up, so first sync never silently drops a shortlist. */
+    var rows=res[0]||[],settings=(res[1]||[])[0],serverSources=res[2]||[];
+    /* Merge user sources from server into local registry (dedupe). */
+    if(serverSources.length){
+      try{var ex=JSON.parse(localStorage.getItem("hmr-plus-extra-v1")||"{}");
+        ex.sources=Array.isArray(ex.sources)?ex.sources:[];
+        var seen={};ex.sources.forEach(function(x){seen[(x.name||"")+"|"+(x.date||"")+"|"+(x.coverage||"")]=true;});
+        var added=false;
+        serverSources.forEach(function(r){
+          var k=r.name+"|"+(r.source_date||"")+"|"+(r.coverage||"");
+          if(!seen[k]){ex.sources.push({name:r.name,date:r.source_date||"",coverage:r.coverage||"",note:r.note||""});added=true;}
+        });
+        if(added)localStorage.setItem("hmr-plus-extra-v1",JSON.stringify(ex));
+      }catch(e){}
+    }
+    if(window.state){
+      /* Deletion-aware merge: ids this browser previously saw on the
+         server but no longer has locally were deleted here, so delete
+         them on the server instead of resurrecting them. Brand-new
+         server ids are added; local-only ids are kept and pushed up. */
+      var localIds=Object.keys(state.shortlist);
+      var known=knownServerIds();
+      var serverIds=rows.map(function(r){return r.area_id;});
+      var deletedLocally=(known||[]).filter(function(id){
+        return localIds.indexOf(id)<0&&serverIds.indexOf(id)>=0;});
       var notes=localNotes();
-      rows.forEach(function(r){state.shortlist[r.area_id]=true;notes[r.area_id]=r.note||"";});
+      rows.forEach(function(r){
+        if(deletedLocally.indexOf(r.area_id)>=0)return;
+        state.shortlist[r.area_id]=true;notes[r.area_id]=r.note||"";
+      });
       saveLocalNotes(notes);
+      saveKnownServerIds(Object.keys(state.shortlist));
+      deletedLocally.forEach(function(id){
+        api("shortlist_items?area_id=eq."+encodeURIComponent(id),
+          {method:"DELETE",prefer:"return=minimal"}).catch(function(){});
+      });
       if(window.TaskModule&&TaskModule.renderShortlistNotes)TaskModule.renderShortlistNotes();
       if(typeof renderShortlist==="function")renderShortlist();
       if(typeof renderAreas==="function")renderAreas();
@@ -5647,7 +5682,7 @@ function syncNow(manual){
   return pullAll().then(function(serverRows){
     var snap=snapshot();
     return pushAll(snap).then(function(){
-      online=true;lastError="";lastSnapshot=JSON.stringify(snap);
+      online=true;lastError="";lastSnapshot=JSON.stringify(snap);saveKnownServerIds(snap.ids);
       refreshStatus();
       if(manual)logActivity("sync",{shortlist:snap.ids.length,serverRows:serverRows});
       return true;
@@ -5671,7 +5706,7 @@ function watch(){
     return api("shortlist_items?area_id=eq."+encodeURIComponent(id),
       {method:"DELETE",prefer:"return=minimal"});});
   Promise.all(jobs).then(function(){return pushAll(snap);})
-   .then(function(){online=true;lastError="";refreshStatus();
+   .then(function(){online=true;lastError="";saveKnownServerIds(snap.ids);refreshStatus();
      logActivity("update",{shortlist:snap.ids,removed:removed,industry:snap.industry,selectedId:snap.selectedId});})
    .catch(function(e){online=false;lastError=String(e&&e.message||e).slice(0,160);refreshStatus();});
 }
