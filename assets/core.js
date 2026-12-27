@@ -1613,7 +1613,7 @@ function init(){
       var t=(el.textContent||'').replace(/\s+/g,' ').trim();
       if(t.length>260&&KW.test(t))el.remove();});}
     prune();onReconcile(prune);})();
-  // core112: da bo han thanh Luong trinh bay 5 buoc theo yeu cau; chi giu ket luan tung man.
+  // core113: da bo han thanh Luong trinh bay 5 buoc theo yeu cau; chi giu ket luan tung man.
   (function(){var tabs=['overview','map','survey','competitor','decision'];
     var oldBar=document.getElementById('demoBar');if(oldBar)oldBar.remove();
     function paintDemo(){var _bar=document.getElementById('demoBar');if(_bar)_bar.remove();
@@ -1642,7 +1642,7 @@ function init(){
    document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('[data-tab="map"],[data-goto="map"]'))setTimeout(function(){try{if(window.WeMapApp&&!WeMapApp.map)WeMapApp.init();else if(window.WeMapApp&&WeMapApp.map)WeMapApp.map.resize()}catch(err){}},150)});
   })();
 
-  // core112: 6 lớp bật/tắt duy nhất bằng ô tích cạnh bản đồ; không còn khối thẻ 6 lớp trùng chức năng.
+  // core113: 6 lớp bật/tắt duy nhất bằng ô tích cạnh bản đồ; không còn khối thẻ 6 lớp trùng chức năng.
   (function(){
     document.querySelectorAll('.group-nav [data-tab="overview"]').forEach(function(b){if(b.textContent.trim()==='Tổng quan')b.textContent=translate('Mô hình',state.lang)});
     var old=document.getElementById('sixLayers');if(old)old.remove();

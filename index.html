@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link href="assets/vendor/wemap-gl.css?v=20261227-core112" rel="stylesheet">
-<script src="assets/vendor/wemap-gl.js?v=20261227-core112"></script>
+<link href="assets/vendor/wemap-gl.css?v=20261227-core113" rel="stylesheet">
+<script src="assets/vendor/wemap-gl.js?v=20261227-core113"></script>
 
 
 
@@ -35,7 +35,7 @@
 
 
 
-<link rel="stylesheet" href="assets/theme.css?v=20261227-core112">
+<link rel="stylesheet" href="assets/theme.css?v=20261227-core113">
 <style id="round2Css">.locked-btn{background:#e5e7eb!important;color:#1f2937!important;border-color:#6b7280!important;opacity:1!important;filter:grayscale(1)!important;cursor:not-allowed!important}.demo-topbar{flex-wrap:wrap!important;max-width:100vw;overflow-x:auto}table{display:block;overflow-x:auto;max-width:100%}@media(max-width:480px){.wrap{padding:8px!important}.demo-topbar>*{flex:1 1 140px;min-width:0}#tab-overview #mapWrap{height:68vh!important;min-height:460px!important}h1{font-size:24px!important}}</style>
 <style id="hmr-core-css">
 .ward-filter-grid{display:grid;grid-template-columns:minmax(240px,2fr) minmax(150px,1fr) minmax(180px,1fr) auto;gap:12px;align-items:end;margin:14px 0}
@@ -3818,11 +3818,11 @@ if(!$("tab-competitor")){
  var cpBtn=$("cpAdd"),cpCard=cpBtn&&cpBtn.closest?cpBtn.closest(".card"):null;if(cpCard)sec.appendChild(cpCard);
  var tabs=document.querySelector(".tabs");if(tabs&&!tabs.querySelector('[data-tab="competitor"]')){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.tab="competitor";b.setAttribute("aria-selected","false");b.textContent="Đối thủ";b.addEventListener("click",function(){showTab("competitor")});var eb=tabs.querySelector('[data-tab="evidence"]');tabs.insertBefore(b,eb||null)}
 }
-/* showTab robust + nav sync: core112 mot ham dong bo menu duy nhat.
+/* showTab robust + nav sync: core113 mot ham dong bo menu duy nhat.
    Moi be mat (tabs chinh, group-nav sidebar, group-current, mobile toggle)
    deu doc/ghi qua syncMenuActive(host); khong con doan nao tu to mau rieng. */
 window.syncMenuActive=function(host){
- /* core112: tach nhom mo de xem (__menuViewGroup) khoi nhom active chua trang.
+ /* core113: tach nhom mo de xem (__menuViewGroup) khoi nhom active chua trang.
     Dong bo lai cung mot tab (reconcile/timer) khong dong nhom user vua mo;
     chi khi doi tab that (bam nut con) moi xoa trang thai xem. */
  if(window.__activeTab&&window.__activeTab!==host)window.__menuViewGroup=null;
@@ -3992,6 +3992,12 @@ function fixInsights(){
   cafe:["Cà phê cần lưu lượng ban ngày","Ưu tiên lõi đô thị và cụm văn phòng phía tây (Cầu Giấy 108, Nghĩa Đô 111 công ty/tổ chức); Hoàn Kiếm hợp mặt tiền thương hiệu, không hợp kho."],
   grocery:["Siêu thị mini cần dân cư dày, ít điểm bán","Hà Đông 185.205 dân, Tương Mai 136.292, Hồng Hà 123.282 là vành dân cư lớn; kiểm tra điểm bán hiện có trong bán kính 1 km trước khi chốt."],
   pharmacy:["Nhà thuốc bám dân cư và bệnh viện","Chọn địa bàn mật độ cao, gần POI y tế; đối chiếu 544 POI y tế toàn thành phố và khoảng cách tới điểm thuốc hiện có."],
+  restaurant:["Ăn uống cần cụm nhu cầu theo bữa","Hoàn Kiếm có 475 điểm nhà hàng/quán ăn nhận diện được trong lớp POI, cao nhất 126 xã/phường; vành dân cư lớn cần kiểm tra cạnh tranh cùng khẩu phần và giá."],
+  fashion:["Thời trang cần dòng người mua sắm","Hai Bà Trưng có 148 điểm thời trang nhận diện được trong lớp POI, cao nhất thành phố; dân đông nhưng ít điểm mua sắm chưa đủ."],
+  electronics:["Điện tử cần cụm bán lẻ và so sánh","Toàn thành phố nhận diện được 200 điểm điện tử trong lớp POI, Đông Ngạc cao nhất với 17 điểm; cần kiểm tra trưng bày, bảo hành và giao lắp."],
+  service:["Dịch vụ sống nhờ nhu cầu lặp lại","Toàn thành phố nhận diện được 903 điểm dịch vụ trong lớp POI; ưu tiên dân cư đông hoặc cụm công ty và khoảng trống cùng loại."],
+  education:["Giáo dục bám hộ gia đình và lịch học","Toàn thành phố nhận diện được 2.440 điểm giáo dục trong lớp POI, Nghĩa Đô cao nhất với 67 điểm; ưu tiên vành dân cư lớn và đường đưa đón an toàn."],
+  custom:["Cầu tập trung ở lõi và vành dân cư lớn","18 xã/phường từ 100.000 dân; 10 địa bàn đầu chiếm 53,2% địa điểm kinh doanh và 33,9% POI."],
   office:["Văn phòng bám cụm doanh nghiệp","Phía tây dẫn đầu: Nghĩa Đô 111, Cầu Giấy 108, Từ Liêm 48 công ty/tổ chức; ưu tiên tiếp cận đường trục và bãi đỗ."]};
  var lead=byInd[ind]||["Ngành này bám cầu tập trung","18 xã/phường từ 100.000 dân; 10 địa bàn đầu chiếm 53,2% địa điểm kinh doanh và 33,9% POI."];
  var items=[lead,
@@ -4320,7 +4326,7 @@ if(q&&document.getElementById("tab-"+q))showTab(q);
 "use strict";
 var names={overview:"Tổng quan & Bản đồ",geo:"Phân cụm & Tra cứu",wards126:"Hồ sơ 126 địa bàn",survey:"Khách hàng - sơ cấp",secondary:"Khách hàng - thứ cấp",competitor:"Đối thủ & Giá",evidence:"Bằng chứng mặt bằng",fieldwork:"Thực địa tại điểm",scoring:"Chấm điểm địa bàn",compare:"So sánh A/B/C",market:"Quy mô thị trường",ecommerce:"Kênh TMĐT",business:"Mô hình kinh doanh",decision:"Kiểm tra quyết định",data:"Dữ liệu chính",guide:"Hướng dẫn"};
 var roles={
- overview:"", /* core112: bo dong lap o Tong quan, giu KPI Toan Ha Noi + cau hoi quyet dinh */
+ overview:"", /* core113: bo dong lap o Tong quan, giu KPI Toan Ha Noi + cau hoi quyet dinh */
  geo:"phân cụm 126 địa bàn, tra tên cũ - tên mới, vùng phục vụ.",
  wards126:"bảng hồ sơ 126 xã/phường và bằng chứng theo ngành. Không lặp bản đồ.",
  survey:"dữ liệu sơ cấp do người dùng nhập. Chưa nhập thì không suy thành nhu cầu thật.",
@@ -4734,8 +4740,8 @@ setTimeout(run,900);
 </script>
 
 
-<script id="nav-active-core112">
-/* core112: mot nguon active duy nhat cho menu, doc lap voi review-fix.
+<script id="nav-active-core113">
+/* core113: mot nguon active duy nhat cho menu, doc lap voi review-fix.
    Neu review-fix loi truoc khi dinh nghia syncMenuActive, controller nay van
    to dung nut con; delegated click capture chay truoc moi handler khac. */
 (function(){
@@ -4814,7 +4820,7 @@ function build(){
    menu.appendChild(item);
   });
   btn.addEventListener('click',function(e){e.stopPropagation();
-   /* core112: bam muc to chi mo de xem, khong doi active/nen xanh;
+   /* core113: bam muc to chi mo de xem, khong doi active/nen xanh;
       bam lai muc to dang xem thi dong lai. Nhom active luon mo. */
    if(wrap.classList.contains('active')){window.__menuViewGroup=null;}
    else{window.__menuViewGroup=(window.__menuViewGroup===g[0])?null:g[0];}
@@ -4923,7 +4929,7 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-tab="ma
   });
  }
  fix();setTimeout(fix,600);setTimeout(fix,1600);
- /* core112: bo pruner click cu - syncMenuActive la nguon duy nhat to mau menu. */
+ /* core113: bo pruner click cu - syncMenuActive la nguon duy nhat to mau menu. */
 })();
 </script>
 <script id="docx-fixes-20261225">
@@ -5127,7 +5133,7 @@ function run(){
 run();setTimeout(run,700);
 })();
 </script>
-<script src="assets/map-controller.js?v=20261227-core112"></script><script src="assets/core.js?v=20261227-core112"></script><script>document.documentElement.style.visibility="";</script>
+<script src="assets/map-controller.js?v=20261227-core113"></script><script src="assets/core.js?v=20261227-core113"></script><script>document.documentElement.style.visibility="";</script>
 <script>
 (function(){function escT(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var IND={custom:{f:1.0,n:"Tổng quan / tùy chỉnh"},cafe:{f:1.2,n:"Quán cà phê"},coffee:{f:1.2,n:"Quán cà phê"},grocery:{f:1.15,n:"Siêu thị mini"},restaurant:{f:1.2,n:"Nhà hàng / quán ăn"},pharmacy:{f:0.9,n:"Nhà thuốc"},fashion:{f:1.1,n:"Thời trang"},electronics:{f:1.0,n:"Điện tử"},service:{f:1.05,n:"Dịch vụ"},education:{f:0.95,n:"Giáo dục"},office:{f:1.1,n:"Văn phòng"}};
@@ -5212,8 +5218,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()}
 var exp=$('caseExportBtn');if(exp)exp.addEventListener('click',exportReport);['demoCaseStop','caseStepBarStop','caseCloseBtn'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',closeCase)});
 })();
 </script>
-<script id="insight-core112">
-/* core112: Insight la mot muc rieng, sinh tu nganh + dia ban + case.
+<script id="insight-core113">
+/* core113: Insight la mot muc rieng, sinh tu nganh + dia ban + case.
    Khong cham diem lai, khong doi menu/case/radius/Go. */
 (function(){
 "use strict";
@@ -5257,7 +5263,7 @@ function render(){
  $("insightIntro").textContent=(c?c.lead+" ":"")+"Insight đang sinh cho ngành "+label+(a?", địa bàn đang xem là "+a.name:"")+". Đổi ngành, địa bàn hoặc case mẫu thì nội dung dưới đây đổi theo.";
  $("insightKpis").innerHTML=[
   ["Ngành đang chọn",label,c?"Theo case mẫu đang chạy":"Đổi ở thanh đầu trang"],
-  ["Điểm cùng ngành toàn Hà Nội",ind==="custom"?fmt(totalSame)+" POI":fmt(totalSame)+" điểm","Đếm trong 126 xã/phường"],
+  ["Điểm cùng ngành nhận diện được",ind==="custom"?fmt(totalSame)+" POI":fmt(totalSame)+" điểm","Trong lớp POI của 126 xã/phường, không phải toàn bộ cơ sở ngành"],
   ["Địa bàn đang xem",a?a.name:"-",a?fmt(a.pop)+" dân · "+fmt(a.poi)+" POI · "+fmt(a.companies)+" công ty/tổ chức":"Chưa chọn địa bàn"]
  ].map(function(x){return '<div class="stat"><div class="lbl">'+esc(x[0])+'</div><div class="num" style="font-size:1.35rem">'+esc(x[1])+'</div><p class="note">'+esc(x[2])+'</p></div>'}).join("");
  var angle=ANGLE[ind]||ANGLE.custom;
@@ -5270,7 +5276,7 @@ function render(){
   ["Rủi ro phải kiểm chứng trước khi chốt","Giá thuê chốt, lưu lượng theo khung giờ, đối thủ cùng ngành trong bán kính, khả năng dừng/giao hàng và khảo sát thật. Hiện nghiên cứu sơ cấp n=0 nên insight này là giả thuyết có căn cứ dữ liệu thứ cấp, chưa phải bằng chứng nhu cầu thật."]];
  box.innerHTML=cards.map(function(x,i){return '<div class="stat"><div class="lbl">Insight '+(i+1)+'</div><h3 style="margin:4px 0">'+esc(x[0])+'</h3><p class="note">'+esc(x[1])+'</p></div>'}).join("");
  $("insightConclusion").innerHTML="<b>Kết luận cho "+esc(label)+":</b> "+esc(c?c.conclusion:(topScore?"Kiểm chứng "+topScore.name+" trước theo điểm hiện tại, rồi so A/B/C với "+(a?a.name:"địa bàn đang xem")+" và một địa bàn vành dân cư lớn. Chỉ chốt khi giá thuê, lưu lượng và đối thủ cùng ngành khớp giả thuyết.":"Bổ sung dữ liệu chấm điểm trước khi kết luận địa điểm."));
- $("insightBasis").textContent="Căn cứ: 126 xã/phường, dân số 8.807.523, POI 21.411, công ty/tổ chức 1.858, doanh nghiệp đang hoạt động cuối 2025 là 164.783. Số điểm cùng ngành đếm từ lớp POI hiện có, không phải sổ đăng ký đầy đủ.";
+ $("insightBasis").textContent="Căn cứ: 126 xã/phường, dân số 8.807.523, POI 21.411, công ty/tổ chức 1.858, doanh nghiệp đang hoạt động cuối 2025 là 164.783. Số điểm cùng ngành là điểm nhận diện được từ lớp POI hiện có, không phải toàn bộ cơ sở của ngành hay sổ đăng ký đầy đủ.";
  window.__insightState={industry:ind,case:caseKey,ward:a?a.name:null,totalSame:totalSame,topSame:topSame?topSame.name:null,topScore:topScore?topScore.name:null};
 }
 document.addEventListener("industry-changed",function(e){var v=e.detail&&(e.detail.industry||e.detail.value);if(window.__insightCase&&CASE[window.__insightCase]&&v!==CASE[window.__insightCase].industry)window.__insightCase=null;render()});

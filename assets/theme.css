@@ -1410,7 +1410,7 @@ button{min-height:40px}
 #caseStepBarStop{flex:none;min-height:34px;padding:5px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:760px){#demoCaseCard,#mapCard,#profileCard,#radiusResult,#insightBox,#rankList,#scatterCard,#caseStudyCard,#cmpTable,#tamResult{scroll-margin-top:150px}#caseStepBar{bottom:10px;font-size:.88rem}}
 
-/* core112: bam tay muc nao to xanh dam dung muc do, muc cu tat.
+/* core113: bam tay muc nao to xanh dam dung muc do, muc cu tat.
    Nhom cha chi xanh nhat de khong tranh mau voi muc dang chon. */
 .group-nav .group.active .group-btn{background:var(--mint)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;border-color:#0b5a4a!important}
 .group-menu button{background:transparent!important;color:var(--ink2)!important;-webkit-text-fill-color:var(--ink2)!important}
