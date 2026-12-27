@@ -1,103 +1,127 @@
 {
- "source": "Overture Maps Places release 2026-12-16.0",
- "retrieved": "2026-12-24",
- "method": "STAC intersecting parquet parts 14+15 via DuckDB httpfs HTTPS (overturemaps CLI S3/pyarrow blocked by proxy SSL); bbox Hanoi; confidence>=0.80; basic_category and name present; operating_status null/open; point-in-city-boundary; internal dedupe normalized name+0.001deg grid; OSM match normalized name within 75m flagged not removed",
- "bbox": [
-  105.2889,
-  20.5645,
-  106.0201,
-  21.3855
- ],
- "bbox_all_places": 405648,
- "bbox_conf80_named_categorized": 65164,
- "in_boundary": 55983,
- "after_internal_dedupe": 55767,
- "osm_match_name_75m": 1953,
- "sample_cap": 6000,
- "sample_count": 6000,
- "sample_osm_match": 394,
- "categories_filtered": 211,
- "wards_covered_filtered": 126,
- "top_categories": [
-  [
-   "restaurant",
-   6702
+  "source": "Overture Maps Places release 2026-12-16.0",
+  "retrieved": "2026-12-24",
+  "method": "STAC intersecting parquet parts 14+15 via DuckDB httpfs HTTPS (overturemaps CLI S3/pyarrow blocked by proxy SSL); bbox Hanoi; confidence>=0.80; basic_category and name present; operating_status null/open; point-in-city-boundary; internal dedupe normalized name+0.001deg grid; OSM match normalized name within 75m flagged not removed",
+  "bbox": [
+    105.2889,
+    20.5645,
+    106.0201,
+    21.3855
   ],
-  [
-   "personal_or_beauty_service",
-   4304
+  "bbox_all_places": 405648,
+  "bbox_conf80_named_categorized": 65164,
+  "in_boundary": 55983,
+  "after_internal_dedupe": 55767,
+  "osm_match_name_75m": 1953,
+  "sample_cap": 6000,
+  "sample_count": 6000,
+  "sample_osm_match": 394,
+  "categories_filtered": 211,
+  "wards_covered_filtered": 126,
+  "top_categories": [
+    [
+      "restaurant",
+      6702
+    ],
+    [
+      "personal_or_beauty_service",
+      4304
+    ],
+    [
+      "coffee_shop",
+      3444
+    ],
+    [
+      "fashion_and_apparel_store",
+      2280
+    ],
+    [
+      "electronics_store",
+      1750
+    ],
+    [
+      "cafe",
+      1732
+    ],
+    [
+      "hotel",
+      1575
+    ],
+    [
+      "hardware_home_and_garden_store",
+      1501
+    ],
+    [
+      "shopping",
+      1328
+    ],
+    [
+      "professional_service",
+      1282
+    ],
+    [
+      "real_estate_service",
+      1248
+    ],
+    [
+      "wellness_service",
+      1220
+    ],
+    [
+      "elementary_school",
+      1193
+    ],
+    [
+      "casual_eatery",
+      1154
+    ],
+    [
+      "preschool",
+      958
+    ],
+    [
+      "specialty_school",
+      906
+    ],
+    [
+      "convenience_store",
+      859
+    ],
+    [
+      "auto_dealer",
+      799
+    ],
+    [
+      "food_and_beverage_store",
+      792
+    ],
+    [
+      "historic_site",
+      763
+    ]
   ],
-  [
-   "coffee_shop",
-   3444
-  ],
-  [
-   "fashion_and_apparel_store",
-   2280
-  ],
-  [
-   "electronics_store",
-   1750
-  ],
-  [
-   "cafe",
-   1732
-  ],
-  [
-   "hotel",
-   1575
-  ],
-  [
-   "hardware_home_and_garden_store",
-   1501
-  ],
-  [
-   "shopping",
-   1328
-  ],
-  [
-   "professional_service",
-   1282
-  ],
-  [
-   "real_estate_service",
-   1248
-  ],
-  [
-   "wellness_service",
-   1220
-  ],
-  [
-   "elementary_school",
-   1193
-  ],
-  [
-   "casual_eatery",
-   1154
-  ],
-  [
-   "preschool",
-   958
-  ],
-  [
-   "specialty_school",
-   906
-  ],
-  [
-   "convenience_store",
-   859
-  ],
-  [
-   "auto_dealer",
-   799
-  ],
-  [
-   "food_and_beverage_store",
-   792
-  ],
-  [
-   "historic_site",
-   763
-  ]
- ]
+  "enterprise_benchmark": {
+    "active_enterprises_end_2025": 164783,
+    "source": "Kết quả sơ bộ Tổng điều tra kinh tế 2026",
+    "registered_cumulative_2025_09_30": 422212,
+    "active_by_registration_status_2025_09_30": 223580,
+    "osm_company_org_points": 1858,
+    "osm_points_vs_active_enterprises_percent": 1.128,
+    "agency": "Ban Chỉ đạo Tổng điều tra kinh tế thành phố Hà Nội năm 2026",
+    "source_url": "https://tcnnld.vn/news/detail/73708/Doi-thoai-thuong-luong-tap-the-Nen-tang-xay-dung-quan-he-lao-dong-hai-hoa-o-Ha-Noi.html",
+    "accessed": "2026-12-27",
+    "status": "preliminary"
+  },
+  "overture_business_premises": {
+    "release": "2026-12-16.0",
+    "retrieved": "2026-12-27",
+    "inside_126_wards_places": 359861,
+    "business_premises_confidence_gte_0_60_dedup": 140487,
+    "business_premises_confidence_gte_0_80_dedup": 53547,
+    "wards_covered": 126,
+    "note": "Địa điểm kinh doanh quan sát được, không phải sổ đăng ký doanh nghiệp; không cộng vào 1.858 công ty/tổ chức OSM.",
+    "dedupe_note": "Name-in-25m-cell reduction only; residual same-name pairs across cell boundaries and shared-coordinate clusters may remain.",
+    "residual_same_name_pairs_reported_by_peer": 110,
+    "residual_excess_rows_reported_by_peer": 44
+  }
 }

@@ -1,11 +1,10 @@
 -- Market Research Ha Noi - Supabase schema
 -- Cach dung: Supabase Dashboard > SQL Editor > New query > dan toan bo file nay > Run.
 -- Chi dung anon key o client. TUYET DOI khong dua service_role key vao web/GitHub.
--- Mo hinh: mot workspace dung chung cho nhom. Dang nhap trong web van la demo
--- phia client, chua phai Supabase Auth; vi vay policy duoi day cho phep anon
--- doc/ghi cac bang cong tac nay. Khong luu du lieu nhay cam vao cac bang nay.
--- Neu sau nay bat Supabase Auth, hay thay policy anon bang policy theo
--- auth.uid() / thanh vien workspace truoc khi dua du lieu rieng tu len.
+-- Mo hinh bao mat: chi nguoi dung Supabase Auth da dang nhap moi truy cap.
+-- Moi nguoi dung Supabase Auth da dang nhap deu doc/ghi du lieu cong tac,
+-- cai dat va nhat ky; khong phan quyen. Anon khong co quyen. Dang nhap
+-- cuc bo trong web khong thay the Supabase Auth.
 
 create extension if not exists pgcrypto;
 
@@ -92,62 +91,78 @@ alter table public.activity_log enable row level security;
 alter table public.imported_datasets enable row level security;
 alter table public.app_settings enable row level security;
 
--- Shortlist: doc/them/sua, xoa tung dong (bo khoi danh sach rut gon).
--- Khong co quyen truncate/xoa toan bo bang qua PostgREST.
+revoke all on public.shortlist_items from anon, authenticated;
+revoke all on public.user_sources from anon, authenticated;
+revoke all on public.activity_log from anon, authenticated;
+revoke all on public.imported_datasets from anon, authenticated;
+revoke all on public.app_settings from anon, authenticated;
+
+grant select, insert, update, delete on public.shortlist_items to authenticated;
+grant select, insert, update on public.user_sources to authenticated;
+grant select, insert on public.activity_log to authenticated;
+grant select, insert on public.imported_datasets to authenticated;
+grant select, insert, update on public.app_settings to authenticated;
+
+-- Shortlist: authenticated doc, them, sua, xoa tung dong.
 drop policy if exists shortlist_select on public.shortlist_items;
 create policy shortlist_select on public.shortlist_items
-  for select to anon, authenticated using (true);
+  for select to authenticated using (true);
 drop policy if exists shortlist_insert on public.shortlist_items;
 create policy shortlist_insert on public.shortlist_items
-  for insert to anon, authenticated with check (true);
+  for insert to authenticated
+  with check (true);
 drop policy if exists shortlist_update on public.shortlist_items;
 create policy shortlist_update on public.shortlist_items
-  for update to anon, authenticated using (true) with check (true);
+  for update to authenticated
+  using (true)
+  with check (true);
 drop policy if exists shortlist_delete on public.shortlist_items;
 create policy shortlist_delete on public.shortlist_items
-  for delete to anon, authenticated using (true);
+  for delete to authenticated
+  using (true);
 
--- Nguon nguoi dung: doc/them/sua, khong xoa qua API cong khai.
+-- Nguon nguoi dung: authenticated doc, them/sua.
 drop policy if exists user_sources_select on public.user_sources;
 create policy user_sources_select on public.user_sources
-  for select to anon, authenticated using (true);
+  for select to authenticated using (true);
 drop policy if exists user_sources_insert on public.user_sources;
 create policy user_sources_insert on public.user_sources
-  for insert to anon, authenticated with check (true);
+  for insert to authenticated
+  with check (true);
 drop policy if exists user_sources_update on public.user_sources;
 create policy user_sources_update on public.user_sources
-  for update to anon, authenticated using (true) with check (true);
+  for update to authenticated
+  using (true)
+  with check (true);
 
--- Nhat ky: chi doc va ghi them.
+-- Nhat ky: authenticated ghi them va doc.
 drop policy if exists activity_log_select on public.activity_log;
 create policy activity_log_select on public.activity_log
-  for select to anon, authenticated using (true);
+  for select to authenticated
+  using (true);
 drop policy if exists activity_log_insert on public.activity_log;
 create policy activity_log_insert on public.activity_log
-  for insert to anon, authenticated with check (true);
+  for insert to authenticated with check (true);
 
--- Du lieu import: doc/them, khong sua/xoa qua API cong khai.
+-- Du lieu import: authenticated doc va them.
 drop policy if exists imported_datasets_select on public.imported_datasets;
 create policy imported_datasets_select on public.imported_datasets
-  for select to anon, authenticated using (true);
+  for select to authenticated using (true);
 drop policy if exists imported_datasets_insert on public.imported_datasets;
 create policy imported_datasets_insert on public.imported_datasets
-  for insert to anon, authenticated with check (true);
+  for insert to authenticated
+  with check (true);
 
--- Cai dat dung chung: doc/them/sua tung khoa, khong xoa.
+-- Cai dat dung chung: authenticated doc, them/sua.
 drop policy if exists app_settings_select on public.app_settings;
 create policy app_settings_select on public.app_settings
-  for select to anon, authenticated using (true);
+  for select to authenticated using (true);
 drop policy if exists app_settings_insert on public.app_settings;
 create policy app_settings_insert on public.app_settings
-  for insert to anon, authenticated with check (true);
+  for insert to authenticated
+  with check (true);
 drop policy if exists app_settings_update on public.app_settings;
 create policy app_settings_update on public.app_settings
-  for update to anon, authenticated using (true) with check (true);
-
--- Data API grants (RLS policy o tren van la lop kiem soat dong)
-grant select, insert, update, delete on public.shortlist_items to anon, authenticated;
-grant select, insert, update on public.user_sources to anon, authenticated;
-grant select, insert on public.activity_log to anon, authenticated;
-grant select, insert on public.imported_datasets to anon, authenticated;
-grant select, insert, update on public.app_settings to anon, authenticated;
+  for update to authenticated
+  using (true)
+  with check (true);

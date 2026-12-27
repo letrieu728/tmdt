@@ -1,212 +1,178 @@
-basic_category,filtered_count,sample_count
-restaurant,6702,721
-personal_or_beauty_service,4304,463
-coffee_shop,3444,371
-fashion_and_apparel_store,2280,245
-electronics_store,1750,188
-cafe,1732,186
-hotel,1575,169
-hardware_home_and_garden_store,1501,161
-shopping,1328,143
-professional_service,1282,138
-real_estate_service,1248,134
-wellness_service,1220,131
-elementary_school,1193,128
-casual_eatery,1154,124
-preschool,958,103
-specialty_school,906,97
-convenience_store,859,60
-auto_dealer,799,86
-food_and_beverage_store,792,85
-historic_site,763,82
-automotive_service,729,78
-home_service,685,74
-non_alcoholic_beverage_venue,637,69
-gym,609,66
-place_of_learning,582,63
-event_or_party_service,577,62
-education,566,61
-bar,561,60
-travel_service,559,60
-dental_clinic,516,56
-hospital,489,53
-manufacturer,424,46
-technical_service,417,45
-flowers_and_gifts_store,401,43
-corporate_or_business_office,369,40
-bank_or_credit_union,359,39
-music_venue,351,38
-sport_or_fitness_facility,342,37
-family_service,341,37
-fast_food_restaurant,332,36
-college_university,318,34
-buddhist_place_of_worship,317,34
-sporting_goods_store,311,33
-vehicle_parts_store,257,28
-building_or_construction_service,256,28
-lodging,255,27
-financial_service,250,27
-vehicle_dealer,249,27
-animal_or_pet_service,244,26
-personal_care_and_beauty_store,228,25
-arts_crafts_and_hobby_store,223,24
-arts_and_entertainment,212,23
-government_office,199,21
-campus_building,197,21
-pharmacy_and_drug_store,186,20
-health_care,183,20
-social_or_community_service,181,16
-printing_service,177,19
-media_service,174,19
-b2b_service,164,18
-warehouse_club_store,158,17
-vehicle_service,153,16
-animal_and_pet_store,153,16
-christian_place_of_worship,152,13
-supplier_or_distributor,138,15
-books_music_and_video_store,137,15
-design_service,134,12
-musical_instrument_and_pro_audio_store,132,14
-high_school,130,14
-shopping_mall,126,14
-fitness_studio,120,13
-food_and_drink,117,13
-resort,113,12
-atm,111,12
-diagnostics_imaging_or_lab_service,108,12
-sport_league,107,12
-attorney_or_law_firm,103,11
-educational_service,102,11
-middle_school,102,11
-park,100,11
-sport_or_recreation_club,86,9
-travel_and_transportation,86,9
-private_lodging,83,9
-b2b_transportation_and_storage_service,81,9
-art_gallery,80,9
-sports_and_recreation,75,8
-second_hand_store,74,8
-religious_organization,74,8
-specialized_health_care,67,7
-alcoholic_beverage_venue,63,7
-rental_service,62,7
-swimming_pool,61,7
-lake,61,4
-smoothie_juice_bar,60,6
-specialty_store,60,6
-movie_theater,59,6
-community_and_government,57,4
-stadium_arena,56,6
-medical_service,55,6
-legal_service,54,5
-surgery,49,5
-b2b_industrial_and_machine_service,49,3
-b2b_office_and_professional_service,48,5
-lounge,48,5
-farm,47,5
-primary_care_or_general_clinic,43,5
-toys_and_games_store,42,5
-bridge,42,1
-laundry_service,41,5
-embassy,39,5
-food_truck_stand,38,5
-museum,36,5
-community_center,36,4
-police_station,36,4
-reproductive_perinatal_and_womens_care,36,5
-outpatient_care_facility,35,5
-research_institute,34,5
-agricultural_service,32,5
-tutoring_service,32,5
-library,31,5
-theatre_venue,31,5
-shipping_or_delivery_service,31,4
-office_supply_store,29,5
-sport_field,28,3
-golf_course,27,5
-vision_or_eye_care_clinic,27,5
-dance_club,27,5
-complementary_and_alternative_medicine,27,3
-superstore,26,2
-campground,25,3
-air_transport_facility_or_service,24,4
-airport,23,0
-physical_medicine_and_rehabilitation,21,4
-gas_station,21,4
-department_store,20,3
-b2b_science_and_technology_service,20,3
-cultural_center,19,4
-parking,18,1
-train_station,17,3
-storage_facility,16,1
-military_site,16,1
-specialized_medical_facility,14,1
-amusement_park,14,1
-courthouse,14,3
-sport_court,14,2
-environmental_or_ecological_service,14,0
-psychic_advising,13,1
-behavioral_or_mental_health_clinic,13,1
-arcade,12,3
-electric_utility_provider,12,4
-political_organization,12,0
-public_plaza,11,2
-public_transit_facility_or_service,11,1
-wholesaler,10,3
-sport_team,10,2
-civic_organization,9,2
-aquarium,9,3
-national_park,9,1
-food_service,9,2
-market,9,1
-farmers_market,9,1
-mountain,9,0
-brewery,8,4
-pediatric_clinic,8,2
-winery,8,0
-discount_store,7,2
-fairgrounds,7,0
-playground,6,4
-river,6,3
-senior_living_facility,6,1
-taxi_or_ride_share_service,6,1
-labor_union,6,0
-beach,6,0
-adult_entertainment_venue,6,0
-casino,5,2
-monument,5,1
-gaming_venue,5,0
-public_fountain,5,0
-b2b_energy_and_utility_service,5,0
-youth_organization,5,0
-telecommunications_service,5,0
-sculpture_statue,4,2
-recreational_equipment_rental,4,1
-event_venue,4,1
-recreational_trail_or_path,3,1
-garden,3,1
-skating_rink,3,2
-geographic_entities,3,1
-rv_park,3,0
-bed_and_breakfast,3,0
-nature_reserve,3,0
-performing_arts_venue,3,0
-science_attraction,2,1
-animal_attraction,2,1
-industrial_facility_or_service,2,0
-fire_station,2,0
-radio_station,2,0
-educational_facility,2,0
-muslim_place_of_worship,1,1
-government_department,1,1
-security_service,1,1
-fort,1,0
-castle,1,0
-marina,1,0
-place_of_worship,1,0
-public_utility,1,0
-food_bank,1,0
-rail_facility_or_service,1,0
-hindu_place_of_worship,1,0
-jail_or_prison,1,0
-comedy_club,1,0
+category_vi,basic_category,business_premises_count,confidence_gte_0_80_count
+Ăn uống,restaurant,14465,6718
+Dịch vụ đời sống,personal_or_beauty_service,8496,4307
+Bán lẻ/mua sắm,fashion_and_apparel_store,7683,2283
+Ăn uống,coffee_shop,6677,3451
+Dịch vụ/doanh nghiệp,real_estate_service,5833,1251
+Bán lẻ/mua sắm,hardware_home_and_garden_store,5433,1502
+Dịch vụ/doanh nghiệp,professional_service,5268,1281
+Bán lẻ/mua sắm,shopping,5084,1332
+Dịch vụ đời sống,wellness_service,3724,1223
+Bán lẻ/mua sắm,electronics_store,3713,1753
+Ăn uống,casual_eatery,3227,1157
+Ăn uống,cafe,3105,1738
+Dịch vụ/doanh nghiệp,home_service,3056,686
+Lưu trú,hotel,2884,1576
+Bán lẻ/mua sắm,food_and_beverage_store,2441,794
+Bán lẻ/mua sắm,auto_dealer,2106,800
+Du lịch/vận tải,travel_service,2089,559
+Dịch vụ/doanh nghiệp,event_or_party_service,1785,580
+Giáo dục,elementary_school,1718,1201
+Giáo dục,education,1697,566
+Giáo dục,specialty_school,1664,908
+Du lịch/vận tải,automotive_service,1661,728
+Nghệ thuật/giải trí,arts_and_entertainment,1621,212
+Bán lẻ/mua sắm,flowers_and_gifts_store,1574,401
+Ăn uống,non_alcoholic_beverage_venue,1474,637
+Dịch vụ/doanh nghiệp,manufacturer,1453,423
+Dịch vụ/doanh nghiệp,corporate_or_business_office,1387,371
+Giáo dục,preschool,1330,958
+Dịch vụ/doanh nghiệp,technical_service,1200,418
+Dịch vụ/doanh nghiệp,building_or_construction_service,1196,256
+Giáo dục,place_of_learning,1174,584
+Y tế,dental_clinic,1141,516
+Thể thao/giải trí,gym,1139,610
+Y tế,hospital,1089,490
+Bán lẻ/mua sắm,convenience_store,1033,862
+Ăn uống,bar,1032,560
+Giáo dục,college_university,934,318
+Thể thao/giải trí,sport_or_fitness_facility,902,342
+Nghệ thuật/giải trí,music_venue,875,351
+Lưu trú,lodging,868,255
+Dịch vụ/doanh nghiệp,financial_service,858,251
+Ăn uống,fast_food_restaurant,818,332
+Dịch vụ/doanh nghiệp,bank_or_credit_union,809,359
+Bán lẻ/mua sắm,pharmacy_and_drug_store,779,186
+Bán lẻ/mua sắm,personal_care_and_beauty_store,776,228
+Bán lẻ/mua sắm,sporting_goods_store,768,311
+Y tế,health_care,749,183
+Dịch vụ/doanh nghiệp,b2b_service,695,164
+Bán lẻ/mua sắm,vehicle_parts_store,692,257
+Dịch vụ/doanh nghiệp,media_service,687,174
+Bán lẻ/mua sắm,arts_crafts_and_hobby_store,667,223
+Dịch vụ/doanh nghiệp,design_service,665,134
+Dịch vụ/doanh nghiệp,printing_service,629,177
+Giáo dục,campus_building,576,199
+Bán lẻ/mua sắm,warehouse_club_store,563,158
+Dịch vụ đời sống,animal_or_pet_service,558,244
+Bán lẻ/mua sắm,vehicle_dealer,513,249
+Dịch vụ/doanh nghiệp,supplier_or_distributor,484,138
+Dịch vụ/doanh nghiệp,family_service,440,342
+Bán lẻ/mua sắm,shopping_mall,400,127
+Giáo dục,educational_service,395,102
+Ăn uống,food_and_drink,382,117
+Bán lẻ/mua sắm,books_music_and_video_store,374,138
+Du lịch/vận tải,travel_and_transportation,374,85
+Bán lẻ/mua sắm,animal_and_pet_store,365,153
+Dịch vụ/doanh nghiệp,attorney_or_law_firm,354,103
+Thể thao/giải trí,sport_league,344,107
+Du lịch/vận tải,vehicle_service,329,153
+Dịch vụ/doanh nghiệp,b2b_transportation_and_storage_service,311,81
+Y tế,diagnostics_imaging_or_lab_service,307,108
+Thể thao/giải trí,fitness_studio,304,120
+Bán lẻ/mua sắm,musical_instrument_and_pro_audio_store,304,132
+Thể thao/giải trí,sports_and_recreation,286,76
+Lưu trú,resort,284,113
+Bán lẻ/mua sắm,specialty_store,277,60
+Y tế,medical_service,210,55
+Nghệ thuật/giải trí,stadium_arena,209,56
+Lưu trú,private_lodging,209,83
+Bán lẻ/mua sắm,toys_and_games_store,207,42
+Thể thao/giải trí,sport_or_recreation_club,197,86
+Dịch vụ/doanh nghiệp,legal_service,187,54
+Dịch vụ/doanh nghiệp,rental_service,186,62
+Nghệ thuật/giải trí,art_gallery,181,80
+Ăn uống,food_truck_stand,177,39
+Giáo dục,high_school,172,130
+Bán lẻ/mua sắm,second_hand_store,165,73
+Dịch vụ/doanh nghiệp,atm,160,111
+Ăn uống,smoothie_juice_bar,160,60
+Dịch vụ/doanh nghiệp,b2b_industrial_and_machine_service,157,49
+Dịch vụ/doanh nghiệp,farm,156,47
+Y tế,specialized_health_care,154,67
+Giáo dục,middle_school,153,102
+Thể thao/giải trí,swimming_pool,151,61
+Dịch vụ/doanh nghiệp,laundry_service,149,41
+Giáo dục,tutoring_service,148,32
+Dịch vụ/doanh nghiệp,b2b_office_and_professional_service,141,48
+Dịch vụ/doanh nghiệp,b2b_science_and_technology_service,140,20
+Y tế,surgery,138,49
+Ăn uống,alcoholic_beverage_venue,137,63
+Dịch vụ/doanh nghiệp,shipping_or_delivery_service,132,31
+Dịch vụ/doanh nghiệp,agricultural_service,123,32
+Giáo dục,research_institute,122,34
+Y tế,outpatient_care_facility,121,35
+Y tế,primary_care_or_general_clinic,117,44
+Nghệ thuật/giải trí,movie_theater,109,59
+Ăn uống,lounge,102,49
+Thể thao/giải trí,sport_field,100,28
+Y tế,reproductive_perinatal_and_womens_care,99,36
+Nghệ thuật/giải trí,museum,92,36
+Bán lẻ/mua sắm,superstore,86,26
+Bán lẻ/mua sắm,department_store,84,20
+Dịch vụ/doanh nghiệp,environmental_or_ecological_service,79,14
+Y tế,complementary_and_alternative_medicine,77,27
+Bán lẻ/mua sắm,office_supply_store,74,29
+Y tế,physical_medicine_and_rehabilitation,71,21
+Nghệ thuật/giải trí,theatre_venue,70,31
+Du lịch/vận tải,air_transport_facility_or_service,69,24
+Giáo dục,library,69,31
+Dịch vụ/doanh nghiệp,storage_facility,69,16
+Y tế,vision_or_eye_care_clinic,67,27
+Nghệ thuật/giải trí,dance_club,65,28
+Y tế,behavioral_or_mental_health_clinic,64,13
+Thể thao/giải trí,sport_court,55,14
+Thể thao/giải trí,golf_course,54,27
+Dịch vụ đời sống,food_service,54,9
+Bán lẻ/mua sắm,farmers_market,54,9
+Du lịch/vận tải,parking,52,18
+Nghệ thuật/giải trí,amusement_park,49,14
+Nghệ thuật/giải trí,arcade,49,12
+Dịch vụ/doanh nghiệp,b2b_energy_and_utility_service,47,5
+Nghệ thuật/giải trí,psychic_advising,45,13
+Du lịch/vận tải,taxi_or_ride_share_service,44,6
+Y tế,specialized_medical_facility,38,14
+Thể thao/giải trí,sport_team,32,10
+Dịch vụ/doanh nghiệp,wholesaler,31,10
+Y tế,pediatric_clinic,29,8
+Ăn uống,winery,28,8
+Du lịch/vận tải,public_transit_facility_or_service,28,11
+Ăn uống,brewery,24,8
+Nghệ thuật/giải trí,aquarium,24,9
+Bán lẻ/mua sắm,discount_store,22,7
+Dịch vụ/doanh nghiệp,senior_living_facility,22,6
+Thể thao/giải trí,recreational_equipment_rental,17,4
+Nghệ thuật/giải trí,fairgrounds,17,7
+Nghệ thuật/giải trí,gaming_venue,17,5
+Nghệ thuật/giải trí,adult_entertainment_venue,17,6
+Thể thao/giải trí,national_park,16,9
+Bán lẻ/mua sắm,market,16,9
+Nghệ thuật/giải trí,casino,15,5
+Nghệ thuật/giải trí,event_venue,14,4
+Giáo dục,educational_facility,11,2
+Lưu trú,bed_and_breakfast,10,3
+Nghệ thuật/giải trí,performing_arts_venue,9,3
+Nghệ thuật/giải trí,zoo,8,0
+Thể thao/giải trí,recreational_trail_or_path,7,3
+Dịch vụ/doanh nghiệp,condominium,7,0
+Nghệ thuật/giải trí,sculpture_statue,6,4
+Nghệ thuật/giải trí,comedy_club,6,1
+Nghệ thuật/giải trí,animal_attraction,6,2
+Dịch vụ/doanh nghiệp,telecommunications_service,6,5
+Lưu trú,rv_park,5,3
+Thể thao/giải trí,dog_park,5,0
+Ăn uống,distillery,5,0
+Dịch vụ/doanh nghiệp,industrial_facility_or_service,5,2
+Thể thao/giải trí,skating_rink,5,3
+Dịch vụ/doanh nghiệp,radio_station,4,2
+Nghệ thuật/giải trí,science_attraction,3,2
+Ăn uống,food_court,3,0
+Dịch vụ/doanh nghiệp,housing_or_property_service,3,0
+Nghệ thuật/giải trí,amusement_attraction,2,0
+Nghệ thuật/giải trí,nightlife_venue,2,0
+Nghệ thuật/giải trí,arts_and_crafts_space,2,0
+Dịch vụ/doanh nghiệp,television_station,1,0
+Dịch vụ/doanh nghiệp,security_service,1,1
+Nghệ thuật/giải trí,astrological_advising,1,0
+Du lịch/vận tải,fueling_station,1,0
+Du lịch/vận tải,rail_facility_or_service,1,1
