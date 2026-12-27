@@ -58,7 +58,7 @@ Kết quả đầu ra là **danh sách rút gọn có điều kiện kèm lý do
 - Backtest proxy nội bộ và phân tích độ nhạy/đảo hạng khi đổi trọng số, scatter matrix 2×2 cầu-cung POI.
 - Hòa vốn và kịch bản kinh tế, nhật ký quyết định, KPI dự báo/thực tế, tải biên bản quyết định dạng Markdown; so sánh mặt bằng A/B/C và phiếu thực địa ở các tab liên quan.
 
-Ngoài ra: đăng nhập thường cục bộ; mọi người dùng đều điền/chỉnh sửa Khách hàng sơ cấp, Thực địa tại điểm, shortlist/A/B/C và dữ liệu làm việc trong trình duyệt, dữ liệu cục bộ IndexedDB/localStorage làm mặc định, Supabase chỉ là tùy chọn đồng bộ sau khi người dùng cấu hình thủ công và backend đã có Auth + RLS, giao diện 5 ngôn ngữ (VI/EN/ZH/KO/JA), xuất/nhập CSV/JSON dự án, báo cáo in/PDF. Đăng nhập chưa phải xác thực máy chủ.
+Ngoài ra: mở web là dùng trực tiếp mọi chức năng, gồm điền/chỉnh sửa Khách hàng sơ cấp, Thực địa tại điểm, shortlist/A/B/C và dữ liệu làm việc trong trình duyệt; dữ liệu cục bộ IndexedDB/localStorage làm mặc định, giao diện 5 ngôn ngữ (VI/EN/ZH/KO/JA), xuất/nhập CSV/JSON dự án, báo cáo in/PDF.
 
 ## Dữ liệu: 6 nhóm lớp chính và lớp bổ sung
 
@@ -99,8 +99,6 @@ tmdt/
 ├── index.html                  # Toàn bộ ứng dụng: giao diện, CSS, logic, dữ liệu nhúng
 ├── assets/                     # 8 ảnh thật Hà Nội (hero, panel, banner tab) - xem mục Ảnh thật
 ├── README.md                   # Tài liệu này
-├── supabase/
-│   └── schema.sql              # Schema + RLS policy dán vào Supabase SQL Editor
 └── data/
     └── processed/
         ├── summary.json                    # Thống kê pipeline Geofabrik/OSM
@@ -122,15 +120,7 @@ tmdt/
         └── rent-snapshot-2026-12-24.csv    # Snapshot giá thuê 24/12/2026
 ```
 
-Ứng dụng là static site một file HTML chính, không cần build step. Mặc định dữ liệu nhập tay lưu IndexedDB/localStorage trong trình duyệt; `index.html` không còn cắm sẵn Project URL/anon key Supabase và không tự đồng bộ khi khách mở trang. Xuất JSON ở tab Dữ liệu & Giới hạn dùng để sao lưu hoặc chuyển thiết bị.
-
-## Cơ sở dữ liệu dùng chung (Supabase)
-
-Bảng trên Supabase: `shortlist_items` (danh sách rút gọn + ghi chú theo địa bàn), `user_sources` (nguồn dữ liệu người dùng thêm), `activity_log` (nhật ký thao tác, chỉ ghi thêm), `imported_datasets` (dữ liệu import, payload giới hạn 512 KB), `app_settings` (ngành/địa bàn đang chọn). Mọi bảng bật Row Level Security. Bản `supabase/schema.sql` đã sửa theo hướng authenticated-only: anon không có quyền; người dùng đã đăng nhập ghi dữ liệu cộng tác, cài đặt và nhật ký. Giới hạn độ dài/kích thước nằm trong schema.
-
-Trạng thái bản core27 ngày 26/12/2026: bản local đóng zip để deploy Vercel Production, chưa áp schema mới lên Supabase cloud. Web mặc định chạy cục bộ. Muốn đồng bộ thật phải hoàn thiện Supabase Auth, chạy schema mới trong SQL Editor, rồi cấu hình URL/anon key thủ công trong trình duyệt. Chỉ dán anon key không còn đủ để đọc/ghi nếu schema mới đã áp dụng.
-
-Giới hạn bảo mật, đọc kỹ: chỉ dùng anon key ở client, tuyệt đối không đưa service_role key vào web hay GitHub. Đăng nhập trong web vẫn là phiên cục bộ phía client, chưa phải Supabase Auth; đồng bộ mặc định tắt cho tới khi cấu hình xong. Policy cloud cũ có thể vẫn mở cho anon cho tới khi schema mới được áp dụng, nên không lưu dữ liệu nhạy cảm vào các bảng này.
+Ứng dụng là static site một file HTML chính, không cần build step. Mở web là dùng trực tiếp; dữ liệu nhập tay lưu IndexedDB/localStorage trong trình duyệt. Xuất JSON ở tab Dữ liệu & Giới hạn dùng để sao lưu hoặc chuyển thiết bị.
 
 ## Cách chạy và deploy
 
@@ -144,7 +134,7 @@ python3 -m http.server 8000
 
 Mở trực tiếp `index.html` bằng `file://` vẫn xem được phần lớn giao diện, nhưng một số trình duyệt chặn tải file dữ liệu cục bộ, khi đó các lớp đếm từ CSV sẽ báo chưa tải được thay vì dùng số ước lượng.
 
-Deploy khi được duyệt: đóng gói `index.html`, `README.md`, `assets/`, `data/processed/` thành zip với `index.html` ở gốc zip; kèm `supabase/schema.sql` nếu cần tài liệu backend. Thiếu `assets/` sẽ mất ảnh thật, thiếu `data/processed/` sẽ mất lớp dữ liệu. Không cần biến môi trường hay bước build. Thư viện WeMap GL JS đã đóng gói trong `assets/vendor/`; vẫn cần mạng cho font và dịch vụ bản đồ/tìm kiếm/định tuyến WeMap.
+Deploy khi được duyệt: đóng gói `index.html`, `README.md`, `assets/`, `data/processed/` thành zip với `index.html` ở gốc zip. Thiếu `assets/` sẽ mất ảnh thật, thiếu `data/processed/` sẽ mất lớp dữ liệu. Không cần biến môi trường hay bước build. Thư viện WeMap GL JS đã đóng gói trong `assets/vendor/`; vẫn cần mạng cho font và dịch vụ bản đồ/tìm kiếm/định tuyến WeMap.
 
 ## Nguồn, giới hạn và tính trung thực
 
@@ -155,7 +145,7 @@ Deploy khi được duyệt: đóng gói `index.html`, `README.md`, `assets/`, `
 - **Xác minh từ xa không phải thực địa:** dấu vết báo chí/nền tảng chỉ để lập danh sách kiểm tra; chưa đếm người, chưa phỏng vấn, chưa thu rating/menu theo quán có ngày dấu vết.
 - **Hình học ranh giới đang vẽ là OSM/Geofabrik,** chưa phải file GIS chính thức mở; căn cứ pháp lý là Nghị quyết 1656/NQ-UBTVQH15 và bản đồ số 126 xã/phường trên iHanoi. Khi ký thuê hoặc làm pháp lý phải đối chiếu hồ sơ địa giới chính thức.
 - **Chưa có dữ liệu sơ cấp:** khảo sát thật, đếm lưu lượng thực địa, giá chốt và doanh số thật đều đang trống; mô hình độ tin cậy trong web phản ánh trần này thay vì thổi phồng điểm.
-- **Đăng nhập vẫn là demo phía client:** Mọi người dùng đều điền/chỉnh sửa Khách hàng sơ cấp, Thực địa tại điểm, shortlist/A/B/C, số mô hình và dữ liệu làm việc. Đây chưa phải xác thực máy chủ; dữ liệu nhập tay mặc định ở trình duyệt và mất nếu xóa dữ liệu trình duyệt mà chưa xuất JSON.
+- **Dữ liệu làm việc ở trình duyệt:** mọi chức năng mở trực tiếp; dữ liệu nhập tay mặc định ở trình duyệt và mất nếu xóa dữ liệu trình duyệt mà chưa xuất JSON.
 - Số liệu phụ trợ toàn quốc (TMĐT, giao đồ ăn, chuỗi bán lẻ) được ghi rõ phạm vi Việt Nam, không tách thành số Hà Nội khi nguồn không tách.
 
 ## Điểm mạnh
@@ -164,7 +154,7 @@ Deploy khi được duyệt: đóng gói `index.html`, `README.md`, `assets/`, `
 - Đếm thật theo bán kính trên từng điểm pipeline; chấm điểm minh bạch trọng số, có độ nhạy và đảo hạng.
 - Phân tầng bằng chứng và ghi nhãn mẫu/giả định/xác minh từ xa ngay tại chỗ, kèm nguồn và ngày kiểm chứng.
 - Bản đồ WeMap nhiều lớp bật/tắt được, popup rõ chữ, giao diện sáng tương phản cao ở cả chế độ sáng/tối của hệ điều hành, dùng được trên laptop và mobile.
-- Chạy static không cần tự vận hành máy chủ; dữ liệu cục bộ mặc định, xuất/nhập CSV/JSON, Supabase là tùy chọn sau Auth + RLS.
+- Chạy static không cần tự vận hành máy chủ; dữ liệu cục bộ mặc định, xuất/nhập CSV/JSON.
 
 ## Điểm yếu
 
@@ -173,7 +163,7 @@ Deploy khi được duyệt: đóng gói `index.html`, `README.md`, `assets/`, `
 - Giá thuê mẫu còn nhỏ và lẫn phân khúc; giá đối thủ, xu hướng và TAM/SAM/SOM phụ thuộc giả định nhập tay.
 - Một file HTML lớn, nhiều module chồng lớp theo đợt bổ sung: khó bảo trì, kiểm thử tự động còn hạn chế.
 - Phụ thuộc WeMap và token: mất quyền truy cập WeMap là mất bản đồ/tìm kiếm/định tuyến.
-- Đăng nhập demo phía client chưa thay được Supabase Auth, sao lưu tập trung có kiểm soát.
+- Chưa có sao lưu tập trung có kiểm soát; dữ liệu làm việc nằm trên trình duyệt và file xuất.
 
 ## Hướng phát triển
 
@@ -181,7 +171,7 @@ Deploy khi được duyệt: đóng gói `index.html`, `README.md`, `assets/`, `
 2. Bổ sung giá chốt/doanh số thật (ẩn danh) để hiệu chỉnh mô hình chấm điểm và hòa vốn.
 3. Thay hình học OSM bằng GIS ranh giới chính thức khi có file mở; cập nhật pipeline theo lịch và ghi phiên bản dữ liệu.
 4. Tách `index.html` thành module (giao diện, bản đồ, chấm điểm, dữ liệu) kèm kiểm thử tự động cho tính toán và tương phản.
-5. Supabase Auth + policy cho người dùng đã đăng nhập trên database dùng chung hiện có; sao lưu định kỳ và nhật ký thay đổi chi tiết hơn.
+5. Sao lưu định kỳ và nhật ký thay đổi chi tiết hơn nếu sau này bổ sung backend dùng chung.
 6. Thu thập dấu vết nền tảng hợp lệ theo điều khoản (ngày dấu vết, số đánh giá, menu/giá) và ảnh đường phố có ngày chụp cho từng mặt bằng ứng viên.
 
 ## Ảnh thật Hà Nội (assets/)

@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link href="assets/vendor/wemap-gl.css?v=20261227-core113" rel="stylesheet">
-<script src="assets/vendor/wemap-gl.js?v=20261227-core113"></script>
+<link href="assets/vendor/wemap-gl.css?v=20261227-core115" rel="stylesheet">
+<script src="assets/vendor/wemap-gl.js?v=20261227-core115"></script>
 
 
 
@@ -35,7 +35,7 @@
 
 
 
-<link rel="stylesheet" href="assets/theme.css?v=20261227-core113">
+<link rel="stylesheet" href="assets/theme.css?v=20261227-core115">
 <style id="round2Css">.locked-btn{background:#e5e7eb!important;color:#1f2937!important;border-color:#6b7280!important;opacity:1!important;filter:grayscale(1)!important;cursor:not-allowed!important}.demo-topbar{flex-wrap:wrap!important;max-width:100vw;overflow-x:auto}table{display:block;overflow-x:auto;max-width:100%}@media(max-width:480px){.wrap{padding:8px!important}.demo-topbar>*{flex:1 1 140px;min-width:0}#tab-overview #mapWrap{height:68vh!important;min-height:460px!important}h1{font-size:24px!important}}</style>
 <style id="hmr-core-css">
 .ward-filter-grid{display:grid;grid-template-columns:minmax(240px,2fr) minmax(150px,1fr) minmax(180px,1fr) auto;gap:12px;align-items:end;margin:14px 0}
@@ -44,7 +44,7 @@
 .ward-filter-field input,.ward-filter-field select{box-sizing:border-box;width:100%;min-width:0;max-width:100%}
 .ward-filter-action{white-space:normal;min-height:44px}
 .core-locked{background:#e5e7eb!important;color:#1f2937!important;border-color:#6b7280!important;opacity:1!important;filter:grayscale(1)!important;cursor:not-allowed!important}
-.modal,.login-modal,.info-modal,[role=dialog]{z-index:1300!important}.modal,.login-modal,.info-modal{background:rgba(15,23,42,.55)!important}.demo-topbar,.topbar{position:sticky;z-index:40}.core-lock-reason{border-left:4px solid #b45309;background:#fff7ed;color:#7c2d12;padding:9px 12px;border-radius:8px}
+.modal,.info-modal,[role=dialog]{z-index:1300!important}.modal,.info-modal{background:rgba(15,23,42,.55)!important}.demo-topbar,.topbar{position:sticky;z-index:40}.core-lock-reason{border-left:4px solid #b45309;background:#fff7ed;color:#7c2d12;padding:9px 12px;border-radius:8px}
 @media(max-width:900px){.ward-filter-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ward-filter-search{grid-column:1/-1}.ward-filter-action{grid-column:1/-1;width:100%}}
 @media(max-width:420px){.ward-filter-grid{gap:10px}.ward-filter-field>span{white-space:normal}}
 .case-menu-wrap{position:relative;display:inline-flex;align-items:center}
@@ -66,9 +66,8 @@
 
 <div class="demo-topbar">
  <label class="demo-industry"><span class="cup"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h11v5.5A4.5 4.5 0 0 1 11.5 20h-2A4.5 4.5 0 0 1 5 15.5Z"/><path d="M16 11h1.5a2.8 2.8 0 0 1 0 5.6H16M8 3.5c0 1.2-1 1.6-1 2.8M12 3.5c0 1.2-1 1.6-1 2.8"/></svg></span><span><select id="demoIndustry" aria-label="Ngành nghiên cứu"><option value="custom">Tổng quan / tùy chỉnh</option><option value="cafe" selected>Quán cà phê</option><option value="grocery">Siêu thị mini</option><option value="restaurant">Nhà hàng / quán ăn</option><option value="pharmacy">Nhà thuốc</option><option value="fashion">Thời trang</option><option value="electronics">Điện tử</option><option value="service">Dịch vụ</option><option value="education">Giáo dục</option><option value="office">Văn phòng</option></select><small id="demoIndustrySub">Ngành nghiên cứu duy nhất của toàn web · đổi ở đây, mọi khối đổi theo</small></span></label>
- <span class="topslot" id="langSlot"></span><span class="topslot" id="userSlot"></span>
+ <span class="topslot" id="langSlot"></span>
  <span class="case-menu-wrap"><button type="button" class="case-menu-btn" id="caseMenuBtn" aria-haspopup="menu" aria-expanded="false">Case mẫu</button><span class="case-menu" id="caseMenu" role="menu" hidden><button type="button" role="menuitem" data-case="dark">Dark store 30 phút</button><button type="button" role="menuitem" data-case="pharmacy">Nhà thuốc O2O</button></span></span>
- <button type="button" id="demoLoginBtn">Đăng nhập</button>
 </div>
 <header class="hero">
   <h1>Market Research Hà Nội - bản tổng quan</h1>
@@ -83,8 +82,6 @@
     <select id="langSel" aria-label="Language">
       <option value="vi">Tiếng Việt</option><option value="en">English</option><option value="zh">中文</option><option value="ko">한국어</option><option value="ja">日本語</option>
     </select>
-    <span class="badge blue" id="currentUser">Chưa đăng nhập</span>
-    <button type="button" class="btn secondary" id="logoutBtn">Đăng xuất</button>
   </div>
 </header>
 
@@ -224,7 +221,7 @@
     <div class="grid grid3" id="insightCards"></div>
     <div class="okbox" id="insightConclusion" style="margin-top:14px" aria-live="polite"></div>
     <p class="note" id="insightBasis" style="margin-top:10px"></p>
-    <div class="btnrow"><button type="button" class="btn secondary" data-goto="scoring">Xem chấm điểm địa bàn</button><button type="button" class="btn secondary" data-goto="compare">So sánh A/B/C</button><button type="button" class="btn secondary" data-goto="overview">Về bản đồ</button></div>
+    <div class="btnrow"><button type="button" class="btn" id="insightCaseExport" hidden>⬇ Xuất báo cáo case</button><button type="button" class="btn secondary" data-goto="scoring">Xem chấm điểm địa bàn</button><button type="button" class="btn secondary" data-goto="compare">So sánh A/B/C</button><button type="button" class="btn secondary" data-goto="overview">Về bản đồ</button></div>
   </div>
 </section>
 
@@ -298,7 +295,7 @@
 <section class="tabpanel" id="tab-fieldwork" hidden>
   <div class="card">
     <h2>Ghim vị trí chính xác</h2>
-    <p class="note">Ghim là điểm bạn sẽ tới xem mặt bằng. Bấm Lấy tọa độ địa bàn đang chọn để ghim nhảy về đúng nơi, rồi dịch từng bước 5/10/25 m; xem ghim trên WeMap để kiểm tra trước khi thêm điểm dừng.</p>
+    <p class="note">Ghim là điểm bạn sẽ tới xem mặt bằng. Bấm Lấy tọa độ địa bàn đang chọn để ghim nhảy về đúng nơi, rồi dịch từng bước 5/10/25 m; kéo ghim hoặc bấm lên bản đồ nhỏ ngay dưới để kiểm tra trước khi thêm điểm dừng.</p>
     <div class="grid grid3">
       <div><label class="f" for="pinLat">Vĩ độ (lat)</label><input type="number" id="pinLat" step="0.000001"></div>
       <div><label class="f" for="pinLng">Kinh độ (lng)</label><input type="number" id="pinLng" step="0.000001"></div>
@@ -310,6 +307,11 @@
           <button type="button" data-step="25" aria-pressed="false">25 m</button>
         </div>
       </div>
+    </div>
+    <div id="pinMapWrap">
+      <div id="pinMap" role="application" aria-label="Bản đồ WeMap nhỏ để kéo hoặc bấm chọn ghim"></div>
+      <div id="pinMapStatus" class="note" aria-live="polite">Bản đồ ghim sẽ tải khi mở mục này. Kéo ghim hoặc bấm lên bản đồ để đổi tọa độ.</div>
+      <button type="button" class="btn secondary" id="pinMapRetry" hidden>Thử tải lại bản đồ ghim</button>
     </div>
     <div class="nudge" aria-label="Dịch ghim">
       <span></span><button type="button" data-nudge="n" aria-label="Dịch lên phía Bắc">↑</button><span></span>
@@ -333,7 +335,7 @@
       <button type="button" class="btn" id="copyCoord">Sao chép tọa độ</button>
       <button type="button" class="btn blue" id="pinOnMap">Xem ghim trên WeMap</button>
     </div>
-    <p class="note">Ghim khảo sát trên WeMap.</p>
+    <p class="note">Ghim khảo sát trên WeMap. Nút trên mở bản đồ chính đủ 6 lớp để đối chiếu POI, công ty và đường/ngõ.</p>
     <label class="f" for="stopName">Tên điểm dừng khi thêm từ ghim</label>
     <input type="text" id="stopName" placeholder="Ví dụ: Mặt bằng 12 Hàng Bài - cổng chính">
     <div class="btnrow"><button type="button" class="btn" id="addStopFromPin">Thêm ghim làm điểm dừng</button></div>
@@ -538,7 +540,7 @@
  <div class="card"><h3>Chất lượng dữ liệu và hệ thống</h3><ul>
  <li>Độ đầy đủ địa bàn: 126/126 tên, loại, diện tích, dân số; mật độ tính toán.</li>
  <li>Bản đồ nền WeMap; bảng và biểu đồ đọc được độc lập với trạng thái bản đồ.</li>
- <li>Đăng nhập để lưu phiên làm việc trên trình duyệt này.</li>
+ <li>Dữ liệu nhập tay được lưu trực tiếp trên trình duyệt này.</li>
  <li>Nhật ký thao tác cục bộ: <span id="auditLog">chưa có thao tác trong phiên này</span></li></ul>
  <button type="button" onclick="window.print()">In báo cáo</button></div>
 </section>
@@ -613,7 +615,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
   <div class="card" id="dbCard">
     <h2 id="dbTitle">Cơ sở dữ liệu cục bộ (IndexedDB)</h2>
     
-    <div id="loginLogBox"><h3>Nhật ký đăng nhập</h3><div id="loginLogList"><p class="note">Chưa có nhật ký đăng nhập trong trình duyệt này.</p></div></div><div id="dbCounts"><p class="note">Đang đọc cơ sở dữ liệu…</p></div>
+    <div id="dbCounts"><p class="note">Đang đọc cơ sở dữ liệu…</p></div>
     <div class="btnrow">
       <button type="button" class="btn secondary" id="dbSync">Đồng bộ vào IndexedDB</button>
       <button type="button" class="btn secondary" id="dbBackup">Sao lưu cơ sở dữ liệu JSON</button>
@@ -652,7 +654,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
         <li><strong>Mẫu khảo sát đại diện:</strong> cần thiết kế mẫu và thu thập thật; module khảo sát chỉ tổng hợp phản hồi bạn nhập.</li>
         <li><strong>Bản đồ, tìm kiếm, định tuyến:</strong> dùng mạng để tải dịch vụ WeMap; bản đồ tự tải khi mở web.</li>
         <li><strong>Trả lời AI:</strong> cần API key + endpoint; hiện chỉ trả lời từ dữ liệu trong trang.</li>
-        <li><strong>Tài khoản thật, làm việc nhóm, đồng bộ đám mây:</strong> đăng nhập phân vai phía giao diện, IndexedDB cục bộ và Supabase dùng chung cho dữ liệu cộng tác.</li>
+        <li><strong>Làm việc nhóm và đồng bộ đám mây:</strong> dữ liệu hiện lưu cục bộ bằng IndexedDB; xuất JSON để chuyển hoặc sao lưu.</li>
         <li><strong>Lớp POI/công ty/đường/ngõ thật:</strong> cần GeoJSON/dữ liệu tọa độ thật; nút lớp chỉ bật/tắt ghim và ranh giới đã nhập trên WeMap.</li>
       </ul>
     </div>
@@ -816,7 +818,7 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
   <div><h3>4. Danh sách rút gọn</h3><p>Shortlist lưu địa bàn ứng viên và ghi chú nghiên cứu. So sánh A/B/C, Alley Index, POI/1.000 dân và dân/điểm cùng ngành hỗ trợ quyết định.</p></div>
   <div><h3>5. Lưu trữ dữ liệu</h3><p>Dữ liệu nhập tay lưu trên trình duyệt này; xuất CSV/JSON để sao lưu.</p></div>
   <div><h3>6. Nhập và xuất dữ liệu</h3><p>Import CSV/JSON theo cấu trúc cột của hệ thống. Export CSV, JSON, biên bản quyết định và báo cáo in/PDF.</p></div>
-  <div><h3>7. Đăng nhập và chỉnh sửa</h3><p>Đăng nhập thường bằng email và mật khẩu. Mọi người dùng đều xem, tìm kiếm, lọc, dùng bán kính, chọn shortlist/A/B/C, điền và chỉnh sửa Khách hàng sơ cấp, Thực địa tại điểm, số mô hình và dữ liệu làm việc theo nhu cầu của mình.</p></div>
+  <div><h3>7. Chỉnh sửa trực tiếp</h3><p>Mở web là dùng ngay: xem, tìm kiếm, lọc, dùng bán kính, chọn shortlist/A/B/C, điền và chỉnh sửa Khách hàng sơ cấp, Thực địa tại điểm, số mô hình và dữ liệu làm việc theo nhu cầu.</p></div>
  </div></div>
 </section>
 <footer class="site-footer">
@@ -840,17 +842,6 @@ document.getElementById('wardCsv').addEventListener('click',()=>{const csv='stt,
 </footer>
 <div class="info-modal" id="infoModal" hidden role="dialog" aria-modal="true"><div class="info-box"><button type="button" class="btn secondary" id="infoClose">Đóng</button><h2 id="infoTitle"></h2><div id="infoBody"></div></div></div>
 
-</div>
-<div id="loginModal" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-  <div class="login-box">
-    <h2 id="loginTitle">Đăng nhập</h2><p class="note" id="loginDemoNote">Đăng nhập: email và mật khẩu bất kỳ. Mọi người dùng đều chỉnh sửa được khảo sát và mô hình.</p>
-    <label class="f" for="loginEmail" id="loginEmailLabel">Email</label>
-    <input type="email" id="loginEmail" autocomplete="email" placeholder="ban@example.com">
-    <label class="f" for="loginPassword" id="loginPasswordLabel">Mật khẩu</label>
-    <input type="password" id="loginPassword" autocomplete="current-password" placeholder="Mật khẩu">
-    <div class="btnrow"><button type="button" class="btn" id="loginBtn">Đăng nhập</button></div>
-    <p class="note" id="loginError" role="alert"></p>
-  </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
@@ -912,6 +903,7 @@ var state={
  map:null
 };
 var uid=1;
+var cmpColors={A:"#116149",B:"#1d5fd6",C:"#b26a00"};
 /* core91: khôi phục phiếu thật từ sổ primarySpecRows khi tải lại trang, để render/sync không xóa sổ. */
 try{var __ledger=JSON.parse(localStorage.getItem("primarySpecRows")||"[]");if(Array.isArray(__ledger))__ledger.forEach(function(r){if(r&&r.code&&!state.survey.some(function(x){return x.code===r.code}))state.survey.push({age:r.age||"",income:r.income||"",behavior:r.behavior||"",wtp:r.wtp==null?null:r.wtp,area:r.area||"",sat:r.sat==null?"":r.sat,note:r.note||"",sample:false,industry:r.industry||"",code:r.code,channel:r.channel||"",consent:r.consent||"",createdAt:r.createdAt||"",type:r.type||"individual"});});}catch(e){}
 function shortlistIds(){return Object.keys(state.shortlist).filter(function(id){return areaById(id);});}
@@ -946,7 +938,7 @@ window.WeMapApp={
  setLockedUI:function(){
    var locked=!this.ready;
    if($("wemapGate")) $("wemapGate").hidden=this.ready;
-   document.querySelectorAll("#layerChips button,#poiFilter button,[data-nudge]").forEach(function(b){ b.disabled=locked; });
+   document.querySelectorAll("#layerChips button,#poiFilter button").forEach(function(b){ b.disabled=locked; });
    ["routeConsent","pinOnMap"].forEach(function(id){ if($(id)) $(id).disabled=locked; });
    if(typeof updateRouteBtn==="function") updateRouteBtn();
  },
@@ -1136,7 +1128,8 @@ window.WeMapApp={
  focusPin:function(){
    if(!this.ready){ toast("Bản đồ WeMap chưa sẵn sàng, chờ tải xong rồi thử lại."); return; }
    showTab("overview");
-   try{ this.map.flyTo({center:[state.pin.lng,state.pin.lat],zoom:15}); }catch(e){}
+   var self=this;
+   setTimeout(function(){ var c=document.getElementById("mapCard"); if(c)c.scrollIntoView({behavior:"smooth",block:"start"}); try{self.map.resize(); self.map.flyTo({center:[state.pin.lng,state.pin.lat],zoom:15});}catch(e){} },120);
  },
  focusStop:function(stop){
    if(!this.ready){ toast("Bản đồ WeMap chưa sẵn sàng, chờ tải xong rồi thử lại."); return; }
@@ -1467,7 +1460,6 @@ $("addSampleBtn").addEventListener("click",function(){
 });
 
 /* ---------- so sánh A/B/C ---------- */
-var cmpColors={A:"#116149",B:"#1d5fd6",C:"#b26a00"};
 function syncCompareSelects(){
  ["A","B","C"].forEach(function(k){
    var sel=$("cmp"+k); var cur=state.compare[k];
@@ -1560,11 +1552,11 @@ $("cmpToField").addEventListener("click",function(){
 <script>
 "use strict";
 /* ---------- thực địa: ghim + tọa độ ---------- */
-function syncPinInputs(){ $("pinLat").value=state.pin.lat.toFixed(6); $("pinLng").value=state.pin.lng.toFixed(6); renderCoord(); if(window.WeMapApp) window.WeMapApp.updatePin(); }
+function syncPinInputs(){ $("pinLat").value=state.pin.lat.toFixed(6); $("pinLng").value=state.pin.lng.toFixed(6); renderCoord(); if(window.WeMapApp) window.WeMapApp.updatePin(); if(window.PinMap) window.PinMap.update(); }
 ["pinLat","pinLng"].forEach(function(id){ $(id).addEventListener("change",function(){
  var lat=num($("pinLat").value), lng=num($("pinLng").value);
  if(lat==null||lng==null||Math.abs(lat)>90||Math.abs(lng)>180){ toast("Tọa độ không hợp lệ."); syncPinInputs(); return; }
- state.pin={lat:lat,lng:lng}; renderCoord();
+ state.pin={lat:lat,lng:lng}; syncPinInputs();
 });});
 $("stepSeg").querySelectorAll("button").forEach(function(b){ b.addEventListener("click",function(){
  state.step=Number(b.dataset.step);
@@ -1590,6 +1582,93 @@ $("pinLocate").addEventListener("click",function(){
    toast("Đã lấy vị trí thiết bị (chỉ dùng trong trang).");
  },function(){ toast("Không lấy được vị trí - bạn có thể đã từ chối quyền định vị."); },{timeout:10000});
 });
+
+/* core115: ban do WeMap nho ngay trong khoi ghim, mot nguon state.pin.
+   Instance nhe rieng: chi nen duong pho + marker, khong nap 6 lop, khong dung MapController. */
+window.PinMap={
+ map:null,marker:null,ready:false,loading:false,failed:false,
+ status:function(msg,retry){ var n=$("pinMapStatus"); if(n)n.textContent=msg||""; var b=$("pinMapRetry"); if(b)b.hidden=!retry; },
+ visible:function(){ var sec=$("tab-fieldwork"); return !!(sec&&!sec.hidden&&$("pinMap")); },
+ update:function(center){
+   if(!this.map||!this.marker) return;
+   try{ this.marker.setLngLat([state.pin.lng,state.pin.lat]); }catch(e){}
+   var outside=false; try{ var b=this.map.getBounds(); outside=!!(b&&b.contains&&!b.contains([state.pin.lng,state.pin.lat])); }catch(e){}
+   if(center||outside){ try{ this.map.flyTo({center:[state.pin.lng,state.pin.lat],zoom:Math.max(this.map.getZoom(),15)}); }catch(e){} }
+ },
+ setPin:function(lat,lng,center){
+   if(!isFinite(lat)||!isFinite(lng)||Math.abs(lat)>90||Math.abs(lng)>180) return;
+   state.pin={lat:lat,lng:lng};
+   syncPinInputs();
+   if(center) this.update(true);
+ },
+ init:function(){
+   if(this.map||this.loading||!this.visible()) return;
+   if(!window.wemapgl||typeof wemapgl.Map!=="function"||typeof wemapgl.Marker!=="function"){
+     this.failed=true; this.status("Chưa tải được thư viện WeMap cho bản đồ ghim. Vẫn nhập tọa độ và dịch ghim được; bấm thử lại khi mạng ổn.",true); return;
+   }
+   this.loading=true; this.failed=false;
+   this.status("Đang tải bản đồ ghim WeMap…");
+   var useProxy=location.protocol!=="file:";
+   var token=(window.WeMapApp&&window.WeMapApp.token)||"proxy";
+   var self=this;
+   try{
+     this.map=new wemapgl.Map({
+       accessToken:token,
+       container:"pinMap",
+       center:[state.pin.lng,state.pin.lat],
+       zoom:15,
+       style:"https://apis.wemap.asia/v2/styles/osm-bright/style.json",
+       transformRequest:function(url){
+         if(useProxy&&/^https:\/\/(apis|alpha-api|cdn)\.wemap\.asia\//.test(url)){
+           return {url:window.location.origin+"/api/wemap-proxy?target="+encodeURIComponent(url)};
+         }
+         return {url:url};
+       }
+     });
+   }catch(e){
+     this.loading=false; this.failed=true; this.map=null;
+     this.status("Không khởi tạo được bản đồ ghim: "+e.message+". Vẫn nhập tọa độ và dịch ghim được.",true); return;
+   }
+   try{ if(typeof wemapgl.NavigationControl==="function") this.map.addControl(new wemapgl.NavigationControl(),"top-right"); }catch(e){}
+   var el=document.createElement("div"); el.className="pin pin--on pin-map-marker"; el.textContent="◎"; el.title="Ghim thực địa - kéo để chỉnh";
+   this.marker=new wemapgl.Marker({element:el,draggable:true}).setLngLat([state.pin.lng,state.pin.lat]).addTo(this.map);
+   this.marker.on("dragend",function(){ var ll=self.marker.getLngLat(); self.setPin(ll.lat,ll.lng,false); });
+   this.map.on("click",function(e){ if(e&&e.lngLat) self.setPin(e.lngLat.lat,e.lngLat.lng,false); });
+   this.map.on("load",function(){
+     self.loading=false; self.ready=true;
+     try{ self.map.resize(); }catch(e){}
+     self.update(true);
+     self.status("Kéo ghim hoặc bấm lên bản đồ để đổi tọa độ. Tọa độ, định dạng và ghim trên bản đồ chính cập nhật cùng lúc.");
+   });
+   this.map.on("error",function(e){
+     var err=(e&&e.error)||{}, code=err.status||err.statusCode||"", msg=String(err.message||(e&&e.message)||"");
+     if(code===401||code===403||/401|403|unauthorized|access token|invalid token/i.test(msg)){
+       self.loading=false; self.failed=true;
+       self.status("Bản đồ ghim đang lỗi kết nối WeMap. Vẫn nhập tọa độ và dịch ghim được; bấm thử lại sau.",true);
+     }
+   });
+ },
+ retry:function(){
+   try{ if(this.marker)this.marker.remove(); }catch(e){}
+   try{ if(this.map)this.map.remove(); }catch(e){}
+   this.map=null; this.marker=null; this.ready=false; this.loading=false; this.failed=false;
+   var box=$("pinMap"); if(box)box.innerHTML="";
+   this.init();
+ },
+ ensure:function(){
+   if(!this.visible()) return;
+   if(!this.map&&!this.loading&&!this.failed) this.init();
+   else if(this.map){ var self=this; setTimeout(function(){ try{self.map.resize();}catch(e){} self.update(false); },80); }
+ }
+};
+if($("pinMapRetry")) $("pinMapRetry").addEventListener("click",function(){ window.PinMap.retry(); });
+(function(){
+ var sec=$("tab-fieldwork");
+ if(sec&&window.MutationObserver){
+   new MutationObserver(function(){ window.PinMap.ensure(); }).observe(sec,{attributes:true,attributeFilter:["hidden"]});
+ }
+ setTimeout(function(){ window.PinMap.ensure(); },300);
+})();
 function toDms(v,pos,neg){
  var hemi=v>=0?pos:neg; v=Math.abs(v);
  var d=Math.floor(v), mFull=(v-d)*60, m=Math.floor(mFull), s=(mFull-m)*60;
@@ -2130,7 +2209,7 @@ function workspaceData(){
 }
 $("exportWorkspace").addEventListener("click",function(){
  download("phien-market-research-ha-noi.json",JSON.stringify(workspaceData(),null,2),"application/json");
- toast("Đã xuất toàn bộ phiên JSON (không kèm ảnh thực địa và thông tin đăng nhập).");
+ toast("Đã xuất toàn bộ phiên JSON (không kèm ảnh thực địa).");
 });
 function normalizeArea(a,i){
  return {id:a.id||("area-import-"+(uid++)),name:a.name||("Địa bàn "+(i+1)),
@@ -2275,7 +2354,7 @@ var todoItems=[
  "Tự tuyển người trả lời khảo sát theo hạn ngạch; kiểm tra mẫu có đại diện hay không.",
  "Mở web là bản đồ tự tải, không cần nhập gì thêm.",
  "Bổ sung khảo sát, audit điểm bán, phỏng vấn đối tác và pilot thật nếu muốn nâng độ tin cậy.",
- "Quyết định có làm máy chủ/backend cho tài khoản, cộng tác và đồng bộ đám mây hay không.",
+ "Quyết định có làm máy chủ/backend cho cộng tác và đồng bộ đám mây hay không.",
  "Sau khi chọn địa điểm: nhập KPI dự báo và số thực tế để theo dõi chênh lệch."];
 card("tab-data","Việc cần bổ sung ngoài hệ thống",
  '<p class="note">Đây là phần trang không tự làm thay được vì cần dữ liệu thật, quyết định kinh doanh, đi thực địa hoặc khóa/máy chủ. Tick được lưu trên thiết bị này.</p>'+
@@ -2535,7 +2614,7 @@ el("xGeoFile").addEventListener("change",function(){
 function projectData(){var d=workspaceData();d.version=2;var ex=JSON.parse(JSON.stringify(extra));if(ex.inputs){delete ex.inputs.xRouteKey;delete ex.inputs.xGeminiKey;}d.extra=ex;return d;}
 el("xProjectExport").addEventListener("click",function(){
  download("du-an-market-research-ha-noi.json",JSON.stringify(projectData(),null,2),"application/json");
- toast("Đã xuất dự án gồm module bổ sung (không kèm thông tin đăng nhập và ảnh gốc).");
+ toast("Đã xuất dự án gồm module bổ sung (không kèm ảnh gốc).");
 });
 el("xProjectFile").addEventListener("change",function(){
  var f=this.files[0];if(!f)return;
@@ -2571,17 +2650,15 @@ document.addEventListener("change",queueRenderExtra);document.addEventListener("
 
 <script>
 "use strict";
-/* ===== Đăng nhập thường + IndexedDB + 5 ngôn ngữ ===== */
+/* ===== IndexedDB + 5 ngôn ngữ; mở trực tiếp mọi chức năng ===== */
 (function(){
-var SESSION_KEY="hmr-session-v1", LANG_KEY="hmr-lang-v3";
+var LANG_KEY="hmr-lang-v3";
 
 function el(id){return document.getElementById(id);}
-function session(){try{return JSON.parse(localStorage.getItem(SESSION_KEY)||"null");}catch(e){return null;}}
-function role(){return null;}
 
 var T={
 vi:{
- neCase:'Ngành đang nghiên cứu',neScore:'Chấm điểm địa bàn theo ngành',neInv:'Nguồn cung, đối tác và tồn kho theo ngành',neEcon:'Kinh tế đơn hàng',neVerify:'Kiểm chứng nguồn cung và đối tác',lang:"Ngôn ngữ",logout:"Đăng xuất",notLogin:"Chưa đăng nhập",login:"Đăng nhập",email:"Email",password:"Mật khẩu",loginBtn:"Đăng nhập",
+ neCase:'Ngành đang nghiên cứu',neScore:'Chấm điểm địa bàn theo ngành',neInv:'Nguồn cung, đối tác và tồn kho theo ngành',neEcon:'Kinh tế đơn hàng',neVerify:'Kiểm chứng nguồn cung và đối tác',lang:"Ngôn ngữ",
  evTitle:"Bằng chứng công khai",evRent:"Mặt bằng tham chiếu",evPromo:"Khuyến mãi đối thủ theo khung giờ",evFlood:"Rủi ro ngập và logistics giao nhanh",evGap:"Khoảng trống bằng chứng sơ cấp",tabs:["Tổng quan / Bản đồ","Chấm điểm địa bàn","So sánh A/B/C","Thực địa","Nghiên cứu sơ cấp","Quy mô thị trường","Thương mại điện tử","Bằng chứng công khai","Dữ liệu thứ cấp","Dữ liệu & Giới hạn"],
  flow:["1 · Địa bàn","2 · Khách hàng","3 · Mặt bằng","4 · Thực địa","5 · Bản sắc Hà Nội"],
  mapTitle:"Bản đồ địa bàn - WeMap",
@@ -2595,7 +2672,7 @@ vi:{
  dbSync:"Đồng bộ vào IndexedDB",dbBackup:"Sao lưu cơ sở dữ liệu JSON",dbSeed:"Nạp lại dữ liệu mẫu / đặt lại",dbClear:"Xóa dữ liệu module",dbRestore:"Khôi phục từ file sao lưu JSON",
  ecTitle:"Quyết định thương mại điện tử",ecComp:"Đối thủ trên sàn TMĐT (nhập tay)",ecAdd:"Thêm đối thủ sàn",emptyStops:"Chưa có điểm dừng. Thêm từ ghim ở trên, từ hồ sơ địa bàn, hoặc từ so sánh A/B/C. Thứ tự thêm là thứ tự đi thực địa."},
 en:{
- neCase:'Choose your business case',neScore:'Location scoring by sector',neInv:'Supply, partners and sector inventory',neEcon:'Unit economics',neVerify:'Supply and partner verification',lang:"Language",logout:"Log out",notLogin:"Not signed in",login:"Sign in",email:"Email",password:"Password",loginBtn:"Sign in",
+ neCase:'Choose your business case',neScore:'Location scoring by sector',neInv:'Supply, partners and sector inventory',neEcon:'Unit economics',neVerify:'Supply and partner verification',lang:"Language",
  evTitle:"Public evidence",evRent:"Reference premises",evPromo:"Competitor promotions by time window",evFlood:"Flood risk and fast-delivery logistics",evGap:"Primary-evidence gaps",tabs:["Overview / Map","Scoring & Ranking","Compare A/B/C","Fieldwork","Customer survey","Market size & Trends","E-commerce","Public evidence","Secondary data","Data & Limits"],
  flow:["1 · Areas","2 · Customers","3 · Sites","4 · Fieldwork","5 · Hanoi identity"],
  mapTitle:"Area map - WeMap",
@@ -2609,7 +2686,7 @@ en:{
  dbSync:"Sync to IndexedDB",dbBackup:"Back up database JSON",dbSeed:"Reseed / reset",dbClear:"Clear module data",dbRestore:"Restore from backup JSON",
  ecTitle:"E-commerce decision",ecComp:"Marketplace competitors (manual)",ecAdd:"Add marketplace competitor",emptyStops:"No stops yet. Add from the pin, an area profile, or A/B/C comparison."},
 zh:{
- neCase:'选择您的业务案例',neScore:'按行业评分地区',neInv:'供应来源、合作伙伴与库存',neEcon:'单均经济',neVerify:'供应来源与合作伙伴核查',lang:"语言",logout:"退出登录",notLogin:"未登录",login:"登录",email:"邮箱",password:"密码",loginBtn:"登录",
+ neCase:'选择您的业务案例',neScore:'按行业评分地区',neInv:'供应来源、合作伙伴与库存',neEcon:'单均经济',neVerify:'供应来源与合作伙伴核查',lang:"语言",
  evTitle:"公开证据",evRent:"参考场地（7条公开信息）",evPromo:"按时段的竞争对手促销",evFlood:"内涝风险与快速配送物流",evGap:"一手证据缺口",tabs:["总览 / 地图","评分与排名","比较 A/B/C","实地考察","客户调查","市场规模与趋势","电子商务","公开证据","二手数据","数据与限制"],
  flow:["1 · 区域","2 · 客户","3 · 场地","4 · 实地","5 · 河内特色"],
  mapTitle:"区域地图 - WeMap",
@@ -2623,7 +2700,7 @@ zh:{
  dbSync:"同步到 IndexedDB",dbBackup:"备份数据库 JSON",dbSeed:"重新载入样本 / 重置",dbClear:"清除模块数据",dbRestore:"从备份 JSON 恢复",
  ecTitle:"电子商务决策",ecComp:"电商平台竞争对手（手动）",ecAdd:"添加平台竞争对手",emptyStops:"暂无考察点。可从定位针、区域档案或 A/B/C 比较添加。"},
 ko:{
- neCase:'비즈니스 케이스 선택',neScore:'업종별 지역 점수',neInv:'공급원·파트너·재고',neEcon:'단위 경제성',neVerify:'공급원·파트너 검증',lang:"언어",logout:"로그아웃",notLogin:"로그인 안 됨",login:"로그인",email:"이메일",password:"비밀번호",loginBtn:"로그인",
+ neCase:'비즈니스 케이스 선택',neScore:'업종별 지역 점수',neInv:'공급원·파트너·재고',neEcon:'단위 경제성',neVerify:'공급원·파트너 검증',lang:"언어",
  evTitle:"공개 근거",evRent:"참조 매장(공개 매물 7건)",evPromo:"시간대별 경쟁사 프로모션",evFlood:"침수 위험과 빠른 배송 물류",evGap:"1차 근거 공백",tabs:["개요 / 지도","점수 및 순위","A/B/C 비교","현장 조사","고객 설문","시장 규모 및 추세","전자상거래","공개 근거","2차 데이터","데이터 및 제한"],
  flow:["1 · 지역","2 · 고객","3 · 입지","4 · 현장","5 · 하노이 정체성"],
  mapTitle:"지역 지도 - WeMap",
@@ -2637,7 +2714,7 @@ ko:{
  dbSync:"IndexedDB에 동기화",dbBackup:"데이터베이스 JSON 백업",dbSeed:"샘플 다시 불러오기 / 초기화",dbClear:"모듈 데이터 삭제",dbRestore:"백업 JSON에서 복원",
  ecTitle:"전자상거래 의사결정",ecComp:"마켓플레이스 경쟁사(수동)",ecAdd:"마켓플레이스 경쟁사 추가",emptyStops:"아직 지점이 없습니다. 핀, 지역 프로필 또는 A/B/C 비교에서 추가하세요."},
 ja:{
- neCase:'ビジネスケースを選択',neScore:'業種別立地スコア',neInv:'供給元・提携先・在庫',neEcon:'ユニットエコノミクス',neVerify:'供給元・提携先の検証',lang:"言語",logout:"ログアウト",notLogin:"未ログイン",login:"ログイン",email:"メール",password:"パスワード",loginBtn:"ログイン",
+ neCase:'ビジネスケースを選択',neScore:'業種別立地スコア',neInv:'供給元・提携先・在庫',neEcon:'ユニットエコノミクス',neVerify:'供給元・提携先の検証',lang:"言語",
  evTitle:"公開エビデンス",evRent:"参考物件（公開情報7件）",evPromo:"時間帯別の競合プロモーション",evFlood:"浸水リスクと高速配送ロジスティクス",evGap:"一次エビデンスの不足",tabs:["概要 / 地図","スコアとランキング","A/B/C 比較","現地調査","顧客アンケート","市場規模とトレンド","Eコマース","公開エビデンス","二次データ","データと制限"],
  flow:["1 · 地域","2 · 顧客","3 · 立地","4 · 現地","5 · ハノイの個性"],
  mapTitle:"地域地図 - WeMap",
@@ -2657,32 +2734,8 @@ function setAll(sel,arr){document.querySelectorAll(sel).forEach(function(e,i){if
 function applyLang(code){try{localStorage.setItem(LANG_KEY,code)}catch(e){} if(window.HMRCore)HMRCore.setLanguage(code);}
 if(el("langSel"))el("langSel").addEventListener("change",function(){applyLang(this.value);});
 
-/* Mọi người dùng đều chỉnh sửa được; lõi chỉ gỡ khóa cũ. */
-function enforceRole(){if(window.HMRCore)HMRCore.applyAccess();}
-function updateUserBadge(){
- var s=session(),d=T[lang()]||T.vi;
- if(el("currentUser")){el("currentUser").textContent=s?(s.name||s.email):d.notLogin;el("currentUser").style.display="";}
- if(el("logoutBtn"))el("logoutBtn").style.display=s?"":"none";
-}
-function showLogin(){
- var s=session();
- if(el("loginModal")){if(window.__closeModal)__closeModal(el("loginModal"));else el("loginModal").hidden=true;}
- document.body.style.overflow="";
- updateUserBadge(); enforceRole();
-}
-function doLogin(){
- var email=el("loginEmail").value.trim().toLowerCase(), pw=el("loginPassword").value;
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||!pw){el("loginError").textContent="Nhập email hợp lệ và mật khẩu.";return;}
- try{localStorage.setItem(SESSION_KEY,JSON.stringify({email:email,name:email.split("@")[0]}));sessionStorage.setItem("hmr-return-tab",document.querySelector(".tabpanel:not([hidden])")?.id?.replace("tab-","")||"overview");}catch(e){}
- location.reload();
-}
-if(el("loginBtn"))el("loginBtn").addEventListener("click",doLogin);
-if(el("loginPassword"))el("loginPassword").addEventListener("keydown",function(e){if(e.key==="Enter")doLogin();});
-if(el("logoutBtn"))el("logoutBtn").addEventListener("click",function(){
- try{var sel=document.getElementById("ovWardSelect");var cur=(window.state&&state.areas&&state.areas.filter(function(a){return a.id===state.selectedId})[0]||{}).name;var nm=cur||(sel&&sel.options[sel.selectedIndex]?sel.options[sel.selectedIndex].textContent.replace(/^(Phường|Xã)\s+/,"").replace(/\s*·.*$/,"").trim():"");if(nm)localStorage.setItem("hmr-selected-ward",nm);var act=document.querySelector(".tabpanel:not([hidden])");if(act)localStorage.setItem("hmr-return-tab",act.id.replace("tab-",""));}catch(e){}
- try{localStorage.removeItem(SESSION_KEY);}catch(e){}
- location.reload();
-});
+/* Mở trực tiếp mọi chức năng; không trạng thái phiên. */
+function enableAllControls(){if(window.HMRCore)HMRCore.enableAllControls();}
 
 /* --- IndexedDB --- */
 var TABLES=["areas","survey_responses","competitors","fieldwork_stops","decisions","sources","shortlist","settings","ecommerce_competitors","general_inventory"];
@@ -2770,7 +2823,7 @@ if(el("dbBackup"))el("dbBackup").addEventListener("click",function(){
  .then(function(pairs){
    var tables={};pairs.forEach(function(p){tables[p[0]]=p[1];});
    download("sao-luu-co-so-du-lieu-ha-noi.json",JSON.stringify({type:"hmr-local-db-backup",version:2,exportedAt:new Date().toISOString(),context:(typeof modelContext==="function"?modelContext():null),tables:tables},null,2),"application/json");
-   toast("Đã sao lưu cơ sở dữ liệu JSON (không kèm thông tin đăng nhập).");
+   toast("Đã sao lưu cơ sở dữ liệu JSON.");
  });
 });
 if(el("dbRestore"))el("dbRestore").addEventListener("change",function(){
@@ -2807,7 +2860,7 @@ if(el("dbRestore"))el("dbRestore").addEventListener("change",function(){
 });
 if(el("dbSeed"))el("dbSeed").addEventListener("click",function(){
  
- if(!confirm("Đặt lại về 3 địa bàn mẫu và xóa dữ liệu module đã nhập? Phiên đăng nhập và ngôn ngữ được giữ."))return;
+ if(!confirm("Đặt lại về 3 địa bàn mẫu và xóa dữ liệu module đã nhập? Ngôn ngữ được giữ."))return;
  state.areas=JSON.parse(JSON.stringify(seedAreas));state.selectedId="hoan-kiem";
  state.shortlist={};state.heritage={};state.stops=[];state.survey=[];if(window.__syncSurveyLedger)window.__syncSurveyLedger();state.pricing=[];state.trend=[];
  state.compare={A:"hoan-kiem",B:"van-mieu",C:"ha-dong"};
@@ -2825,7 +2878,7 @@ if(el("dbClear"))el("dbClear").addEventListener("click",function(){
 
 /* khởi tạo */
 applyLang(lang());
-showLogin();
+enableAllControls();
 /* core91: sau khôi phục DB + reload, đọc bảng đã khôi phục vào state;
    tuyệt đối không syncDb() ghi đè bằng state hạt giống. */
 (function(){
@@ -2847,7 +2900,7 @@ showLogin();
  }).catch(function(e){try{localStorage.removeItem("hmr-db-restore-pending");}catch(_e){}if(el("dbStatus"))el("dbStatus").textContent="Chưa đọc lại được dữ liệu đã khôi phục: "+e.message;});
 })();
 
-var _dbTimer=null;document.addEventListener("change",function(){if(!session())return;clearTimeout(_dbTimer);_dbTimer=setTimeout(function(){syncDb(false);},1200);});document.addEventListener("visibilitychange",function(){if(document.hidden&&session())syncDb(false);});
+var _dbTimer=null;document.addEventListener("change",function(){clearTimeout(_dbTimer);_dbTimer=setTimeout(function(){syncDb(false);},1200);});document.addEventListener("visibilitychange",function(){if(document.hidden)syncDb(false);});
 })();
 </script>
 
@@ -2982,13 +3035,11 @@ document.getElementById('secDownload').addEventListener('click',function(){var c
 "use strict";
 /* ===== Pipeline, đối chiếu đa nguồn ===== */
 (function(){
-var KEY="hmr-task-pipeline-v1", LOG_KEY="hmr-login-log-v1";
+var KEY="hmr-task-pipeline-v1";
 var data={poi:[],companies:[],business:[],validation:{missingGeom:0,outside:0,duplicate:0,excludedPoi:0,duplicateBusiness:0},shortlistNotes:{},alleyLoaded:false};
 try{var saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved)data=Object.assign(data,saved);}catch(e){}
 function el(id){return document.getElementById(id);}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}}
-function session(){try{return JSON.parse(localStorage.getItem("hmr-session-v1")||"null");}catch(e){return null;}}
-function role(){return null;}
 function canUse(){return true;}
 function canEdit(){return true;}
 function kv(k,v){return '<div><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
@@ -3193,25 +3244,7 @@ function renderWardExtra(){return; /* core48: bảng 126 render đủ cột mộ
  });
 }
 ["wardQ","wardType","wardSort"].forEach(function(id){if(el(id))el(id).addEventListener("input",function(){setTimeout(renderWardExtra,0);});});
-/* Roles exact + login log */
-function loginLog(){try{return JSON.parse(localStorage.getItem(LOG_KEY)||"[]");}catch(e){return [];}}
-function recordLogin(){
- var s=session();if(!s)return;
- var log=loginLog(),now=new Date(),key=s.email+"|"+now.toISOString().slice(0,16);
- if(log.some(function(x){return x.key===key;}))return;
- log.unshift({key:key,email:s.email,name:s.name,time:now.toLocaleString("vi-VN")});
- try{localStorage.setItem(LOG_KEY,JSON.stringify(log.slice(0,50)));}catch(e){}
-}
-function renderLoginLog(){
- var box=el("loginLogList");if(!box)return;
- 
- var log=loginLog();
- box.innerHTML=log.length?'<table class="xtable"><tr><th>Thời gian</th><th>Tài khoản</th></tr>'+log.map(function(x){return "<tr><td>"+esc(x.time)+"</td><td>"+esc(x.name)+" · "+esc(x.email)+"</td></tr>";}).join("")+"</table>":'<p class="note">Chưa có nhật ký đăng nhập trong trình duyệt này.</p>';
-}
-function enforceTaskRoles(){renderLoginLog(); if(window.HMRCore)HMRCore.applyAccess();}
-recordLogin();
-renderPipeline();renderShortlistNotes();renderWardExtra();enforceTaskRoles();
-document.addEventListener("storage",function(e){if(!e.key||e.key==="hmr-session-v1")enforceTaskRoles();});
+renderPipeline();renderShortlistNotes();renderWardExtra();if(window.HMRCore)HMRCore.enableAllControls();
 window.TaskModule={renderPipeline:renderPipeline,renderShortlistNotes:renderShortlistNotes,data:function(){return data;}};
 })();
 </script>
@@ -3237,7 +3270,7 @@ window.PIPELINE_WARD=[{"ten": "Cổ Đô", "truc_chinh_km": 55.245, "duong_pho_k
  }
  setTimeout(fillWard,300);["wardQ","wardType","wardSort"].forEach(function(id){var e=document.getElementById(id);if(e){e.addEventListener("input",function(){setTimeout(fillWard,0)});e.addEventListener("change",function(){setTimeout(fillWard,0)})}});
  var INFO={
-  guide:['Hướng dẫn sử dụng','<p>Quy trình 5 bước, bản đồ/lớp dữ liệu, chấm điểm, danh sách rút gọn, nhập/xuất dữ liệu và đăng nhập được trình bày tại mục Hướng dẫn sử dụng.</p>'],
+  guide:['Hướng dẫn sử dụng','<p>Quy trình 5 bước, bản đồ/lớp dữ liệu, chấm điểm, danh sách rút gọn và nhập/xuất dữ liệu được trình bày tại mục Hướng dẫn sử dụng.</p>'],
   support:['Liên hệ / hỗ trợ','<p>Ghi lại lỗi kèm tab đang mở, ngành đã chọn và thao tác vừa làm. </p>'],
   version:['Phiên bản / cập nhật','<p>Bản tổng quan Hà Nội cập nhật pipeline và giao diện hành trình ngày 24/12/2026. Sẵn sàng deploy khi có thư mục dữ liệu GeoJSON đi kèm cho lớp ngõ lazy-load.</p>']
  };
@@ -3248,9 +3281,9 @@ window.PIPELINE_WARD=[{"ten": "Cổ Đô", "truc_chinh_km": 55.245, "duong_pho_k
   function openModal(m){if(!m)return;lastFocus=document.activeElement;m.hidden=false;var f=m.querySelector('button,input,select,textarea,[tabindex]');if(f)f.focus();}
   function closeModal(m){if(!m||m.hidden)return;m.hidden=true;if(lastFocus&&lastFocus.focus)lastFocus.focus();}
   window.__openModal=openModal;window.__closeModal=closeModal;
-  ['infoModal','loginModal'].forEach(function(id){var m=document.getElementById(id);if(!m)return;m.addEventListener('click',function(e){if(e.target===m)closeModal(m)});});
+  ['infoModal'].forEach(function(id){var m=document.getElementById(id);if(!m)return;m.addEventListener('click',function(e){if(e.target===m)closeModal(m)});});
   document.addEventListener('keydown',function(e){
-   var open=['infoModal','loginModal'].map(function(id){return document.getElementById(id)}).filter(function(m){return m&&!m.hidden})[0];
+   var open=['infoModal'].map(function(id){return document.getElementById(id)}).filter(function(m){return m&&!m.hidden})[0];
    if(e.key==='Escape'){if(open)closeModal(open);return}
    if(e.key!=='Tab'||!open)return;
    /* core91: focus trap - Tab/Shift+Tab vòng trong modal đang mở. */
@@ -3396,15 +3429,9 @@ if(lang){applyI9(lang.value);lang.addEventListener("change",function(){applyI9(l
 (function(){
  var lang=document.getElementById('langSel'),ls=document.getElementById('langSlot');
  if(lang&&ls)ls.appendChild(lang);
- var cu=document.getElementById('currentUser'),lo=document.getElementById('logoutBtn'),us=document.getElementById('userSlot');
- if(cu&&us)us.appendChild(cu); if(lo&&us)us.appendChild(lo);
  var tabs=document.querySelector('.tabs'),journey=document.getElementById('journey');
  if(tabs&&journey)journey.after(tabs);
  /* core48: không còn bản đồ tóm tắt giả; panel dẫn thẳng xuống bản đồ WeMap thật trong cùng luồng. */
- var lb=document.getElementById('demoLoginBtn'),lm=document.getElementById('loginModal');
- if(lb&&lm)lb.addEventListener('click',function(){var s=null;try{s=JSON.parse(localStorage.getItem('hmr-session-v1')||'null')}catch(e){}if(s){if(window.__closeModal)__closeModal(lm);else lm.hidden=true;var cu=document.getElementById('currentUser');if(cu){cu.style.display='';cu.textContent=s.name||s.email}var lo=document.getElementById('logoutBtn');if(lo)lo.style.display='';if(window.toast)toast('Đang đăng nhập: '+(s.name||s.email)+'. Bấm Đăng xuất ở đầu trang để thoát.');return}if(window.__openModal)__openModal(lm);else lm.hidden=false;});
- if(lm){
-  var box=lm.querySelector('.login-box');var cb=document.createElement('button');cb.type='button';cb.className='btn secondary';cb.textContent='Đóng';cb.style.float='right';cb.addEventListener('click',function(){if(window.__closeModal)__closeModal(lm);else lm.hidden=true;});if(box)box.prepend(cb);}
  var sb=document.getElementById('demoShortlist'),orig=document.getElementById('shortlistBtn');
  if(sb&&orig)sb.addEventListener('click',function(){orig.click();var a=window.state&&state.areas.filter(function(x){return x.id===state.selectedId})[0];sb.textContent=a&&state.shortlist[a.id]?'✓ Đã có trong rút gọn - bấm để bỏ':(a?'Thêm '+a.name+' vào rút gọn':'Thêm vào rút gọn');});
  document.querySelectorAll('.side-nav button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.side-nav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');});});
@@ -3417,8 +3444,8 @@ if(lang){applyI9(lang.value);lang.addEventListener("change",function(){applyI9(l
 function $(id){return document.getElementById(id)}
 /* move full WeMap card + pipeline card into dedicated Map tab */
 /* core48: Tổng quan & Bản đồ là một luồng; bản đồ WeMap ở ngay trong tab overview, không chuyển sang tab riêng. */
-/* Mọi người dùng đều chỉnh sửa được. */
-function unlock(){document.querySelectorAll("button,input,select,textarea").forEach(function(e){if(e.id==="routeBtn"){var c=$("routeConsent");e.disabled=!(c&&c.checked);e.title=e.disabled?"Tick đồng ý gửi điểm đi/đến tới WeMap để định tuyến.":"";return}e.disabled=false;e.removeAttribute("aria-disabled");if(e.title&&/Chỉ người dùng|Khách chỉ xem/.test(e.title))e.removeAttribute("title")});}
+/* Mở trực tiếp mọi điều khiển; riêng định tuyến vẫn cần đồng ý gửi tọa độ. */
+function unlock(){document.querySelectorAll("button,input,select,textarea").forEach(function(e){if(e.id==="routeBtn"){var c=$("routeConsent");e.disabled=!(c&&c.checked);e.title=e.disabled?"Tick đồng ý gửi điểm đi/đến tới WeMap để định tuyến.":"";return}e.disabled=false;e.removeAttribute("aria-disabled");if(e.title)e.removeAttribute("title")});}
 unlock();document.addEventListener("storage",function(){unlock()});
 /* journey status + sidebar sync */
 document.querySelectorAll(".jstep").forEach(function(b,i){b.addEventListener("click",function(){
@@ -3430,9 +3457,8 @@ document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener(
  if(b.dataset.goto==="map")setTimeout(function(){try{WeMapApp.map.resize()}catch(e){}},350);
 });});
 
-/* bell + user chip */
+/* bell */
 var bell=document.querySelector(".bellbtn");if(bell)bell.addEventListener("click",function(){if(window.toast)toast("Chưa có thông báo mới. Dữ liệu pipeline cập nhật 24/12/2026.");});
-var uc=document.querySelector(".userchip");if(uc){uc.style.cursor="pointer";uc.setAttribute("role","button");uc.setAttribute("tabindex","0");uc.title="Đăng nhập";uc.addEventListener("click",function(){var lm=$("loginModal");if(lm){if(window.__openModal)__openModal(lm);else lm.hidden=false}});}
 /* search enter -> map tab */
 var ds=$("demoSearch");if(ds)ds.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();}});
 document.addEventListener("keydown",function(e){if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==="k"){e.preventDefault();var fw=$("finalWardInput");if(fw)fw.focus();}});
@@ -3818,11 +3844,11 @@ if(!$("tab-competitor")){
  var cpBtn=$("cpAdd"),cpCard=cpBtn&&cpBtn.closest?cpBtn.closest(".card"):null;if(cpCard)sec.appendChild(cpCard);
  var tabs=document.querySelector(".tabs");if(tabs&&!tabs.querySelector('[data-tab="competitor"]')){var b=document.createElement("button");b.type="button";b.setAttribute("role","tab");b.dataset.tab="competitor";b.setAttribute("aria-selected","false");b.textContent="Đối thủ";b.addEventListener("click",function(){showTab("competitor")});var eb=tabs.querySelector('[data-tab="evidence"]');tabs.insertBefore(b,eb||null)}
 }
-/* showTab robust + nav sync: core113 mot ham dong bo menu duy nhat.
+/* showTab robust + nav sync: core115 mot ham dong bo menu duy nhat.
    Moi be mat (tabs chinh, group-nav sidebar, group-current, mobile toggle)
    deu doc/ghi qua syncMenuActive(host); khong con doan nao tu to mau rieng. */
 window.syncMenuActive=function(host){
- /* core113: tach nhom mo de xem (__menuViewGroup) khoi nhom active chua trang.
+ /* core115: tach nhom mo de xem (__menuViewGroup) khoi nhom active chua trang.
     Dong bo lai cung mot tab (reconcile/timer) khong dong nhom user vua mo;
     chi khi doi tab that (bam nut con) moi xoa trang thai xem. */
  if(window.__activeTab&&window.__activeTab!==host)window.__menuViewGroup=null;
@@ -3984,6 +4010,7 @@ function renderCaseStudy(){
 }
 /* --- insights corrected --- */
 function fixInsights(){
+ if(window.renderInsight){window.renderInsight();return}
  var box=$("insightBox");if(!box)return;
  var ind=(document.getElementById("demoIndustry")||{}).value||"cafe";
  var label={custom:"Tổng quan / tùy chỉnh",cafe:"Quán cà phê",grocery:"Siêu thị mini",restaurant:"Nhà hàng",pharmacy:"Nhà thuốc",fashion:"Thời trang",electronics:"Điện tử",service:"Dịch vụ",education:"Giáo dục",office:"Văn phòng"}[ind]||"Ngành đang chọn";
@@ -4326,7 +4353,7 @@ if(q&&document.getElementById("tab-"+q))showTab(q);
 "use strict";
 var names={overview:"Tổng quan & Bản đồ",geo:"Phân cụm & Tra cứu",wards126:"Hồ sơ 126 địa bàn",survey:"Khách hàng - sơ cấp",secondary:"Khách hàng - thứ cấp",competitor:"Đối thủ & Giá",evidence:"Bằng chứng mặt bằng",fieldwork:"Thực địa tại điểm",scoring:"Chấm điểm địa bàn",compare:"So sánh A/B/C",market:"Quy mô thị trường",ecommerce:"Kênh TMĐT",business:"Mô hình kinh doanh",decision:"Kiểm tra quyết định",data:"Dữ liệu chính",guide:"Hướng dẫn"};
 var roles={
- overview:"", /* core113: bo dong lap o Tong quan, giu KPI Toan Ha Noi + cau hoi quyet dinh */
+ overview:"", /* core115: bo dong lap o Tong quan, giu KPI Toan Ha Noi + cau hoi quyet dinh */
  geo:"phân cụm 126 địa bàn, tra tên cũ - tên mới, vùng phục vụ.",
  wards126:"bảng hồ sơ 126 xã/phường và bằng chứng theo ngành. Không lặp bản đồ.",
  survey:"dữ liệu sơ cấp do người dùng nhập. Chưa nhập thì không suy thành nhu cầu thật.",
@@ -4455,13 +4482,11 @@ setTimeout(init,800);
 function $(id){return document.getElementById(id)}
 function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/[\u2010-\u2015]/g,"-").replace(/\s*-\s*/g,"-").replace(/\s+/g," ").trim()}
 function esc(s){return String(s==null?"":s).replace(/[&<>\"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-function currentSession(){try{return JSON.parse(localStorage.getItem("hmr-session-v1")||"null")}catch(e){return null}}
 function measureHeader(){var h=document.querySelector(".sidebar");if(!h)return;var v=Math.ceil(h.getBoundingClientRect().height)+"px";if(document.documentElement.style.getPropertyValue("--header-h")!==v)document.documentElement.style.setProperty("--header-h",v)}
 window.addEventListener("resize",measureHeader);
 
-/* Header identity and duplicate controls */
+/* Header duplicate controls */
 function cleanHeader(){
- var chip=document.querySelector(".userchip");if(chip)chip.remove();
  var bell=document.querySelector(".bellbtn");if(bell)bell.remove();
  var side=document.querySelector(".side-nav");if(side)side.remove();
  var flow=document.querySelector(".flow");if(flow)flow.remove();
@@ -4469,10 +4494,6 @@ function cleanHeader(){
    var t=b.textContent.trim();b.title=t;b.setAttribute("aria-label",t);
  });
  var ds=$("demoSearch");if(ds){ds.placeholder="Tìm xã/phường, ngành, đối thủ...";ds.setAttribute("aria-label","Tìm xã/phường, ngành hoặc đối thủ");}
- var login=$("demoLoginBtn"),logout=$("logoutBtn"),cu=$("currentUser");
- if(login)login.textContent=currentSession()?"Tài khoản":"Đăng nhập";
- if(cu){var _s=currentSession();cu.textContent=_s?(_s.name||_s.email):"Chưa đăng nhập";cu.style.display=""}
- if(logout)logout.style.display=currentSession()?"":"none";
  measureHeader();
 }
 
@@ -4696,7 +4717,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 else setTimeout(run,80);
 setTimeout(run,700);setTimeout(run,1800);
 var lang=$("langSel");if(lang)lang.addEventListener("change",function(){setTimeout(relabel,80)});
-/* Repair only after user-driven tab/login changes; observing the whole DOM
+/* Repair only after user-driven tab changes; observing the whole DOM
    made this large page saturate the renderer. */
 var repairTimer=null;
 function scheduleRepair(){
@@ -4740,8 +4761,8 @@ setTimeout(run,900);
 </script>
 
 
-<script id="nav-active-core113">
-/* core113: mot nguon active duy nhat cho menu, doc lap voi review-fix.
+<script id="nav-active-core115">
+/* core115: mot nguon active duy nhat cho menu, doc lap voi review-fix.
    Neu review-fix loi truoc khi dinh nghia syncMenuActive, controller nay van
    to dung nut con; delegated click capture chay truoc moi handler khac. */
 (function(){
@@ -4820,7 +4841,7 @@ function build(){
    menu.appendChild(item);
   });
   btn.addEventListener('click',function(e){e.stopPropagation();
-   /* core113: bam muc to chi mo de xem, khong doi active/nen xanh;
+   /* core115: bam muc to chi mo de xem, khong doi active/nen xanh;
       bam lai muc to dang xem thi dong lai. Nhom active luon mo. */
    if(wrap.classList.contains('active')){window.__menuViewGroup=null;}
    else{window.__menuViewGroup=(window.__menuViewGroup===g[0])?null:g[0];}
@@ -4905,7 +4926,6 @@ ko:{'Tổng quan':'개요','Bản đồ':'지도','Khách hàng':'고객','Ngu�
 ja:{'Tổng quan':'概要','Bản đồ':'地図','Khách hàng':'顧客','Nguồn cung và đối tác':'供給とパートナー','Đối thủ và giá':'競合と価格','Thực địa':'現地調査','Hỗ trợ quyết định':'意思決定支援','Thương mại điện tử':'電子商取引','Quy mô và kinh tế':'市場規模と経済性','Dữ liệu và nguồn':'データと出典','Hướng dẫn':'ガイド','Câu hỏi quyết định':'意思決定の問い','Vùng bằng chứng chính':'主な根拠','Tiếp theo':'次へ'}};
 function translate(){}
 function hookLang(){}
-function authNote(){}
 function boot(){addStrips();addIdentity();hookLang()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(boot,500)});else setTimeout(boot,500);setTimeout(boot,1600);
 })();
@@ -4922,14 +4942,14 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-tab="ma
   if(top&&!document.getElementById('noticeBtn')){
    var b=document.createElement('button');b.id='noticeBtn';b.type='button';b.className='notice-btn';b.textContent='Thông báo';
    b.addEventListener('click',function(){if(window.__hmrToast)window.__hmrToast('Chưa có thông báo mới.')});
-   var login=document.getElementById('demoLoginBtn');top.insertBefore(b,login||null);
+   top.appendChild(b);
   }
   document.querySelectorAll('.badge,.note,small,p').forEach(function(el){
    if(/Số liệu pipeline OSM và dân số 2026|Dân số 2026 và pipeline OSM/i.test(el.textContent))el.textContent=el.textContent.replace(/Số liệu pipeline OSM và dân số 2026|Dân số 2026 và pipeline OSM/gi,'Dân số 2026');
   });
  }
  fix();setTimeout(fix,600);setTimeout(fix,1600);
- /* core113: bo pruner click cu - syncMenuActive la nguon duy nhat to mau menu. */
+ /* core115: bo pruner click cu - syncMenuActive la nguon duy nhat to mau menu. */
 })();
 </script>
 <script id="docx-fixes-20261225">
@@ -4953,8 +4973,6 @@ document.addEventListener('click',function(e){if(e.target.closest('[data-tab="ma
     if(window.__hmrToast)window.__hmrToast(out.textContent);
    });
   });
-  var tab=sessionStorage.getItem('hmr-return-tab');
-  if(tab){sessionStorage.removeItem('hmr-return-tab');var b=document.querySelector('.tabs button[data-tab="'+tab+'"]');if(b)b.click()}
  }
  fix();setTimeout(fix,600);setTimeout(fix,1600);
 })();
@@ -5097,7 +5115,6 @@ document.addEventListener('click',function(e){
  var close=e.target.closest&&e.target.closest('.mapboxgl-popup-close-button,.maplibregl-popup-close-button,.wemapgl-popup-close-button,[aria-label="Đóng"],[aria-label="Close"]');
  if(close){var p=close.closest('.mapboxgl-popup,.maplibregl-popup,.wemapgl-popup,#poiPopupFallback');if(p){e.preventDefault();e.stopImmediatePropagation();p.remove();return}}
  var b=e.target.closest&&e.target.closest('button');if(!b)return;
- if(b.id==='logoutBtn'){try{localStorage.removeItem('hmr-session-v1')}catch(err){}setTimeout(run,300)}
 },true);
 // stop top-search text leaking into shortlist filter
 document.addEventListener('input',function(e){if(e.target.id==='demoSearch'){['ovWardSearch'].forEach(function(id){var o=document.getElementById(id);if(o&&o.value&&o.value===e.target.value){o.value='';o.dispatchEvent(new Event('input',{bubbles:true}))}})}},true);
@@ -5133,7 +5150,7 @@ function run(){
 run();setTimeout(run,700);
 })();
 </script>
-<script src="assets/map-controller.js?v=20261227-core113"></script><script src="assets/core.js?v=20261227-core113"></script><script>document.documentElement.style.visibility="";</script>
+<script src="assets/map-controller.js?v=20261227-core115"></script><script src="assets/core.js?v=20261227-core115"></script><script>document.documentElement.style.visibility="";</script>
 <script>
 (function(){function escT(x){return String(x==null?"":x).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 var IND={custom:{f:1.0,n:"Tổng quan / tùy chỉnh"},cafe:{f:1.2,n:"Quán cà phê"},coffee:{f:1.2,n:"Quán cà phê"},grocery:{f:1.15,n:"Siêu thị mini"},restaurant:{f:1.2,n:"Nhà hàng / quán ăn"},pharmacy:{f:0.9,n:"Nhà thuốc"},fashion:{f:1.1,n:"Thời trang"},electronics:{f:1.0,n:"Điện tử"},service:{f:1.05,n:"Dịch vụ"},education:{f:0.95,n:"Giáo dục"},office:{f:1.1,n:"Văn phòng"}};
@@ -5159,7 +5176,8 @@ var CASES={
   stats:[['Dược phẩm Việt Nam 2025','7,5-8 tỷ USD','Tăng trưởng khoảng 6-8%/năm, dự kiến vượt 10 tỷ USD giai đoạn 2028-2030. Nguồn: Chứng khoán SHS qua Người Quan Sát.'],['Dược phẩm trực tuyến','130 triệu USD','Tỷ lệ sử dụng Internet 79% thúc đẩy mua thuốc và thực phẩm chức năng trực tuyến. Nguồn: Chứng khoán SHS qua Người Quan Sát.'],['Điểm bán lẻ dược','hơn 95.000','Chuỗi nhà thuốc hiện đại chiếm dưới 10% thị phần, tỷ lệ thâm nhập khoảng 16% năm 2025. Nguồn: Chứng khoán SHS qua Người Quan Sát.'],['Hà Nội: dược tư nhân + người cao tuổi','~10.000 cơ sở','Khoảng 10.000 cơ sở kinh doanh dược tư nhân; khoảng 1,44 triệu người cao tuổi, 16,3% dân số năm 2025. Nguồn: Bộ Y tế/Sở Y tế Hà Nội.']],
   source:'Nguồn: <a href="https://nguoiquansat.vn/mieng-banh-duoc-pham-10-ty-usd-long-chau-pharmacity-va-an-khang-dang-chia-thi-phan-the-nao-302979.html" target="_blank" rel="noopener">Người Quan Sát/SHS</a> · <a href="https://vnpa.moh.gov.vn/gia-hoa-dan-so-do-thi-can-phat-trien-he-thong-cham-soc-toan-dien-d9835.html" target="_blank" rel="noopener">Cục Dân số, Bộ Y tế</a> · <a href="https://nhandan.vn/post-936750.html" target="_blank" rel="noopener">Nhân Dân/Sở Y tế Hà Nội</a>. Truy cập 27/12/2026. Chi tiêu/SAM/SOM trong case là giả định minh họa, không phải số đo.'}
 };
-var running=false,stopFlag=false,caseClosed=false;
+var running=false,stopFlag=false,caseClosed=false,caseOrigin='overview';
+function currentTab(){var b=document.querySelector('.tabs [data-tab][aria-selected="true"]');if(b)return b.dataset.tab;var p=document.querySelector('.tabpanel:not([hidden])');return p?p.id.replace(/^tab-/,''):'overview'}
 function $(id){return document.getElementById(id)}
 function wait(ms){return new Promise(function(r,j){setTimeout(function(){if(stopFlag)j(new Error('stop'));else r()},ms)})}
 function log(t){if(caseClosed)return;var el=$('demoCaseStep');if(el)el.textContent=t;var bar=$('caseStepBarText');if(bar)bar.textContent=t;var li=document.createElement('li');li.textContent=t;var ol=$('demoCaseLog');if(ol)ol.appendChild(li)}
@@ -5191,12 +5209,12 @@ var html='<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><title>'+es
 +'<h2>11. Kết luận và bước tiếp theo</h2><p>Shortlist là danh sách kiểm chứng, chưa phải quyết định thuê. Bước tiếp theo: giá thuê chốt, lưu lượng theo khung giờ, đối thủ cùng ngành, khả năng dừng/giao hàng và kiểm chứng thực tế (hiện n=0).</p>'
 +'</body></html>';
 var blob=new Blob(['\ufeff'+html],{type:'text/html;charset=utf-8'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=(c.mode==='pharmacy'?'bao-cao-case-nha-thuoc-o2o':'bao-cao-case-dark-store-30-phut')+'.html';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800)}
-function closeCase(){stopFlag=true;caseClosed=true;running=false;var bar=$('caseStepBar');if(bar)bar.hidden=true;var card=$('demoCaseCard');if(card)card.hidden=true;var ew=$('caseExportWrap');if(ew)ew.hidden=true;document.querySelectorAll('.case-flash').forEach(function(e){e.classList.remove('case-flash')});var btn=$('caseMenuBtn');if(btn){btn.disabled=false;btn.textContent='Case mẫu'}if(window.showTab)window.showTab('overview')}
-async function run(c){if(running)return;running=true;stopFlag=false;caseClosed=false;var btn=$(c.btn);btn.disabled=true;btn.textContent='Đang phân tích…';
+function closeCase(){stopFlag=true;caseClosed=true;running=false;window.__insightCase=null;if(window.renderInsight)setTimeout(window.renderInsight,80);var bar=$('caseStepBar');if(bar)bar.hidden=true;var card=$('demoCaseCard');if(card)card.hidden=true;var ew=$('caseExportWrap');if(ew)ew.hidden=true;document.querySelectorAll('.case-flash').forEach(function(e){e.classList.remove('case-flash')});var btn=$('caseMenuBtn');if(btn){btn.disabled=false;btn.textContent='Case mẫu'}if(window.showTab)window.showTab(caseOrigin||'overview')}
+async function run(c,key,origin){if(running)return;running=true;stopFlag=false;caseClosed=false;caseOrigin=origin||currentTab()||'overview';window.__insightCase=key||null;var _sel=$('demoIndustry');if(_sel&&_sel.value!==c.industry){_sel.value=c.industry;_sel.dispatchEvent(new Event('change',{bubbles:true}))}if(window.renderInsight)window.renderInsight();var btn=$(c.btn);btn.disabled=true;btn.textContent='Đang phân tích…';
  var card=$('demoCaseCard');renderCase(c);card.hidden=false;lastCase=c;lastSnap={};var ew=$('caseExportWrap');if(ew)ew.hidden=true;$('demoCaseLog').innerHTML='';var bar=$('caseStepBar');if(bar)bar.hidden=false;
  try{
-  log(c.step1);await show('overview',card,'start',2600);
-  log('2/9 Đặt ngành '+c.industryName+' cho toàn web. Nhận định theo ngành hiện ngay dưới đây.');var sel=$('demoIndustry');if(sel){sel.value=c.industry;sel.dispatchEvent(new Event('change',{bubbles:true}))}await wait(500);if(window.showTab)window.showTab('overview');await bring('insightBox','start');await wait(2200);
+  log(c.step1);if(caseOrigin==='insight'){if(window.renderInsight)window.renderInsight();await show('insight','insightTitle','start',2600)}else await show('overview',card,'start',2600);
+  log('2/9 Đặt ngành '+c.industryName+' cho toàn web. Nhận định theo ngành hiện ngay dưới đây.');var sel=$('demoIndustry');if(sel){sel.value=c.industry;sel.dispatchEvent(new Event('change',{bubbles:true}))}await wait(500);if(window.renderInsight)window.renderInsight();if(caseOrigin==='insight'){if(window.showTab)window.showTab('insight');await bring('insightCards','start')}else{if(window.showTab)window.showTab('overview');await bring('insightBox','start')}await wait(2200);
   log('3/9 Bật 6 lớp bản đồ: địa giới tỉnh, xã/phường, dân số, đường/ngõ, POI, công ty kèm tọa độ.');if(window.MapController&&MapController.setLayer){['city','choro','wards','roadMain','roadStreet','roadAlley','poi','company','ubnd'].forEach(function(k){MapController.setLayer(k,true)})}if(window.showTab)window.showTab('overview');await wait(350);await bring('mapCard','start');await wait(2400);
   log('4/9 Đi tới '+c.ward+': bản đồ, biên phường và hồ sơ địa bàn hiện ngay tại đây.');var a=area(c.ward);if(a&&window.selectArea)selectArea(a.id,false,{source:'case-mau'});if(window.showTab)window.showTab('overview');await wait(350);await bring('mapCard','start');if(window.MapController)await MapController.goToWard(c.ward);await wait(900);await bring('profileCard','start');lastSnap.profile=snap('profileCard');await wait(2400);
   log('5/9 Quét bán kính 1 km quanh '+c.ward+': kết quả đếm POI và công ty hiện ngay dưới đây.');if(window.MapController&&MapController.radius)await MapController.radius(1000);await wait(400);if(window.showTab)window.showTab('overview');await wait(350);await bring('radiusResult','center');lastSnap.radius=snap('radiusResult');await wait(2600);
@@ -5205,21 +5223,21 @@ async function run(c){if(running)return;running=true;stopFlag=false;caseClosed=f
   log('8/9 So sánh A/B/C: '+c.compare.join(', ')+'. Bảng so sánh và nhận định hiện ngay dưới đây.');['cmpA','cmpB','cmpC'].forEach(function(id,i){var s2=$(id),a2=area(c.compare[i]);if(s2&&a2){s2.value=a2.id;s2.dispatchEvent(new Event('change',{bubbles:true}))}});if(window.showTab)window.showTab('compare');await wait(620);await bring('cmpTable','start');lastSnap.compare=snap('cmpTable',3000);await wait(2800);
   log(c.tamText+' Kết quả TAM/SAM/SOM hiện ngay dưới đây.');Object.keys(c.tam).forEach(function(id){var e=$(id);if(e){e.value=c.tam[id];e.dispatchEvent(new Event('input',{bubbles:true}))}});var src=$('tamSource');if(src){src.value='Dân số canonical 126 xã/phường; chi tiêu và % là giả định của case';src.dispatchEvent(new Event('input',{bubbles:true}))}if(window.showTab)window.showTab('market');await wait(620);await bring('tamResult','center');lastSnap.tam=snap('tamResult');await wait(2800);
   log('Kết luận: shortlist là danh sách kiểm chứng, chưa phải quyết định thuê. Bước tiếp theo: giá thuê chốt, lưu lượng theo khung giờ, đối thủ cùng ngành, khả năng dừng/giao hàng và kiểm chứng thực tế (hiện n=0).');
-  var ew2=$('caseExportWrap');if(ew2)ew2.hidden=false;await show('overview',card,'start',1200);await bring('caseExportWrap','center');await wait(3200);
+  var ew2=$('caseExportWrap');if(ew2)ew2.hidden=false;if(caseOrigin==='insight'){if(window.renderInsight)window.renderInsight();await show('insight','insightConclusion','center',1200);await wait(3200)}else{await show('overview',card,'start',1200);await bring('caseExportWrap','center');await wait(3200)}
  }catch(e){if(!caseClosed){log('Đã dừng. Bấm lại Case mẫu để chạy lại từ đầu.');await new Promise(function(r){setTimeout(r,1600)})}}
  if(bar)bar.hidden=true;if(!caseClosed){running=false;btn.disabled=false;btn.textContent=c.label}
 }
 var menuBtn=$('caseMenuBtn'),menu=$('caseMenu');
 function closeMenu(){if(menu)menu.hidden=true;if(menuBtn)menuBtn.setAttribute('aria-expanded','false')}
 if(menuBtn&&menu){menuBtn.addEventListener('click',function(e){e.stopPropagation();var open=menu.hidden;menu.hidden=!open;menuBtn.setAttribute('aria-expanded',open?'true':'false')});
-menu.querySelectorAll('[data-case]').forEach(function(b){b.addEventListener('click',function(){closeMenu();var c=CASES[b.dataset.case];if(c)run(c)})});
+menu.querySelectorAll('[data-case]').forEach(function(b){b.addEventListener('click',function(){var origin=currentTab();closeMenu();var c=CASES[b.dataset.case];if(c)run(c,b.dataset.case,origin)})});
 document.addEventListener('click',function(e){if(!menu.hidden&&!e.target.closest('.case-menu-wrap'))closeMenu()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu()})}
 var exp=$('caseExportBtn');if(exp)exp.addEventListener('click',exportReport);['demoCaseStop','caseStepBarStop','caseCloseBtn'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',closeCase)});
 })();
 </script>
-<script id="insight-core113">
-/* core113: Insight la mot muc rieng, sinh tu nganh + dia ban + case.
+<script id="insight-core115">
+/* core115: Insight la mot muc rieng, sinh tu nganh + dia ban + case.
    Khong cham diem lai, khong doi menu/case/radius/Go. */
 (function(){
 "use strict";
@@ -5274,14 +5292,19 @@ function render(){
   ["Cầu lớn nhất nằm ở vành dân cư nào?",topPop?topPop.name+" đông nhất với "+fmt(topPop.pop)+" dân. Đây là nơi kiểm tra nhu cầu nền trước, nhưng vẫn phải đối chiếu điểm cùng ngành và bán kính phục vụ.":"Chưa đủ dữ liệu dân số."],
   ["Điểm chấm hiện tại gợi ý kiểm chứng ở đâu trước?",topScore&&score(topScore)!=null?topScore.name+" đang dẫn đầu với "+dec(score(topScore),1)+" điểm theo trọng số hiện tại. Đây là thứ tự kiểm chứng, không phải quyết định thuê.":"Chưa đủ thành phần để chấm điểm."],
   ["Rủi ro phải kiểm chứng trước khi chốt","Giá thuê chốt, lưu lượng theo khung giờ, đối thủ cùng ngành trong bán kính, khả năng dừng/giao hàng và khảo sát thật. Hiện nghiên cứu sơ cấp n=0 nên insight này là giả thuyết có căn cứ dữ liệu thứ cấp, chưa phải bằng chứng nhu cầu thật."]];
+ if(c)cards.unshift([c.title,c.lead+" "+c.conclusion]);
  box.innerHTML=cards.map(function(x,i){return '<div class="stat"><div class="lbl">Insight '+(i+1)+'</div><h3 style="margin:4px 0">'+esc(x[0])+'</h3><p class="note">'+esc(x[1])+'</p></div>'}).join("");
  $("insightConclusion").innerHTML="<b>Kết luận cho "+esc(label)+":</b> "+esc(c?c.conclusion:(topScore?"Kiểm chứng "+topScore.name+" trước theo điểm hiện tại, rồi so A/B/C với "+(a?a.name:"địa bàn đang xem")+" và một địa bàn vành dân cư lớn. Chỉ chốt khi giá thuê, lưu lượng và đối thủ cùng ngành khớp giả thuyết.":"Bổ sung dữ liệu chấm điểm trước khi kết luận địa điểm."));
  $("insightBasis").textContent="Căn cứ: 126 xã/phường, dân số 8.807.523, POI 21.411, công ty/tổ chức 1.858, doanh nghiệp đang hoạt động cuối 2025 là 164.783. Số điểm cùng ngành là điểm nhận diện được từ lớp POI hiện có, không phải toàn bộ cơ sở của ngành hay sổ đăng ký đầy đủ.";
  window.__insightState={industry:ind,case:caseKey,ward:a?a.name:null,totalSame:totalSame,topSame:topSame?topSame.name:null,topScore:topScore?topScore.name:null};
+ var exportBtn=$("insightCaseExport");if(exportBtn)exportBtn.hidden=!c;
+ var overviewBox=$("insightBox"),overviewNote=$("insightIndustryNote");
+ if(overviewNote)overviewNote.textContent=c?("Nhận định theo "+c.title+" · ngành "+label+(a?" · địa bàn đang xem "+a.name:"")+". Đổi ngành hoặc đóng case thì khối này đổi theo."):("Nhận định cho "+label+(a?" · địa bàn đang xem "+a.name:"")+": đổi ngành ở đầu trang hoặc chạy case mẫu thì khối này đổi theo.");
+ if(overviewBox)overviewBox.innerHTML=cards.map(function(x,i){return '<div class="insight"><strong>'+(i+1)+'. '+esc(x[0])+'</strong><p>'+esc(x[1])+'</p></div>'}).join("");
 }
 document.addEventListener("industry-changed",function(e){var v=e.detail&&(e.detail.industry||e.detail.value);if(window.__insightCase&&CASE[window.__insightCase]&&v!==CASE[window.__insightCase].industry)window.__insightCase=null;render()});
 document.addEventListener("area-selected",render);
-document.addEventListener("tab-changed",function(e){if(e.detail&&e.detail.tab==="insight")render()});
+document.addEventListener("tab-changed",function(e){if(e.detail&&(e.detail.tab==="insight"||e.detail.tab==="overview"))render()});
 document.addEventListener("click",function(e){
  var b=e.target&&e.target.closest?e.target.closest("[data-case]"):null;
  if(b){window.__insightCase=b.dataset.case;setTimeout(render,700);setTimeout(render,1800)}
@@ -5290,6 +5313,7 @@ document.addEventListener("click",function(e){
  if(go&&window.showTab)window.showTab(go.dataset.goto);
 },true);
 var sel=$("demoIndustry");if(sel)sel.addEventListener("change",function(){setTimeout(render,80)});
+var insightExport=$("insightCaseExport");if(insightExport)insightExport.addEventListener("click",function(){var b=$("caseExportBtn");if(b)b.click()});
 window.renderInsight=render;
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",render);else render();
 [600,1600,3000].forEach(function(ms){setTimeout(render,ms)});

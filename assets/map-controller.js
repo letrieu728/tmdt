@@ -1,7 +1,7 @@
 /* MapController core91: single owner for WeMap layers, navigation, popup, ward identity/totals and style/tile state. addSource/addLayer/setData are gated on styleLoadedVersion===styleVersion, rechecked after every await; gated work is deferred and replayed, cameraIntent/popup kept. */
 (function(){
 'use strict';
-var VERSION='core113-20261227';
+var VERSION='core115-20261227';
 function $(id){return document.getElementById(id)}
 function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function fmt(n,d){return Number(n||0).toLocaleString('vi-VN',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
@@ -610,7 +610,7 @@ var radiusSeq=0,radiusDedupe={key:null,promise:null,at:0,ok:false};
   pr.then(function(ok){if(radiusDedupe.key===key){radiusDedupe.promise=null;radiusDedupe.at=Date.now();radiusDedupe.ok=ok===true}});
   return pr}
 function syncRadiusUI(r){document.querySelectorAll('.rlRadius').forEach(function(b){var on=+b.dataset.r===r;b.setAttribute('aria-pressed',on?'true':'false');b.classList.toggle('active',on)});document.querySelectorAll('#radiusSeg button').forEach(function(b){b.setAttribute('aria-pressed',+b.dataset.radius===r?'true':'false')});document.querySelectorAll('[data-geo-r]').forEach(function(b){b.setAttribute('aria-pressed',Math.round(parseFloat(b.dataset.geoR)*1000)===r?'true':'false')})}
-/* core113: dân trong vòng bán kính = nội suy diện tích giao vòng với từng xã/phường
+/* core115: dân trong vòng bán kính = nội suy diện tích giao vòng với từng xã/phường
    (lưới điểm trong vòng, mật độ trung bình của đơn vị chứa điểm). Không bao giờ
    lấy dân toàn thành phố hay dân toàn phường cho một vòng 500 m/1 km/3 km/5 km. */
 function _inRing(x,y,ring){var ins=false;for(var i=0,j=ring.length-1;i<ring.length;j=i++){var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins}

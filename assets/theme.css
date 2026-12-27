@@ -118,11 +118,6 @@ footer{font-size:.9rem;margin-top:30px}
 }
 .topbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:flex-end;margin:10px 0}
 .topbar select{width:auto;min-height:42px}
-#loginModal{position:fixed;inset:0;z-index:1300;background:rgba(15,23,42,.55);display:flex;align-items:center;justify-content:center;padding:18px}
-#loginModal[hidden]{display:none!important}
-.login-box{border-radius:18px;max-width:440px;width:100%;padding:24px;}
-.login-box input{width:100%}
-.demo-roles{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .ev-wrap{overflow-x:auto}.ev-table{min-width:860px}.ev-table a{font-weight:600}
 
 .n9grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
@@ -193,7 +188,6 @@ footer{font-size:.9rem;margin-top:30px}
 .demo-industry small{display:block;font-weight:600}
 .demo-topbar .topslot{display:flex;align-items:center;gap:8px}
 .demo-topbar select{width:auto}
-#demoLoginBtn{border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
 .journey{margin:0;padding:12px 20px;border-radius:22px}
 .journey-head{display:grid;grid-template-columns:300px 1fr;gap:20px;align-items:center}
 .journey h2{font-family:"Be Vietnam Pro",sans-serif;font-weight:800;font-size:1.75rem;line-height:1.15}
@@ -243,12 +237,8 @@ footer{font-size:.9rem;margin-top:30px}
 .demo-industry select{font-size:.98rem}
 .bellbtn{position:relative;border:0;cursor:pointer;padding:8px}
 .bellbtn:after{content:"";position:absolute;top:7px;right:8px;width:8px;height:8px;border-radius:50%;border:2px solid #fffaf0}
-.userchip{display:flex;align-items:center;gap:9px;border-left:1px solid var(--sand);padding-left:14px}
 .avatar{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;}
-.userchip b{display:block;font-size:.9rem;line-height:1.15}
-#demoLoginBtn{padding:9px 15px}
 .demo-topbar select#langSel{border:1px solid var(--sand);border-radius:11px;padding:8px 6px;font-size:.85rem}
-#currentUser{display:none}
 .journey{padding:16px 24px 14px;border-radius:20px;}
 .journey-head{grid-template-columns:272px 1fr;gap:10px}
 .journey h2{font-size:1.72rem}
@@ -597,12 +587,6 @@ body{padding-top:74px}
 #langSel{max-width:104px;border:1px solid var(--sand2)!important;border-radius:999px;padding:7px 8px;font-weight:600;min-height:38px}
 .bellbtn{width:40px;height:40px;border-radius:50%;border:1px solid var(--sand2);display:grid;place-items:center;position:relative}
 .bellbtn:after{content:"";position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;border:2px solid #fffaf0}
-.userchip{display:flex;align-items:center;gap:8px}
-.userchip .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;}
-.userchip>span:nth-child(2),.userchip>.ic{display:none}
-#demoLoginBtn{border:0;border-radius:999px;padding:10px 14px;white-space:nowrap;font-weight:700;}
-#currentUser{font-size:.82rem;font-weight:700;}
-#logoutBtn{border:1px solid var(--sand2);border-radius:999px;padding:7px 12px;font-weight:600}
 
 .tabs{position:sticky;top:86px;z-index:120;display:flex;flex-wrap:nowrap;overflow-x:auto;gap:5px;margin:14px auto 6px;padding:7px;max-width:1240px;border:1px solid rgba(216,201,168,.8);border-radius:999px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
@@ -716,14 +700,13 @@ td{padding:11px 14px;border-top:1px solid #eee3cb;}
 #mapWrap{border-radius:24px;overflow:hidden;border:1px solid var(--sand2);}
 #tab-map #mapWrap{min-height:66vh;height:66vh}
 #realLayerPanel{border:1px solid rgba(216,201,168,.9)!important;border-radius:24px!important;padding:20px;}
-.login-box,.info-box{border-radius:28px!important;border:1px solid var(--sand2);padding:30px}
+.info-box{border-radius:28px!important;border:1px solid var(--sand2);padding:30px}
 .toast{border-radius:999px!important;}
 .site-footer{margin-top:40px;border-radius:30px 30px 0 0;padding:34px 40px}
 :focus-visible{outline:3px solid rgba(240,140,46,.65);outline-offset:2px}
 
 
 
-@media(max-width:1520px){.userchip{display:none}}
 @media(max-width:1240px){.demo-search input{width:110px}.side-nav button{padding:10px 7px;font-size:.88rem}.cine-copy{padding-left:36px}.cine-panel{right:20px}}
 @media(max-width:980px){
  body{padding-top:118px}.sidebar{height:auto;flex-wrap:wrap;padding:8px 14px;row-gap:4px}
@@ -737,7 +720,7 @@ td{padding:11px 14px;border-top:1px solid #eee3cb;}
  .jcards{grid-template-columns:1fr}.jcard:nth-child(2){transform:none}
  .tabs{top:126px}.card,.xcard{padding:20px}
 }
-@media(max-width:560px){.demo-search{display:none}.cine-stats div{padding:0 16px}.cine-stats b{font-size:1.9rem}.userchip{display:none}}
+@media(max-width:560px){.demo-search{display:none}.cine-stats div{padding:0 16px}.cine-stats b{font-size:1.9rem}}
 @media print{.sidebar,.tabs,.cine-journey{display:none!important}body{padding-top:0}}
 
 html,body{overflow-x:clip}.journey-steps{max-width:100%}.journey-steps .route-line{max-width:100%}
@@ -914,13 +897,12 @@ html,body{max-width:100%;overflow-x:clip!important;}
 body{padding-top:var(--header-h)!important}
 *,*::before,*::after{box-sizing:border-box}
 .sidebar{height:auto!important;min-height:64px;max-height:none;flex-wrap:wrap!important;overflow:visible!important;gap:8px 12px!important;padding:8px 14px!important;}
-.side-nav,.bellbtn,.userchip,.flow{display:none!important}
+.side-nav, .bellbtn, .flow{display:none!important}
 .demo-topbar{margin-left:auto!important;flex:1 1 620px;justify-content:flex-end;flex-wrap:wrap;min-width:0}
 .demo-search{flex:1 1 240px;max-width:360px;min-width:180px;position:relative}
 .demo-search input{width:100%!important;min-width:0;}
 .demo-industry{flex:0 1 190px}.demo-industry select{width:100%!important;max-width:none!important}
 #langSel{flex:0 0 auto;max-width:118px}
-#currentUser{display:inline-flex!important;align-items:center;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-foot{gap:6px}.side-foot button{font-size:.82rem!important;width:auto!important;height:40px;padding:0 12px!important;border-radius:999px!important}
 .side-foot button:before{content:none!important}.side-foot button .ic{display:inline-block!important}
 .tabs-wrap{top:calc(var(--header-h) + 6px)!important;max-width:min(1240px,calc(100vw - 20px))!important}
@@ -973,7 +955,6 @@ thead,tbody,tr{max-width:100%}
 .final-chat-msg.user{border-color:#9fd3ba}
 .final-chat-form{display:flex;gap:8px;padding:12px;border-top:1px solid #e4d7b8;}
 .final-chat-form input{flex:1;min-width:0}.final-chat-form button{border:0;border-radius:12px;font-weight:800;padding:0 16px;cursor:pointer}
-.admin-only-hidden{display:none!important}
 .role-note{margin:10px 0;padding:10px 14px;border-left:5px solid #d96c06;border-radius:12px;font-weight:650}
 @media(max-width:900px){
  .sidebar{align-items:flex-start}.demo-topbar{flex-basis:100%;justify-content:flex-start}.demo-search{max-width:none;flex:1 1 220px}.demo-industry{flex:1 1 170px}
@@ -984,7 +965,6 @@ thead,tbody,tr{max-width:100%}
 }
 @media(max-width:560px){
  .wrap{padding:0 12px 90px!important}.sidebar .logo small{display:none}.demo-search{flex-basis:100%}.demo-industry{flex-basis:calc(100% - 150px)}
- #currentUser{display:none!important}.cine-stats{flex-wrap:wrap;gap:14px}.cine-stats div{padding:0 16px 0 0!important;border-left:0!important}
  .card,.xcard{padding:18px!important}.crow{grid-template-columns:minmax(130px,1fr) repeat(3,minmax(120px,1fr))}
 }
 
@@ -1041,11 +1021,11 @@ html,body{background:var(--bg);color:var(--ink);opacity:1;filter:none}
 body *{opacity:1;filter:none;text-shadow:none}
 h1,h2,h3,h4,h5,h6,p,span,div,li,label,td,th,small,strong,b,em,a{color:inherit}
 a{color:var(--blue)}
-.card,.xcard,.jcard,.stat,.sec-kpi,.area-card,.explore-panel,.cine-panel,.cine-legend,.cine-journey,.journey,#realLayerPanel,.login-box,.info-box,.check,.kv div,.coord,.push-kpi div,.n9concl,.photo-credits,details,summary,.scatter-wrap,.decision-strip,.identity-card,.group-nav,.tabs,.sidebar,.demo-topbar,footer,.tabpanel>div{background:var(--surface);color:var(--ink)}
+.card, .xcard, .jcard, .stat, .sec-kpi, .area-card, .explore-panel, .cine-panel, .cine-legend, .cine-journey, .journey, #realLayerPanel, .info-box, .check, .kv div, .coord, .push-kpi div, .n9concl, .photo-credits, details, summary, .scatter-wrap, .decision-strip, .identity-card, .group-nav, .tabs, .sidebar, .demo-topbar, footer, .tabpanel>div{background:var(--surface);color:var(--ink)}
 .card h2,.xcard h2,.tabpanel h2,.card h3,.tabpanel h3,.journey h2,.jcard .tag,.jcard .big,.stat .num,.identity-grid b{color:var(--ink2);-webkit-text-fill-color:var(--ink2)}
 .note,.muted,.sub,.lbl,.kv .k,.stat .lbl,.jstep span,.jcard .sub,.jcard .unit,small,.hint,.desc,.ward-sub,.identity-grid span{color:var(--muted);-webkit-text-fill-color:var(--muted)}
 button,.btn,input,select,textarea{background:var(--surface2);color:var(--ink);-webkit-text-fill-color:var(--ink);border-color:#8fb3a0}
-.btn,button.btn,#demoLoginBtn,.decision-strip button,.group-nav>button[aria-expanded="true"]{background:var(--green);color:#ffffff;-webkit-text-fill-color:#ffffff}
+.btn, button.btn, .decision-strip button, .group-nav>button[aria-expanded="true"]{background:var(--green);color:#ffffff;-webkit-text-fill-color:#ffffff}
 button:disabled,.btn:disabled,input:disabled,select:disabled,textarea:disabled{background:#e6eee9;color:#40584c;-webkit-text-fill-color:#40584c}
 input::placeholder,textarea::placeholder{color:#52665e;-webkit-text-fill-color:#52665e;opacity:1}
 .chip,.badge,.tag,.pill,.seg button,.tabs button,.group-menu button{background:var(--mint);color:var(--ink2);-webkit-text-fill-color:var(--ink2)}
@@ -1107,15 +1087,14 @@ table{background:var(--surface2);color:var(--ink)}th{background:var(--green);col
  .group-menu button[aria-selected="true"]{background:var(--mint);color:var(--ink);-webkit-text-fill-color:var(--ink)}
 }
 .locked-button{opacity:1!important;color:#1f2937!important;cursor:not-allowed!important}
-.userchip{cursor:pointer}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:1000;max-width:min(560px,92vw);padding:12px 16px;border-radius:14px;background:var(--green);color:#ffffff;-webkit-text-fill-color:#ffffff;font-weight:700;box-shadow:0 14px 36px rgba(11,79,67,.28)}
 @media(min-width:981px){
  .sidebar{flex-wrap:nowrap!important;overflow-x:hidden!important}
  .sidebar .logo{order:1;flex:0 0 auto}
  .sidebar .group-nav{order:2;flex:0 0 auto;width:100%}
  .sidebar .demo-topbar{order:3;flex:0 0 auto!important;flex-basis:auto!important;width:100%;display:grid!important;grid-template-columns:1fr;gap:8px;margin:12px 0 0!important;padding-top:12px;border-top:1px solid var(--line)}
- .sidebar .demo-search,.sidebar .demo-industry,.sidebar .topslot,.sidebar #demoLoginBtn{width:100%;max-width:none;min-width:0}
- .sidebar .userchip,.sidebar .bellbtn{display:none!important}
+.sidebar .demo-search, .sidebar .demo-industry, .sidebar .topslot{width:100%;max-width:none;min-width:0}
+.sidebar .bellbtn{display:none!important}
 }
 .final-chat-panel{background:var(--surface);color:var(--ink)}
 .final-chat-head{background:var(--mint);color:var(--ink)}
@@ -1158,21 +1137,20 @@ figcaption,.photo-caption,.img-caption{background:var(--surface)!important;color
  #realLayerPanel .rl-body{max-height:calc(46vh - 64px)}
 }
 .wrap>.demo-topbar{position:sticky;top:0;z-index:250;display:grid!important;grid-template-columns:minmax(220px,1fr) 220px 150px auto auto auto;gap:10px;align-items:center;margin:0 0 14px!important;padding:10px 12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 24px rgba(11,79,67,.08)}
-.wrap>.demo-topbar .demo-search,.wrap>.demo-topbar .demo-industry,.wrap>.demo-topbar .topslot,.wrap>.demo-topbar #demoLoginBtn,.wrap>.demo-topbar #noticeBtn{width:100%;max-width:none;min-width:0}
+.wrap>.demo-topbar .demo-search, .wrap>.demo-topbar .demo-industry, .wrap>.demo-topbar .topslot, .wrap>.demo-topbar #noticeBtn{width:100%;max-width:none;min-width:0}
 .wrap>.demo-topbar #noticeBtn{min-height:44px;border-radius:12px;background:var(--mint);color:var(--ink2);font-weight:800;padding:0 16px}
 @media(max-width:980px){.wrap>.demo-topbar{grid-template-columns:1fr 1fr;top:58px}.wrap>.demo-topbar .demo-search{grid-column:1/-1}}
 .journey,.jcard{border:0!important;box-shadow:none!important}
 .jcard{border-radius:14px}
 .wrap>.demo-topbar{grid-template-columns:minmax(150px,1fr) 175px 130px minmax(90px,130px) auto auto!important;box-sizing:border-box;width:100%;overflow:hidden}
 .wrap>.demo-topbar #userSlot{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wrap>.demo-topbar #noticeBtn,.wrap>.demo-topbar #demoLoginBtn{white-space:nowrap}
+.wrap>.demo-topbar #noticeBtn{white-space:nowrap}
 .real-credit{background:rgba(11,79,67,.92)!important;color:#fff!important;padding:5px 9px;border-radius:999px}
 #wardTable{min-width:1280px!important;table-layout:auto}
 #wardTable th,#wardTable td{white-space:nowrap!important;word-break:normal!important;overflow-wrap:normal!important}
 #realLayerPanel{display:flex!important;flex-direction:column}
 #realLayerPanel .rl-head{flex:none}
 #realLayerPanel .rl-body{flex:1;min-height:0}
-#loginModal{z-index:1300!important}
 
 .demo-topbar{grid-template-columns:minmax(110px,1fr) 150px 115px minmax(70px,110px) auto auto!important;max-width:100%!important}.demo-topbar>*{min-width:0!important}.demo-topbar input,.demo-topbar select{width:100%!important;min-width:0!important}
 #tab-map .map-layout{grid-template-columns:minmax(0,1fr) 300px!important}
@@ -1238,7 +1216,6 @@ button.core-locked,input.core-locked,select.core-locked,textarea.core-locked{bac
 @media(max-width:980px){.demo-bar{max-width:calc(100vw - 24px);margin:10px 12px!important}}
 
 /* core8: one role pill only, never truncated */
-#currentUser{display:none!important}
 .demo-topbar{flex-wrap:wrap!important;row-gap:6px}
 
 /* core13: overview cards no overlap/cut, chat clear of content */
@@ -1359,7 +1336,6 @@ thead th{position:sticky;top:0;z-index:2}
 
 /* core46: friend-review fixes in theme source */
 .wrap>.demo-topbar{position:sticky;top:0;z-index:300}
-#demoLoginBtn{white-space:nowrap}
 .geo-tiles{max-height:420px;overflow-y:auto;padding-right:4px}
 .n9scroll,.table-wrap{overflow-x:auto;max-width:100%}
 input[type="search"],input[type="text"]{min-width:0}
@@ -1399,7 +1375,7 @@ button{min-height:40px}
 #primarySpecCard .table-wrap{overflow-x:auto;max-width:100%}
 @media(max-width:560px){.ps-form{grid-template-columns:1fr}.ps-form .btn{width:100%}}
 
-.modal,.login-modal,.info-modal,[role=dialog]{z-index:1300!important}.modal,.login-modal,.info-modal{background:rgba(15,23,42,.55)!important}
+.modal, .info-modal, [role=dialog]{z-index:1300!important}.modal,.info-modal{background:rgba(15,23,42,.55)!important}
 
 /* core91: case mau tu dua ket qua vao tam nhin */
 #demoCaseCard,#mapCard,#profileCard,#radiusResult,#insightBox,#rankList,#scatterCard,#caseStudyCard,#cmpTable,#tamResult{scroll-margin-top:196px}
@@ -1410,7 +1386,7 @@ button{min-height:40px}
 #caseStepBarStop{flex:none;min-height:34px;padding:5px 14px;border-radius:9px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:700;cursor:pointer}
 @media(max-width:760px){#demoCaseCard,#mapCard,#profileCard,#radiusResult,#insightBox,#rankList,#scatterCard,#caseStudyCard,#cmpTable,#tamResult{scroll-margin-top:150px}#caseStepBar{bottom:10px;font-size:.88rem}}
 
-/* core113: bam tay muc nao to xanh dam dung muc do, muc cu tat.
+/* core115: bam tay muc nao to xanh dam dung muc do, muc cu tat.
    Nhom cha chi xanh nhat de khong tranh mau voi muc dang chon. */
 .group-nav .group.active .group-btn{background:var(--mint)!important;color:var(--ink)!important;-webkit-text-fill-color:var(--ink)!important;border-color:#0b5a4a!important}
 .group-menu button{background:transparent!important;color:var(--ink2)!important;-webkit-text-fill-color:var(--ink2)!important}
@@ -1419,3 +1395,13 @@ button{min-height:40px}
 .tabs button.active,.tabs button[aria-selected="true"]{background:var(--green)!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 
 body .group-nav .group .group-menu button.active,body .group-nav .group .group-menu button[aria-selected="true"]{background:#0b4f43!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+
+/* core115: ban do ghim nho trong khoi Ghim vi tri */
+#pinMapWrap{margin:12px 0}
+#pinMap{height:380px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);position:relative;background:var(--mint)}
+#pinMap canvas{width:100%!important;height:100%!important}
+#pinMapStatus{margin-top:8px}
+#pinMapRetry{margin-top:8px}
+.pin-map-marker{cursor:grab;box-shadow:0 2px 10px rgba(0,0,0,.28)}
+.pin-map-marker:active{cursor:grabbing}
+@media(max-width:640px){#pinMap{height:320px}}
