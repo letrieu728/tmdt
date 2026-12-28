@@ -26,8 +26,50 @@ function rateLimited(request) {
 
 export default async (request) => {
   const token = process.env.WEMAP_TOKEN;
-  if (!token) return json(500, { error: "WEMAP_TOKEN chua duoc cau hinh tren server" });
   if (!["GET", "POST", "HEAD"].includes(request.method)) return json(405, { error: "Method not allowed" });
+  if (!token) {
+    // Ban lab khong co secret rieng: forward server-side sang proxy production
+    // (noi token nam trong bien moi truong), trinh duyet khong nhan token that.
+    const incoming = new URL(request.url);
+    if (incoming.hostname === "hanoi-market-research.vercel.app") {
+      return json(500, { error: "WEMAP_TOKEN chua duoc cau hinh tren server" });
+    }
+    const upstreamUrl = "https://hanoi-market-research.vercel.app/api/wemap-proxy" + incoming.search;
+    const headers = new Headers();
+    for (const name of ["accept", "content-type", "range", "origin", "referer", "x-forwarded-for"]) {
+      const value = request.headers.get(name);
+      if (value) headers.set(name, value);
+    }
+    headers.set("user-agent", "HanoiMarketLab-WeMapProxyForward/1.0");
+    let upstream;
+    try {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 15000);
+      try {
+        upstream = await fetch(upstreamUrl, {
+          method: request.method,
+          headers,
+          body: request.method === "POST" ? await request.arrayBuffer() : undefined,
+          redirect: "follow",
+          signal: controller.signal,
+        });
+      } finally {
+        clearTimeout(timer);
+      }
+    } catch {
+      return json(502, { error: "WeMap upstream timeout or connection failed" });
+    }
+    const outHeaders = new Headers();
+    for (const name of ["content-type", "etag", "last-modified", "content-range", "accept-ranges", "cache-control"]) {
+      const value = upstream.headers.get(name);
+      if (value) outHeaders.set(name, value);
+    }
+    outHeaders.set("x-content-type-options", "nosniff");
+    return new Response(request.method === "HEAD" ? null : upstream.body, {
+      status: upstream.status,
+      headers: outHeaders,
+    });
+  }
   if (rateLimited(request)) return json(429, { error: "Too many WeMap requests" });
 
   const incoming = new URL(request.url);
@@ -44,12 +86,13 @@ export default async (request) => {
     return json(403, { error: "Target not allowed" });
   }
 
-  // SDK dung key= cho style/tile/font, plugin dung access_token= cho geocode/route.
-  // Xoa gia tri gia tu trinh duyet va gan token server theo dung ten tham so.
+  // Giu dung ten tham so API yeu cau: route-api/geocode/style dung key=,
+  // mot so endpoint khac dung access_token=. Chi thay gia tri gia bang token server.
   const hadAccessToken = target.searchParams.has("access_token");
+  const hadKey = target.searchParams.has("key");
   target.searchParams.delete("key");
   target.searchParams.delete("access_token");
-  if (hadAccessToken || /geocode|route-api|\/route(\/|$)|\/e1(\/|$)/.test(target.pathname)) {
+  if (hadAccessToken && !hadKey) {
     target.searchParams.set("access_token", token);
   } else {
     target.searchParams.set("key", token);
